@@ -24,6 +24,7 @@ The single success metric: **the user doesn't have to think for the AI anymore.*
 | **[[Architecture]]** | The components (core, daemon, forwarder, skill, statusline), the one-daemon-many-clients model, and the request flow — including the non-obvious path the MCP `recall` tool actually takes. |
 | **[[How Recall Works]]** | The ranking pipeline (BM25 → vector → RRF → hops → staleness), the query cache, lean-vs-full payloads, and the score floor. |
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — parameters, the `verbosity` flag, and the exact lean/full shapes. |
+| **[[Statusline]]** | The two live-feedback channels in Claude Code — the persistent statusline segment (per-turn calls/hits/ms + banter) and the progress line under a running tool call. Setup, banter config (`BASTRA_BANTER*`), and limits. |
 
 ### Status
 
@@ -50,6 +51,7 @@ Die eine Erfolgsmetrik: **Der User muss nicht mehr für die AI mitdenken.**
 | **[[Architecture]]** | Die Komponenten (core, daemon, forwarder, skill, statusline), das Ein-Daemon-viele-Clients-Modell und der Request-Flow — inklusive des nicht-offensichtlichen Pfads, den das MCP-`recall`-Tool tatsächlich nimmt. |
 | **[[How Recall Works]]** | Die Ranking-Pipeline (BM25 → Vector → RRF → Hops → Staleness), der Query-Cache, lean-vs-full-Payloads und der Score-Floor. |
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — Parameter, das `verbosity`-Flag und die genauen lean/full-Formen. |
+| **[[Statusline]]** | Die zwei Live-Feedback-Kanäle in Claude Code — das persistente Statusline-Segment (Pro-Turn calls/hits/ms + Banter) und die Progress-Zeile unter einem laufenden Tool-Call. Einrichtung, Banter-Konfig (`BASTRA_BANTER*`) und Grenzen. |
 
 ### Status
 
