@@ -41,6 +41,66 @@ The feed is namespaced by the `claude` ancestor PID — Claude Code sends no ses
 
 `refreshInterval` is in **seconds**, minimum `1`.
 
+### Configuring the segments
+
+The "parts" of the statusline are **segments**, and they can only be changed through a **config file** (CLI flags / env vars only set theme, style and charset). The first file that exists wins:
+
+1. `--config <path>` flag, or the `CLAUDE_POWERLINE_CONFIG` env var (`~` is expanded)
+2. `<projectDir>/.claude-powerline.json`
+3. `<cwd>/.claude-powerline.json`
+4. `~/.claude/claude-powerline.json` ← the usual place for a global config
+5. `~/.config/claude-powerline/config.json`
+
+The file is deep-merged onto the built-in defaults, so you only list what you want to change. **One exception:** `display.lines` is an array — if you set it, it *replaces* the default lines wholesale, so list every segment you want on that line.
+
+> ⚠️ `display.style` / `theme` / `charset` set in the file are overridden by the CLI flag in your `statusLine.command` (`--style=…`), which has the highest priority. The **segments** are unaffected — they come only from the file.
+
+**Default-on:** `directory`, `git`, `model`, `weekly`, `context`, `agent`, `bastra`.
+**Default-off:** `session`, `today`, `block`, `version`, `tmux`, `sessionId`, `metrics`, `thinking`, `cacheTimer`, `env`.
+
+Every segment takes `enabled: true|false` plus its own options:
+
+| Key | Part | Options (beyond `enabled`) |
+|---|---|---|
+| `directory` | working dir | `style: basename \| fish` |
+| `git` | git status | `showSha, showWorkingTree, showOperation, showTag, showTimeSinceCommit, showStashCount, showUpstream, showRepoName` |
+| `model` | active model | — |
+| `session` | session cost/tokens | `type: tokens \| cost \| both`, `costSource`, `showUnits` |
+| `today` | today's cost | `type: cost \| tokens \| both \| breakdown`, `showUnits` |
+| `block` | 5h billing block | `type, burnType, displayStyle` |
+| `weekly` | weekly usage | `displayStyle` |
+| `context` | context usage | `showPercentageOnly, displayStyle, autocompactBuffer, percentageMode: remaining \| used` |
+| `metrics` | turn metrics | `showResponseTime, showLastResponseTime, showDuration, showMessageCount, showLinesAdded, showLinesRemoved` |
+| `agent` | sub-agent | `showLabel` |
+| `thinking` | thinking status | `showEnabled, showEffort` |
+| `cacheTimer` | prompt-cache TTL | `displayMode: elapsed \| remaining, ttlSeconds` |
+| `bastra` | bastra-recall status | — |
+| `version` / `tmux` / `sessionId` / `env` | misc | `sessionId.showIdLabel`, `env.variable` (required), `env.prefix` |
+
+Minimal example — drop the cost segments, show the git SHA, split across two lines:
+
+```json
+{
+  "display": {
+    "lines": [
+      { "segments": {
+        "directory": { "enabled": true, "style": "basename" },
+        "git": { "enabled": true, "showSha": true },
+        "model": { "enabled": true },
+        "context": { "enabled": true },
+        "bastra": { "enabled": true }
+      } },
+      { "segments": {
+        "weekly": { "enabled": true },
+        "agent": { "enabled": true }
+      } }
+    ]
+  }
+}
+```
+
+Changes apply on the next render (a new prompt) — no rebuild needed. For the full set of themeable colors and display styles see the upstream engine, [owloops/claude-powerline](https://github.com/Owloops/claude-powerline).
+
 ### 2. The progress line (`Calling bastra-recall …`)
 
 During a tool call the forwarder sends MCP `notifications/progress` with a banter phrase; Claude Code renders it under the collapsed tool call, e.g. `└ Krame im Gedächtnis … (100%)`.
@@ -101,6 +161,66 @@ Der Feed wird über die `claude`-Vorfahren-PID namespaced — Claude Code sendet
 
 `refreshInterval` ist in **Sekunden**, Minimum `1`.
 
+### Die Segmente konfigurieren
+
+Die „Parts" der Statusline sind **Segmente**, und die lassen sich **nur über eine Config-Datei** anpassen (CLI-Flags / Env-Variablen setzen nur Theme, Style und Charset). Die erste existierende Datei gewinnt:
+
+1. `--config <pfad>`-Flag oder die Env-Variable `CLAUDE_POWERLINE_CONFIG` (`~` wird expandiert)
+2. `<projektDir>/.claude-powerline.json`
+3. `<cwd>/.claude-powerline.json`
+4. `~/.claude/claude-powerline.json` ← der übliche Ort für eine globale Config
+5. `~/.config/claude-powerline/config.json`
+
+Die Datei wird per Deep-Merge über die eingebauten Defaults gelegt — du gibst also nur an, was du ändern willst. **Eine Ausnahme:** `display.lines` ist ein Array — wenn du es setzt, *ersetzt* es die Default-Zeilen komplett; liste also jedes Segment auf, das auf dieser Zeile erscheinen soll.
+
+> ⚠️ `display.style` / `theme` / `charset` aus der Datei werden vom CLI-Flag in deinem `statusLine.command` (`--style=…`) übersteuert, das die höchste Priorität hat. Die **Segmente** sind davon nicht betroffen — die kommen ausschließlich aus der Datei.
+
+**Standardmäßig an:** `directory`, `git`, `model`, `weekly`, `context`, `agent`, `bastra`.
+**Standardmäßig aus:** `session`, `today`, `block`, `version`, `tmux`, `sessionId`, `metrics`, `thinking`, `cacheTimer`, `env`.
+
+Jedes Segment nimmt `enabled: true|false` plus eigene Optionen:
+
+| Key | Part | Optionen (über `enabled` hinaus) |
+|---|---|---|
+| `directory` | Arbeitsverzeichnis | `style: basename \| fish` |
+| `git` | Git-Status | `showSha, showWorkingTree, showOperation, showTag, showTimeSinceCommit, showStashCount, showUpstream, showRepoName` |
+| `model` | aktives Modell | — |
+| `session` | Session-Kosten/Tokens | `type: tokens \| cost \| both`, `costSource`, `showUnits` |
+| `today` | Tageskosten | `type: cost \| tokens \| both \| breakdown`, `showUnits` |
+| `block` | 5h-Abrechnungsblock | `type, burnType, displayStyle` |
+| `weekly` | Wochenverbrauch | `displayStyle` |
+| `context` | Kontext-Auslastung | `showPercentageOnly, displayStyle, autocompactBuffer, percentageMode: remaining \| used` |
+| `metrics` | Turn-Metriken | `showResponseTime, showLastResponseTime, showDuration, showMessageCount, showLinesAdded, showLinesRemoved` |
+| `agent` | Sub-Agent | `showLabel` |
+| `thinking` | Thinking-Status | `showEnabled, showEffort` |
+| `cacheTimer` | Prompt-Cache-TTL | `displayMode: elapsed \| remaining, ttlSeconds` |
+| `bastra` | bastra-recall-Status | — |
+| `version` / `tmux` / `sessionId` / `env` | div. | `sessionId.showIdLabel`, `env.variable` (Pflicht), `env.prefix` |
+
+Minimal-Beispiel — Kosten-Segmente raus, Git-SHA zeigen, auf zwei Zeilen aufgeteilt:
+
+```json
+{
+  "display": {
+    "lines": [
+      { "segments": {
+        "directory": { "enabled": true, "style": "basename" },
+        "git": { "enabled": true, "showSha": true },
+        "model": { "enabled": true },
+        "context": { "enabled": true },
+        "bastra": { "enabled": true }
+      } },
+      { "segments": {
+        "weekly": { "enabled": true },
+        "agent": { "enabled": true }
+      } }
+    ]
+  }
+}
+```
+
+Änderungen greifen beim nächsten Render (neuer Prompt) — kein Rebuild nötig. Für die komplette Palette an Theme-Farben und Display-Styles siehe die Upstream-Engine, [owloops/claude-powerline](https://github.com/Owloops/claude-powerline).
+
 ### 2. Die Progress-Zeile (`Calling bastra-recall …`)
 
 Während eines Tool-Calls sendet der Forwarder MCP-`notifications/progress` mit einer Banter-Phrase; Claude Code rendert sie unter dem collapsed Tool-Call, z. B. `└ Krame im Gedächtnis … (100%)`.
@@ -122,3 +242,21 @@ Im `env`-Block des MCP-Servers in `~/.claude.json` setzen (der Forwarder liest s
 
 - Die Statusline rendert höchstens ~1×/s plus bei Events, mit einem hartcodierten ~300 ms-Debounce — genug für den Done-Banner, **nicht** für eine Animation eines Sub-Sekunden-Recalls. Die lebendigen, wechselnden Phrasen erscheinen deshalb in der **Progress-Zeile**, nicht in der Statusline; die Statusline liefert die persistente Pro-Turn-Zusammenfassung.
 - `hits`/`ms` sind nur beim Rendern entkoppelt: `hits` erscheinen nur mit einem recall, `ms` sobald irgendein Tool lief — ein reiner `load_memory`-Turn liest sich also `2 calls · 12ms` ohne irreführende `0 hits`.
+
+---
+
+## 🇬🇧 License & attribution
+
+The statusline engine is **[owloops/claude-powerline](https://github.com/Owloops/claude-powerline)**, MIT-licensed, vendored into `packages/statusline`. The upstream license is kept verbatim at `packages/statusline/LICENSE`:
+
+> MIT License — Copyright (c) 2025 Owloops
+
+bastra-recall's own additions (the native `bastra` segment, the per-session feed, the banter integration) are likewise MIT. Under the MIT terms, using and redistributing the statusline only requires keeping that `LICENSE` file and its copyright notice intact — which the package and every release tarball already do (`"files": ["dist", "bin", "src", "LICENSE"]` in `package.json`, and the engine is credited in the package `description`). No further obligation applies.
+
+## 🇩🇪 Lizenz & Attribution
+
+Die Statusline-Engine ist **[owloops/claude-powerline](https://github.com/Owloops/claude-powerline)**, MIT-lizenziert, nach `packages/statusline` vendored. Die Upstream-Lizenz liegt unverändert unter `packages/statusline/LICENSE`:
+
+> MIT License — Copyright (c) 2025 Owloops
+
+Die eigenen Ergänzungen von bastra-recall (das native `bastra`-Segment, der Per-Session-Feed, die Banter-Integration) sind ebenfalls MIT. Nach den MIT-Bedingungen erfordert Nutzung und Weitergabe der Statusline lediglich, dass diese `LICENSE`-Datei samt Copyright-Hinweis erhalten bleibt — was Package und jedes Release-Tarball bereits tun (`"files": ["dist", "bin", "src", "LICENSE"]` in der `package.json`, und die Engine ist in der Package-`description` genannt). Keine weitere Pflicht.
