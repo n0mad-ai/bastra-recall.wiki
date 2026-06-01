@@ -5,3 +5,4 @@
 - [[How Recall Works]]
 - [[Tools Reference]]
 - [[Statusline]]
+- [[Updating]]
