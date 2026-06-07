@@ -21,6 +21,7 @@ The single success metric: **the user doesn't have to think for the AI anymore.*
 
 | Page | What it covers |
 |---|---|
+| **[[System Requirements]]** | Supported platforms (macOS today, Windows planned), the three embedding modes (Ollama / OpenAI / BM25) and how to enable them, and the hardware footprint. |
 | **[[Architecture]]** | The components (core, daemon, forwarder, skill, statusline), the one-daemon-many-clients model, and the request flow — including the non-obvious path the MCP `recall` tool actually takes. |
 | **[[How Recall Works]]** | The ranking pipeline (BM25 → vector → RRF → hops → staleness), the query cache, lean-vs-full payloads, and the score floor. |
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — parameters, the `verbosity` flag, and the exact lean/full shapes. |
@@ -49,6 +50,7 @@ Die eine Erfolgsmetrik: **Der User muss nicht mehr für die AI mitdenken.**
 
 | Seite | Inhalt |
 |---|---|
+| **[[System Requirements]]** | Unterstützte Plattformen (macOS heute, Windows geplant), die drei Embedding-Modi (Ollama / OpenAI / BM25) und ihre Aktivierung, plus der Hardware-Fußabdruck. |
 | **[[Architecture]]** | Die Komponenten (core, daemon, forwarder, skill, statusline), das Ein-Daemon-viele-Clients-Modell und der Request-Flow — inklusive des nicht-offensichtlichen Pfads, den das MCP-`recall`-Tool tatsächlich nimmt. |
 | **[[How Recall Works]]** | Die Ranking-Pipeline (BM25 → Vector → RRF → Hops → Staleness), der Query-Cache, lean-vs-full-Payloads und der Score-Floor. |
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — Parameter, das `verbosity`-Flag und die genauen lean/full-Formen. |
