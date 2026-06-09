@@ -28,17 +28,24 @@ Recall is **hybrid**: a lexical half (BM25) always works; a semantic half needs 
 | **OpenAI (cloud)** | `BASTRA_EMBEDDING_PROVIDER=openai` + `OPENAI_API_KEY` | ~none | ⚠️ vault text is sent to OpenAI | full semantic + BM25 |
 | **BM25 only** *(default if unset)* | leave unset | none | 🔒 local | keyword only — no semantic matches |
 
-> ⚠️ **Heads-up:** with no provider set, recall silently runs **BM25-only** — you lose semantic matches and get no warning. Activating Ollama is currently a manual step, not done by `bastra install` ([#79](https://github.com/n0mad-ai/bastra-recall/issues/79)).
+> **Activating it:** on macOS, `bastra install` detects Ollama and — if it's missing — offers to install it via Homebrew, pull `embeddinggemma`, and start it as a local login service. With no provider set, recall stays on **BM25-only** (no semantic matches), but `bastra status` shows the active mode — it's never silently off.
 
-**Ollama note:** on macOS, Ollama is **bundled** (`~/Library/Application Support/Bastra/ollama/`) — you don't install it separately. You do need to pull the model once and set the env:
+**Setup paths:**
 
 ```bash
-ollama pull embeddinggemma            # ~621 MB download, one time
-# then set in the daemon env / LaunchAgent:
-#   BASTRA_EMBEDDING_PROVIDER=ollama
-#   BASTRA_EMBEDDING_MODEL=embeddinggemma
-#   BASTRA_OLLAMA_URL=http://localhost:11434
+# Automatic (recommended) — detects, asks, installs via Homebrew, pulls, activates:
+bastra install --ollama          # --no-ollama to skip
+
+# Manual:
+brew install ollama
+ollama pull embeddinggemma        # ~621 MB, one time
+bastra config set embedding.provider ollama
+
+# Ollama runs at login by default; turn the service off with:
+bastra config set ollama.autostart off
 ```
+
+Notes: `--yes` does **not** trigger the Ollama download (use `--ollama`). The Pro Mac app bundles its own Ollama under `~/Library/Application Support/Bastra/ollama/`; the OSS CLI instead delegates to Homebrew (it bundles no binary). Homebrew and the model come from third parties (Homebrew core, ollama.com).
 
 ### Hardware (macOS)
 
@@ -79,17 +86,24 @@ Recall ist **hybrid**: Die lexikalische Hälfte (BM25) funktioniert immer; die s
 | **OpenAI (Cloud)** | `BASTRA_EMBEDDING_PROVIDER=openai` + `OPENAI_API_KEY` | ~null | ⚠️ Vault-Text geht an OpenAI | voll semantisch + BM25 |
 | **Nur BM25** *(Default, wenn nicht gesetzt)* | nichts setzen | keine | 🔒 lokal | nur Stichwort — keine semantischen Treffer |
 
-> ⚠️ **Achtung:** Ohne gesetzten Provider läuft Recall still im **BM25-only**-Modus — du verlierst semantische Treffer, ohne Warnung. Ollama zu aktivieren ist aktuell ein manueller Schritt, den `bastra install` nicht erledigt ([#79](https://github.com/n0mad-ai/bastra-recall/issues/79)).
+> **Aktivierung:** Auf macOS erkennt `bastra install` Ollama und bietet — falls es fehlt — an, es via Homebrew zu installieren, `embeddinggemma` zu ziehen und als lokalen Login-Service zu starten. Ohne gesetzten Provider bleibt Recall im **BM25-only**-Modus (keine semantischen Treffer), aber `bastra status` zeigt den aktiven Modus — also nie still aus.
 
-**Ollama-Hinweis:** Auf macOS ist Ollama **gebundlet** (`~/Library/Application Support/Bastra/ollama/`) — du installierst es nicht separat. Du musst aber einmalig das Modell ziehen und die Env setzen:
+**Einrichtungs-Wege:**
 
 ```bash
-ollama pull embeddinggemma            # ~621 MB Download, einmalig
-# dann in der Daemon-Env / im LaunchAgent setzen:
-#   BASTRA_EMBEDDING_PROVIDER=ollama
-#   BASTRA_EMBEDDING_MODEL=embeddinggemma
-#   BASTRA_OLLAMA_URL=http://localhost:11434
+# Automatisch (empfohlen) — erkennt, fragt, installiert via Homebrew, pullt, aktiviert:
+bastra install --ollama          # --no-ollama überspringt
+
+# Manuell:
+brew install ollama
+ollama pull embeddinggemma        # ~621 MB, einmalig
+bastra config set embedding.provider ollama
+
+# Ollama läuft per Default beim Login; Service abschalten mit:
+bastra config set ollama.autostart off
 ```
+
+Hinweise: `--yes` löst den Ollama-Download **nicht** aus (dafür `--ollama`). Die Pro-Mac-App bringt ihr eigenes Ollama unter `~/Library/Application Support/Bastra/ollama/` mit; die OSS-CLI delegiert stattdessen an Homebrew (bundlet kein Binary). Homebrew und das Modell kommen von Dritten (Homebrew Core, ollama.com).
 
 ### Hardware (macOS)
 
