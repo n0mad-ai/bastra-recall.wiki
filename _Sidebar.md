@@ -7,3 +7,4 @@
 - [[Tools Reference]]
 - [[Statusline]]
 - [[Updating]]
+- [[Bastra Commons]]
