@@ -44,4 +44,10 @@ Recipe texts CC BY 4.0; code snippets inside recipes are CC0 — paste them into
 
 ## Status
 
-Beta. The Commons repository opens to the public with its launch; the verification loop (`bastra commons verify <id> --works|--fails`, creating verification records as pull requests right from where the recipe was applied) ships with it.
+Beta. The Commons repository opens to the public with its launch. The **verification loop is live**:
+
+```bash
+bastra commons verify <recipe-id> <works|fails> ["env note"]
+```
+
+This writes an append-only verification record (one per user per solution; history lives in git) and submits it as a mini pull request. Merged records lift or sink a recipe in the recall ranking, and `load_memory` of a commons recipe returns the current evidence counts plus the verify hint — so agents can close the loop right where the recipe was applied.
