@@ -8,3 +8,4 @@
 - [[Statusline]]
 - [[Updating]]
 - [[Bastra Commons]]
+- [[Product Docs]]

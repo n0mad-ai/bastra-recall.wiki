@@ -27,6 +27,7 @@ The single success metric: **the user doesn't have to think for the AI anymore.*
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — parameters, the `verbosity` flag, and the exact lean/full shapes. |
 | **[[Statusline]]** | The two live-feedback channels in Claude Code — the persistent statusline segment (per-turn calls/hits/ms + banter) and the progress line under a running tool call. Setup, banter config (`BASTRA_BANTER*`), and limits. |
 | **[[Updating]]** | The status panel (`bastra`), release detection, `update.mode` (notify/auto/off), the opt-in session-start auto-update, and `bastra update`. |
+| **[[Product Docs]]** | Opt-in living product documentation per project (`dokumentationen/<project>/`): the `docs.mode`/`docs.language` settings, the capture flow on feature completion, and the `save_product_doc` tool. |
 
 ### Status
 
@@ -56,6 +57,7 @@ Die eine Erfolgsmetrik: **Der User muss nicht mehr für die AI mitdenken.**
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — Parameter, das `verbosity`-Flag und die genauen lean/full-Formen. |
 | **[[Statusline]]** | Die zwei Live-Feedback-Kanäle in Claude Code — das persistente Statusline-Segment (Pro-Turn calls/hits/ms + Banter) und die Progress-Zeile unter einem laufenden Tool-Call. Einrichtung, Banter-Konfig (`BASTRA_BANTER*`) und Grenzen. |
 | **[[Updating]]** | Das Status-Panel (`bastra`), Release-Erkennung, `update.mode` (notify/auto/off), das Opt-in-Auto-Update am Session-Start und `bastra update`. |
+| **[[Product Docs]]** | Opt-in lebende Produkt-Doku pro Projekt (`dokumentationen/<projekt>/`): die Settings `docs.mode`/`docs.language`, der Capture-Flow bei Feature-Abschluss und das Tool `save_product_doc`. |
 
 ### Status
 

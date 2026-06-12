@@ -40,6 +40,22 @@ Key fields: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `p
 
 Search and read documents in the vault (PDFs, scans with OCR), separate from memories.
 
+### `save_product_doc`
+
+Create or update the **product documentation** for one feature area of a project — the living, user-facing doc stored under `dokumentationen/<project>/`. Update-in-place: one doc per area, stable id `doku-<project>-<area>`; the body you send **replaces** the previous one (read the existing doc first, send the complete markdown). See [[Product Docs]] for the capture flow and the `docs.mode`/`docs.language` settings.
+
+| Param | Type | Default | Notes |
+|---|---|---|---|
+| `project` | string | — | Project the doc belongs to (becomes the folder). **Required.** |
+| `area` | string | — | Feature area, e.g. `user-guide`, `recall-tab` — slugified into the id. **Required.** |
+| `title` | string | — | Human-readable doc title. **Required.** |
+| `summary` | string | — | One sentence, shows in `find_document` hits. **Required.** |
+| `body` | string | — | The COMPLETE markdown document (replaces the previous body). **Required.** |
+| `tags` | string[] | `["product-doc", <project>]` | Retrieval tags. |
+| `recall_when` | string[] | derived | Trigger phrases for retrieval. |
+
+Returns `{ id, file_path, created, updated }`.
+
 ---
 
 ## 🇩🇪 Deutsch
@@ -81,3 +97,19 @@ Kernfelder: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `p
 ### `find_document` / `read_document`
 
 Dokumente im Vault durchsuchen und lesen (PDFs, Scans mit OCR), getrennt von Memories.
+
+### `save_product_doc`
+
+Die **Produkt-Dokumentation** eines Feature-Bereichs anlegen oder aktualisieren — die lebende, User-facing Doku unter `dokumentationen/<projekt>/`. Update-in-place: eine Doku pro Bereich, stabile id `doku-<projekt>-<bereich>`; der gesendete Body **ersetzt** den bisherigen (erst die bestehende Doku lesen, dann das komplette Markdown senden). Capture-Flow und die Settings `docs.mode`/`docs.language`: siehe [[Product Docs]].
+
+| Param | Typ | Default | Hinweise |
+|---|---|---|---|
+| `project` | string | — | Projekt der Doku (wird der Ordner). **Pflicht.** |
+| `area` | string | — | Feature-Bereich, z.B. `user-guide`, `recall-tab` — wird in die id geslugged. **Pflicht.** |
+| `title` | string | — | Menschlich lesbarer Doku-Titel. **Pflicht.** |
+| `summary` | string | — | Ein Satz, erscheint in `find_document`-Hits. **Pflicht.** |
+| `body` | string | — | Das KOMPLETTE Markdown-Dokument (ersetzt den bisherigen Body). **Pflicht.** |
+| `tags` | string[] | `["product-doc", <projekt>]` | Retrieval-Tags. |
+| `recall_when` | string[] | abgeleitet | Trigger-Phrasen für Retrieval. |
+
+Liefert `{ id, file_path, created, updated }`.
