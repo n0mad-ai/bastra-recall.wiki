@@ -17,6 +17,16 @@ It does three things, autonomously:
 
 The single success metric: **the user doesn't have to think for the AI anymore.**
 
+### Install
+
+```bash
+npx bastra-recall install all          # zero-install, one-off
+# or install the CLI globally:
+npm i -g bastra-recall && bastra install all
+```
+
+macOS (Apple Silicon), Node 22+ — restart your AI client afterwards. All paths (Homebrew, from-source, manual) are in the [README](https://github.com/n0mad-ai/bastra-recall#install).
+
 ### This wiki
 
 | Page | What it covers |
@@ -46,6 +56,16 @@ Er tut drei Dinge, autonom:
 3. **Anwenden** — die abgerufene Lesson verändert, was der Assistent als Nächstes tut.
 
 Die eine Erfolgsmetrik: **Der User muss nicht mehr für die AI mitdenken.**
+
+### Installation
+
+```bash
+npx bastra-recall install all          # ohne Installation, einmalig
+# oder die CLI global installieren:
+npm i -g bastra-recall && bastra install all
+```
+
+macOS (Apple Silicon), Node 22+ — danach den AI-Client neu starten. Alle Wege (Homebrew, from-source, manuell) stehen im [README](https://github.com/n0mad-ai/bastra-recall#install).
 
 ### Dieses Wiki
 
