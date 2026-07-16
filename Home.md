@@ -35,6 +35,7 @@ macOS (Apple Silicon), Node 22+ — restart your AI client afterwards. All paths
 | **[[Architecture]]** | The components (core, daemon, forwarder, skill, statusline), the one-daemon-many-clients model, and the request flow — including the non-obvious path the MCP `recall` tool actually takes. |
 | **[[How Recall Works]]** | The ranking pipeline (BM25 → vector → RRF → hops → staleness), the query cache, lean-vs-full payloads, and the score floor. |
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — parameters, the `verbosity` flag, and the exact lean/full shapes. |
+| **[[Vault Map]]** | The local interactive map on `/ui` (`bastra map`): Clouds / Ring / Semantic views, the search copilot, filters, care flags, and the open graph endpoints any viewer can render from. |
 | **[[Statusline]]** | The two live-feedback channels in Claude Code — the persistent statusline segment (per-turn calls/hits/ms + banter) and the progress line under a running tool call. Setup, banter config (`BASTRA_BANTER*`), and limits. |
 | **[[Updating]]** | The status panel (`bastra`), release detection, `update.mode` (notify/auto/off), the opt-in session-start auto-update, and `bastra update`. |
 | **[[Product Docs]]** | Opt-in living product documentation per project (`dokumentationen/<project>/`): the `docs.mode`/`docs.language` settings, the capture flow on feature completion, and the `save_product_doc` tool. |
@@ -75,6 +76,7 @@ macOS (Apple Silicon), Node 22+ — danach den AI-Client neu starten. Alle Wege 
 | **[[Architecture]]** | Die Komponenten (core, daemon, forwarder, skill, statusline), das Ein-Daemon-viele-Clients-Modell und der Request-Flow — inklusive des nicht-offensichtlichen Pfads, den das MCP-`recall`-Tool tatsächlich nimmt. |
 | **[[How Recall Works]]** | Die Ranking-Pipeline (BM25 → Vector → RRF → Hops → Staleness), der Query-Cache, lean-vs-full-Payloads und der Score-Floor. |
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — Parameter, das `verbosity`-Flag und die genauen lean/full-Formen. |
+| **[[Vault Map]]** | Die lokale interaktive Karte auf `/ui` (`bastra map`): Clouds-/Ring-/Semantic-Ansichten, der Search-Copilot, Filter, Care-Flags und die offenen Graph-Endpoints, aus denen jeder Viewer rendern kann. |
 | **[[Statusline]]** | Die zwei Live-Feedback-Kanäle in Claude Code — das persistente Statusline-Segment (Pro-Turn calls/hits/ms + Banter) und die Progress-Zeile unter einem laufenden Tool-Call. Einrichtung, Banter-Konfig (`BASTRA_BANTER*`) und Grenzen. |
 | **[[Updating]]** | Das Status-Panel (`bastra`), Release-Erkennung, `update.mode` (notify/auto/off), das Opt-in-Auto-Update am Session-Start und `bastra update`. |
 | **[[Product Docs]]** | Opt-in lebende Produkt-Doku pro Projekt (`dokumentationen/<projekt>/`): die Settings `docs.mode`/`docs.language`, der Capture-Flow bei Feature-Abschluss und das Tool `save_product_doc`. |

@@ -5,6 +5,7 @@
 - [[Architecture]]
 - [[How Recall Works]]
 - [[Tools Reference]]
+- [[Vault Map]]
 - [[Statusline]]
 - [[Updating]]
 - [[Bastra Commons]]
