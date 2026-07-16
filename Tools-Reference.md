@@ -34,7 +34,9 @@ Lean frontmatter keys: `id, title, type, scope, summary, topic_path, tags, recal
 
 Persist a memory as a Markdown file with YAML frontmatter. Save autonomously on a memory-worthy moment (correction, durable rule, finalized decision); don't wait to be asked.
 
-Key fields: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `project-fact` \| `decision` \| `workflow` \| `meta-working` \| `reference`), `summary` (≤400 chars), `body`, `topic_path`, `tags`, `scope`, and **`recall_when`** — 2–4 concrete trigger phrases, the highest-weighted search field. `overwrite: true` updates an existing id instead of erroring.
+Key fields: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `project-fact` \| `decision` \| `workflow` \| `meta-working` \| `reference`), `summary` (≤400 chars), `body`, `topic_path`, `tags`, `scope`, and **`recall_when`** — 2–4 concrete trigger phrases, the highest-weighted search field. `overwrite: true` updates an existing id instead of erroring. `write_origin` (`user-directed` | `agent-session` | `capture-review`, since v0.8.0) records who authored the memory: set `user-directed` only when the human explicitly asked to remember something — such memories are exempt from automated lifecycle passes (curator); omitted = `agent-session`, and an overwrite without the field preserves the existing provenance.
+
+Admission rules (v0.8.0): no negative capability claims (capture the fix, not the failure as a constraint), no stale-in-7-days artifacts (task progress, PR numbers), declarative facts instead of imperative self-directives. `save_quality` flags obvious violations as advisories.
 
 ### `find_document` / `read_document`
 
@@ -92,7 +94,9 @@ Lean-Frontmatter-Keys: `id, title, type, scope, summary, topic_path, tags, recal
 
 Eine Memory als Markdown-File mit YAML-Frontmatter persistieren. Autonom speichern bei einem memory-würdigen Moment (Korrektur, dauerhafte Regel, finale Entscheidung); nicht auf Aufforderung warten.
 
-Kernfelder: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `project-fact` \| `decision` \| `workflow` \| `meta-working` \| `reference`), `summary` (≤400 Zeichen), `body`, `topic_path`, `tags`, `scope`, und **`recall_when`** — 2–4 konkrete Trigger-Phrasen, das höchstgewichtete Suchfeld. `overwrite: true` aktualisiert eine bestehende id statt zu erroren.
+Kernfelder: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `project-fact` \| `decision` \| `workflow` \| `meta-working` \| `reference`), `summary` (≤400 Zeichen), `body`, `topic_path`, `tags`, `scope`, und **`recall_when`** — 2–4 konkrete Trigger-Phrasen, das höchstgewichtete Suchfeld. `overwrite: true` aktualisiert eine bestehende id statt zu erroren. `write_origin` (`user-directed` | `agent-session` | `capture-review`, seit v0.8.0) hält fest, wer die Memory verfasst hat: `user-directed` nur setzen, wenn der Mensch explizit ums Merken gebeten hat — solche Memories sind für automatisierte Lifecycle-Pässe (Curator) tabu; weggelassen = `agent-session`, ein Overwrite ohne das Feld erhält die bestehende Provenance.
+
+Admission-Rules (v0.8.0): keine negativen Capability-Behauptungen (den Fix festhalten, nicht das Scheitern als Constraint), keine In-7-Tagen-stale-Artefakte (Task-Fortschritt, PR-Nummern), deklarative Fakten statt imperativer Selbst-Direktiven. `save_quality` markiert offensichtliche Verstöße als Advisories.
 
 ### `find_document` / `read_document`
 
