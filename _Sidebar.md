@@ -6,6 +6,7 @@
 - [[How Recall Works]]
 - [[Tools Reference]]
 - [[Vault Map]]
+- [[Importing Memories]]
 - [[Statusline]]
 - [[Updating]]
 - [[Bastra Commons]]

@@ -39,6 +39,10 @@ Clicking any result selects the memory on the map: inspector with the full note,
 
 From a node's inspector you can flag a memory — *delete*, *edit*, *write* (for ghosts), or *note*. Flags land as checkbox lines in `vault-care.md` at the vault root (an open format). Your next AI session sees the open flags via the session hook and offers to work the list off with you.
 
+### Import & feedback
+
+The ↓ button in the topbar opens the **import dialog** — the visual sibling of `bastra import`: paste a memory list from ChatGPT, Claude or Gemini (or pick a file) and stage it for review; full `conversations.json` exports go through the CLI's mining path instead (see [[Importing Memories]]). The sidebar links **report a bug** and **suggest an idea** — prefilled GitHub issue forms; the bug form carries a sanitized diagnostics block (version, OS, embedding mode, vault size — never paths, never vault content), same as `bastra feedback bug`.
+
 ### API
 
 The map is a viewer over three token-gated read endpoints — any other tool can render the same data:
@@ -91,6 +95,10 @@ Ein Klick auf ein Ergebnis wählt das Memory auf der Karte aus: Inspector mit de
 ### Care-Flags (Vault-Pflege)
 
 Aus dem Inspector einer Node heraus kannst du ein Memory markieren — *delete*, *edit*, *write* (für Ghosts) oder *note*. Die Flags landen als Checkbox-Zeilen in `vault-care.md` im Vault-Root (offenes Format). Deine nächste AI-Session sieht die offenen Flags über den Session-Hook und bietet an, die Liste gemeinsam abzuarbeiten.
+
+### Import & Feedback
+
+Der ↓-Button in der Topbar öffnet den **Import-Dialog** — das visuelle Pendant zu `bastra import`: eine Memory-Liste aus ChatGPT, Claude oder Gemini einfügen (oder eine Datei wählen) und für die Review stagen; komplette `conversations.json`-Exporte laufen stattdessen über den Mining-Pfad der CLI (siehe [[Importing Memories]]). Die Sidebar verlinkt **report a bug** und **suggest an idea** — vorausgefüllte GitHub-Issue-Formulare; das Bug-Formular trägt einen sanitisierten Diagnose-Block (Version, OS, Embedding-Modus, Vault-Größe — nie Pfade, nie Vault-Inhalte), identisch zu `bastra feedback bug`.
 
 ### API
 
