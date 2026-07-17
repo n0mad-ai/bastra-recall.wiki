@@ -7,6 +7,7 @@
 - [[Tools Reference]]
 - [[Vault Map]]
 - [[Importing Memories]]
+- [[Claude Desktop]]
 - [[Statusline]]
 - [[Updating]]
 - [[Bastra Commons]]
