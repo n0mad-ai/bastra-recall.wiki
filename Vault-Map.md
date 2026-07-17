@@ -41,7 +41,7 @@ From a node's inspector you can flag a memory — *delete*, *edit*, *write* (for
 
 ### Import & feedback
 
-The ↓ button in the topbar opens the **import dialog** — the visual sibling of `bastra import`: paste a memory list from ChatGPT, Claude or Gemini (or pick a file) and stage it for review; full `conversations.json` exports go through the CLI's mining path instead (see [[Importing Memories]]). The sidebar links **report a bug** and **suggest an idea** — prefilled GitHub issue forms; the bug form carries a sanitized diagnostics block (version, OS, embedding mode, vault size — never paths, never vault content), same as `bastra feedback bug`.
+On a fresh vault the map auto-opens the **onboarding interview** — a short persona-aware wizard whose answers become profile memories immediately (see [[Importing Memories]]). The ↓ button in the topbar opens the **import dialog** — the visual sibling of `bastra import`: paste a memory list from ChatGPT, Claude or Gemini (or pick a file) and stage it for review; full `conversations.json` exports go through the CLI's mining path instead (see [[Importing Memories]]). The sidebar links **report a bug** and **suggest an idea** — prefilled GitHub issue forms; the bug form carries a sanitized diagnostics block (version, OS, embedding mode, vault size — never paths, never vault content), same as `bastra feedback bug`.
 
 ### API
 
@@ -98,7 +98,7 @@ Aus dem Inspector einer Node heraus kannst du ein Memory markieren — *delete*,
 
 ### Import & Feedback
 
-Der ↓-Button in der Topbar öffnet den **Import-Dialog** — das visuelle Pendant zu `bastra import`: eine Memory-Liste aus ChatGPT, Claude oder Gemini einfügen (oder eine Datei wählen) und für die Review stagen; komplette `conversations.json`-Exporte laufen stattdessen über den Mining-Pfad der CLI (siehe [[Importing Memories]]). Die Sidebar verlinkt **report a bug** und **suggest an idea** — vorausgefüllte GitHub-Issue-Formulare; das Bug-Formular trägt einen sanitisierten Diagnose-Block (Version, OS, Embedding-Modus, Vault-Größe — nie Pfade, nie Vault-Inhalte), identisch zu `bastra feedback bug`.
+Bei frischem Vault öffnet die Karte automatisch das **Onboarding-Interview** — ein kurzer persona-bewusster Wizard, dessen Antworten sofort Profil-Memories werden (siehe [[Importing Memories]]). Der ↓-Button in der Topbar öffnet den **Import-Dialog** — das visuelle Pendant zu `bastra import`: eine Memory-Liste aus ChatGPT, Claude oder Gemini einfügen (oder eine Datei wählen) und für die Review stagen; komplette `conversations.json`-Exporte laufen stattdessen über den Mining-Pfad der CLI (siehe [[Importing Memories]]). Die Sidebar verlinkt **report a bug** und **suggest an idea** — vorausgefüllte GitHub-Issue-Formulare; das Bug-Formular trägt einen sanitisierten Diagnose-Block (Version, OS, Embedding-Modus, Vault-Größe — nie Pfade, nie Vault-Inhalte), identisch zu `bastra feedback bug`.
 
 ### API
 

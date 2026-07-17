@@ -4,6 +4,10 @@
 
 Your other AI tools already know you — `bastra import` brings that head start along instead of starting cold. Three paths, one gate: candidates land as checkbox lines in **`import-review.md`** at the vault root, and your next AI session distills accepted ones **with you** — proper type, concrete triggers, deduped against what the vault already holds. Nothing is ever saved without your accept.
 
+### 0. No exports? The onboarding interview
+
+A fresh vault offers to seed itself even without anything to import: pick what your memory will mainly hold — code & projects, company & decisions, life & knowledge, or a mix — and answer a handful of persona-aware questions (7 total, 3 optional). Every answer becomes a profile memory immediately (`write_origin: "user-directed"` — you answered in person, no review gate needed). Three surfaces, one interview: the vault map auto-opens it on a fresh vault, `bastra onboard` runs it in the terminal, and your AI session offers it conversationally — the most adaptive of the three. `bastra onboard skip` stops the nudge; re-running the interview overwrites your profile memories in place.
+
 ### 1. Memory lists
 
 ```bash
@@ -48,6 +52,10 @@ Foreign memories are exactly what the vault's admission rules warn about: stale 
 ## 🇩🇪 Deutsch
 
 Deine anderen AI-Tools kennen dich schon — `bastra import` nimmt diesen Vorsprung mit, statt bei null anzufangen. Drei Wege, ein Gate: Kandidaten landen als Checkbox-Zeilen in **`import-review.md`** im Vault-Root, und deine nächste AI-Session destilliert akzeptierte **gemeinsam mit dir** — richtiger Typ, konkrete Trigger, dedupliziert gegen den Bestand. Nichts wird je ohne dein Okay gespeichert.
+
+### 0. Keine Exporte? Das Onboarding-Interview
+
+Ein frischer Vault bietet an, sich auch ohne Import-Material zu befüllen: Du wählst, was dein Gedächtnis hauptsächlich halten soll — Code & Projekte, Firma & Entscheidungen, Leben & Wissen oder ein Mix — und beantwortest eine Handvoll persona-bewusster Fragen (7 insgesamt, 3 optional). Jede Antwort wird sofort ein Profil-Memory (`write_origin: "user-directed"` — du hast selbst geantwortet, kein Review-Gate nötig). Drei Oberflächen, ein Interview: Die Vault-Map öffnet es bei frischem Vault automatisch, `bastra onboard` führt es im Terminal, und deine AI-Session bietet es im Gespräch an — die adaptivste der drei. `bastra onboard skip` beendet die Erinnerung; ein erneuter Durchlauf überschreibt die Profil-Memories an Ort und Stelle.
 
 ### 1. Memory-Listen
 
