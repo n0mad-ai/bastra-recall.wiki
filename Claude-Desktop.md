@@ -6,6 +6,10 @@ Claude Desktop has **no hook system** — no SessionStart, no PreToolUse, no aut
 
 ### Install
 
+**Option A — Desktop Extension, no CLI needed:** download `bastra-recall-<version>.mcpb` from the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest) and double-click it (or: Claude Desktop → Settings → Extensions → Advanced settings → Install extension…). Pick your vault folder in the dialog — done. The extension carries the Bastra logo, bundles the MCP forwarder, and the shared local daemon starts automatically on first use.
+
+**Option B — CLI:**
+
 ```bash
 bastra install claude-desktop     # or: bastra install all
 ```
@@ -53,6 +57,10 @@ Anthropic's native memory learns automatically within conversations; bastra-reca
 Claude Desktop hat **kein Hook-System** — kein SessionStart, kein PreToolUse, keine automatische Kontext-Injektion (gegen die App verifiziert: das MCP-`instructions`-Feld wird derzeit gespeichert, aber nie gelesen). bastra-recall erreicht Autonomie trotzdem — über die MCP-Schicht selbst plus ein einmaliges Zwei-Minuten-Setup.
 
 ### Installation
+
+**Option A — Desktop Extension, ganz ohne CLI:** `bastra-recall-<version>.mcpb` vom [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest) laden und doppelklicken (oder: Claude Desktop → Settings → Extensions → Advanced settings → Install extension…). Im Dialog den Vault-Ordner wählen — fertig. Die Extension trägt das Bastra-Logo, bündelt den MCP-Forwarder, und der geteilte lokale Daemon startet beim ersten Gebrauch automatisch.
+
+**Option B — CLI:**
 
 ```bash
 bastra install claude-desktop     # oder: bastra install all
