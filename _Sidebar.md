@@ -4,6 +4,7 @@
 - [[System Requirements]]
 - [[Architecture]]
 - [[How Recall Works]]
+- [[Valence and Reflex]]
 - [[Tools Reference]]
 - [[Vault Map]]
 - [[Importing Memories]]
