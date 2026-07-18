@@ -43,6 +43,14 @@ bastra import rules
 
 Scans the working directory for `CLAUDE.md`, `AGENTS.md`, `.cursorrules` and `.cursor/rules/`, plus the global `~/.claude/CLAUDE.md`, and stages their **list lines** (prose, headings and fenced code stay out — rules files encode one rule per bullet). Rules files are dense with durable preferences; the review step is where project-specific noise gets filtered.
 
+### 4. Whole folders (no review gate)
+
+```bash
+bastra import vault <dir> [label]
+```
+
+Imports a whole folder of foreign memory files in one command — the exception to the review gate, meant for bulk migrations of an existing vault-like collection. A tolerant Claude-Code adapter reads both frontmatter variants, files with or without wikilinks, and frontmatter-less legacy notes; everything else falls back to a generic markdown adapter (title from the first H1 or filename). The set lands isolated under `memories/imported/<label>/` with namespaced ids and its own scope: nothing existing is read or modified, re-import is idempotent, and deleting that one folder removes the whole set. Hand-maintained index files are recognized as navigation and skipped. The map's import dialog has a matching folder section with a directory picker.
+
 ### The review gate
 
 Foreign memories are exactly what the vault's admission rules warn about: stale facts, negative capability claims, imperative self-directives. That's why every path stages instead of saving. Your next AI session sees the open candidates via the session hook and offers to distill them: accepted items become real memories (typed, triggered, deduped, stamped `write_origin: "capture-review"`); rejected ones are ticked off and never resurface — the staging file dedupes against every entry, including rejected ones.
@@ -91,6 +99,14 @@ bastra import rules
 ```
 
 Scannt das Arbeitsverzeichnis nach `CLAUDE.md`, `AGENTS.md`, `.cursorrules` und `.cursor/rules/` plus das globale `~/.claude/CLAUDE.md` und staged deren **Listen-Zeilen** (Prosa, Überschriften und Code-Fences bleiben draußen — Rules-Dateien codieren eine Regel pro Bullet). Rules-Dateien sind dicht an dauerhaften Präferenzen; im Review-Schritt wird projekt-spezifisches Rauschen gefiltert.
+
+### 4. Ganze Ordner (ohne Review-Gate)
+
+```bash
+bastra import vault <dir> [label]
+```
+
+Importiert einen ganzen Ordner fremder Memory-Dateien in einem Befehl — die Ausnahme vom Review-Gate, gedacht für Bulk-Migrationen einer bestehenden vault-artigen Sammlung. Ein toleranter Claude-Code-Adapter liest beide Frontmatter-Varianten, Dateien mit und ohne Wikilinks sowie frontmatter-lose Legacy-Notizen; alles andere fängt ein generischer Markdown-Adapter ab (Titel aus erster H1 oder Dateiname). Das Set landet isoliert unter `memories/imported/<label>/` mit namespaced ids und eigenem Scope: Nichts Bestehendes wird gelesen oder verändert, Re-Import ist idempotent, und das Löschen dieses einen Ordners entfernt das ganze Set. Hand-gepflegte Index-Dateien werden als Navigation erkannt und übersprungen. Der Import-Dialog der Map hat eine passende Ordner-Sektion mit Verzeichnis-Picker.
 
 ### Das Review-Gate
 

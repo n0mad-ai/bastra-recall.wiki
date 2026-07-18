@@ -36,7 +36,7 @@ macOS (Apple Silicon), Node 22+ — restart your AI client afterwards. All paths
 | **[[How Recall Works]]** | The ranking pipeline (BM25 → vector → RRF → hops → staleness), the query cache, lean-vs-full payloads, and the score floor. |
 | **[[Valence and Reflex]]** | The human-memory axes: `salience`/`emotion` capture rules, salience-slowed aging, the shadow-gated ranking multiplier, the reflex lane (`recall_mode: reflex`, budgeted query-less injection), curator promotion and episodic→semantic consolidation. |
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — parameters, the `verbosity` flag, and the exact lean/full shapes. |
-| **[[Vault Map]]** | The local interactive map on `/ui` (`bastra map`): Clouds / Ring / Semantic views, the search copilot, filters, care flags, and the open graph endpoints any viewer can render from. |
+| **[[Vault Map]]** | The local interactive map on `/ui` (`bastra map`): the Mindspace universe (default), Clouds / Ring / Semantic views, the search copilot, live mode with session history, the areas manager, valence glow + usage heat, care flags, and the open graph endpoints any viewer can render from. |
 | **[[Importing Memories]]** | Skipping the cold start: the persona-aware onboarding interview (map, CLI or session), plus `bastra import` for memory lists (ChatGPT/Claude/Gemini), chunk-wise mining of a full `conversations.json` export, and local rules files — imports go through the `import-review.md` gate, nothing saved without your accept. |
 | **[[Claude Desktop]]** | Autonomous memory in the Desktop app without hooks: first-call session context, read-only tool annotations, server instructions, the one-time preferences setup — plus the Code tab's full Claude Code parity and the Cowork limitation. |
 | **[[Statusline]]** | The two live-feedback channels in Claude Code — the persistent statusline segment (per-turn calls/hits/ms + banter) and the progress line under a running tool call. Setup, banter config (`BASTRA_BANTER*`), and limits. |
@@ -45,7 +45,7 @@ macOS (Apple Silicon), Node 22+ — restart your AI client afterwards. All paths
 
 ### Status
 
-🟢 Early alpha. Read path (recall/load) and save path are functional; the reflex layer ships two of four hooks (`PreToolUse`, `SessionStart`). The vault is plain Markdown + YAML frontmatter, Obsidian-compatible, and lives on your own machine.
+🟢 Early beta. Read path (recall/load) and save path are functional; the reflex layer ships seven quiet hooks by default (SessionStart context, PreToolUse recall hints, prompt/todo/bash instrumentation, Stop save-eval). The vault is plain Markdown + YAML frontmatter, Obsidian-compatible, and lives on your own machine.
 
 ---
 
@@ -80,7 +80,7 @@ macOS (Apple Silicon), Node 22+ — danach den AI-Client neu starten. Alle Wege 
 | **[[How Recall Works]]** | Die Ranking-Pipeline (BM25 → Vector → RRF → Hops → Staleness), der Query-Cache, lean-vs-full-Payloads und der Score-Floor. |
 | **[[Valence and Reflex]]** | Die Human-Memory-Achsen: `salience`/`emotion`-Capture-Regeln, salience-verlangsamtes Altern, der shadow-gegatete Ranking-Multiplikator, die Reflex-Lane (`recall_mode: reflex`, budgetierte Injektion ohne Suchanfrage), Curator-Promotion und episodisch→semantische Konsolidierung. |
 | **[[Tools Reference]]** | `recall`, `load_memory`, `save_memory`, `find_document` — Parameter, das `verbosity`-Flag und die genauen lean/full-Formen. |
-| **[[Vault Map]]** | Die lokale interaktive Karte auf `/ui` (`bastra map`): Clouds-/Ring-/Semantic-Ansichten, der Search-Copilot, Filter, Care-Flags und die offenen Graph-Endpoints, aus denen jeder Viewer rendern kann. |
+| **[[Vault Map]]** | Die lokale interaktive Karte auf `/ui` (`bastra map`): das Mindspace-Universum (Default), Clouds-/Ring-/Semantic-Ansichten, der Search-Copilot, Live-Modus mit Session-History, der Areas-Manager, Valence-Glow + Nutzungs-Heat, Care-Flags und die offenen Graph-Endpoints, aus denen jeder Viewer rendern kann. |
 | **[[Importing Memories]]** | Den Kaltstart überspringen: das persona-bewusste Onboarding-Interview (Map, CLI oder Session), plus `bastra import` für Memory-Listen (ChatGPT/Claude/Gemini), Chunk-weises Mining eines kompletten `conversations.json`-Exports und lokale Rules-Dateien — Importe laufen durch das `import-review.md`-Gate, nichts wird ohne dein Okay gespeichert. |
 | **[[Claude Desktop]]** | Autonomes Gedächtnis in der Desktop-App ohne Hooks: First-Call-Session-Kontext, Read-only-Tool-Annotations, Server-Instructions, das einmalige Präferenzen-Setup — plus die volle Claude-Code-Parität des Code-Tabs und die Cowork-Einschränkung. |
 | **[[Statusline]]** | Die zwei Live-Feedback-Kanäle in Claude Code — das persistente Statusline-Segment (Pro-Turn calls/hits/ms + Banter) und die Progress-Zeile unter einem laufenden Tool-Call. Einrichtung, Banter-Konfig (`BASTRA_BANTER*`) und Grenzen. |
@@ -89,4 +89,4 @@ macOS (Apple Silicon), Node 22+ — danach den AI-Client neu starten. Alle Wege 
 
 ### Status
 
-🟢 Frühe Alpha. Read-Pfad (recall/load) und Save-Pfad funktionieren; die Reflex-Schicht liefert zwei von vier Hooks (`PreToolUse`, `SessionStart`). Der Vault ist reines Markdown + YAML-Frontmatter, Obsidian-kompatibel, und liegt auf deinem eigenen Rechner.
+🟢 Frühe Beta. Read-Pfad (recall/load) und Save-Pfad funktionieren; die Reflex-Schicht installiert standardmäßig sieben ruhige Hooks (SessionStart-Kontext, PreToolUse-Recall-Hints, Prompt-/Todo-/Bash-Instrumentierung, Stop-Save-Eval). Der Vault ist reines Markdown + YAML-Frontmatter, Obsidian-kompatibel, und liegt auf deinem eigenen Rechner.

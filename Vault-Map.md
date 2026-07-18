@@ -16,9 +16,12 @@ The map renders from the same open JSON any viewer can use (see *API* below) —
 
 | View | What it shows |
 |---|---|
+| **Mindspace** (default) | Your vault as a real universe: volume-spread galaxies per area, subgalaxies, solar systems, dwarfs, nebulae, background stars and the occasional shooting star. Fully mouse-navigable; recenter via button or hotkey `C`. |
 | **Clouds** | A force layout along your folder structure: one cloud per cluster (`projects/<name>` counts as its own cluster). Drag a cloud's label to rearrange — neighbors evade, and anything pushed too far drifts gently back into a comfort band around the dragged cloud. Arrangements persist locally; *Reset layout* discards them. |
-| **Ring** | A drill-down wheel over the six **memory building blocks** — projects, people, self, knowledge, rules, artifacts. Click an area's name in the band to fan it open; project areas with many entries get an instance switcher in the sidebar. The hub shows your vault image (click the center to upload/frame one; projects can carry their own emblem). |
+| **Ring** | A drill-down wheel over the six **memory building blocks** — projects, people, self, knowledge, rules, artifacts — topped by a **meta ring** for taxonomy conventions and declared skills (`bastra skills`). Click an area's name in the band to fan it open; project areas with many entries get an instance switcher in the sidebar. The hub shows your vault image (click the center to upload/frame one; projects can carry their own emblem). |
 | **Semantic** | Notes arranged by **meaning**: a PCA projection of the embedding vectors. Dashed strands are *connections you never wrote* — pairs that are semantically close but share no explicit link. Cluster colors stay, so folder-vs-meaning disagreements show at a glance. Needs the embedding index (returns 503 while it warms up). |
+
+Nodes carry two extra signals everywhere: an emotion-colored **valence glow** (from the optional `emotion`/`salience` frontmatter) and a usage-**heat core** — the more a memory is actually recalled, the hotter its center.
 
 The **structure** toggle (clusters ↔ blocks) recolors and regroups every view; each view opens in the structure it reads best in (clouds fine-grained, ring/semantic in blocks).
 
@@ -34,6 +37,14 @@ Clicking any result selects the memory on the map: inspector with the full note,
 - **Signals**: memories / unwritten notes / bridge nodes / care flags are clickable filters.
 - **Updated within**: 7/30/90-day time filter.
 - All filters combine with AND. **Ghosts** (dashed nodes) are wikilink targets that don't exist yet; **bridge halos** mark nodes whose links span foreign clusters.
+
+### Live mode & session history
+
+An opt-in **live mode** (topbar toggle, persisted) turns the map into a monitor: a new memory lands as a **supernova** with a preview card and seconds counter, reads/changes/deletes appear as typed **live notices** with anti-spam rules, nodes flash per notice kind, and newborn nodes join the running simulation — clickable, and they stay after the supernova fades. The **session history** panel (topbar button) lists everything that happened while you watched.
+
+### Areas manager
+
+Create, rename and delete top-level areas right in the browser: scopes are rewritten across the affected memories, `dokumentationen/<scope>` follows along, and deletion moves to the vault trash — never a hard delete.
 
 ### Care flags (vault care)
 
@@ -73,9 +84,12 @@ Die Karte rendert aus demselben offenen JSON, das jeder Viewer nutzen kann (sieh
 
 | Ansicht | Was sie zeigt |
 |---|---|
+| **Mindspace** (Default) | Dein Vault als echtes Universum: volume-spread Galaxien pro Bereich, Subgalaxien, Sonnensysteme, Zwerge, Nebel, Hintergrundsterne und gelegentliche Sternschnuppen. Voll maus-navigierbar; Recenter per Button oder Hotkey `C`. |
 | **Clouds** | Force-Layout entlang deiner Ordnerstruktur: eine Wolke pro Cluster (`projects/<name>` zählt als eigener Cluster). Wolken am Label ziehen — Nachbarn weichen aus, zu weit Weggedrücktes driftet sanft in ein Komfort-Band um die gezogene Wolke zurück. Anordnungen bleiben lokal gespeichert; *Reset layout* verwirft sie. |
-| **Ring** | Ein Drill-Down-Rad über die sechs **Gedächtnis-Grundbausteine** — Projekte, Personen, Selbst, Wissen, Regeln, Artefakte. Klick auf einen Bereichsnamen im Band fächert ihn auf; Projektbereiche mit vielen Einträgen bekommen einen Instanz-Umschalter in der Sidebar. Die Nabe zeigt dein Vault-Bild (Klick aufs Zentrum lädt/rahmt eines; Projekte können ein eigenes Emblem tragen). |
+| **Ring** | Ein Drill-Down-Rad über die sechs **Gedächtnis-Grundbausteine** — Projekte, Personen, Selbst, Wissen, Regeln, Artefakte — überlagert von einem **Meta-Ring** für Taxonomie-Konventionen und deklarierte Skills (`bastra skills`). Klick auf einen Bereichsnamen im Band fächert ihn auf; Projektbereiche mit vielen Einträgen bekommen einen Instanz-Umschalter in der Sidebar. Die Nabe zeigt dein Vault-Bild (Klick aufs Zentrum lädt/rahmt eines; Projekte können ein eigenes Emblem tragen). |
 | **Semantic** | Notizen angeordnet nach **Bedeutung**: eine PCA-Projektion der Embedding-Vektoren. Gestrichelte Stränge sind *Verbindungen, die du nie geschrieben hast* — semantisch nahe Paare ohne expliziten Link. Die Cluster-Farben bleiben, damit Ordner-vs-Bedeutungs-Abweichungen sofort auffallen. Braucht den Embedding-Index (503, solange er aufwärmt). |
+
+Nodes tragen überall zwei Zusatz-Signale: einen emotions-gefärbten **Valence-Glow** (aus dem optionalen `emotion`/`salience`-Frontmatter) und einen Nutzungs-**Heat-Core** — je öfter ein Memory tatsächlich abgerufen wird, desto heißer sein Zentrum.
 
 Der **Structure**-Umschalter (clusters ↔ blocks) färbt und gruppiert jede Ansicht um; jede Ansicht öffnet in der Struktur, in der sie am besten lesbar ist (Clouds feingranular, Ring/Semantic in Blöcken).
 
@@ -91,6 +105,14 @@ Ein Klick auf ein Ergebnis wählt das Memory auf der Karte aus: Inspector mit de
 - **Signals**: memories / unwritten notes / bridge nodes / care flags sind klickbare Filter.
 - **Updated within**: 7/30/90-Tage-Zeitfilter.
 - Alle Filter kombinieren per UND. **Ghosts** (gestrichelte Nodes) sind Wikilink-Ziele, die noch nicht existieren; **Bridge-Halos** markieren Nodes, deren Links fremde Cluster überspannen.
+
+### Live-Modus & Session-History
+
+Ein Opt-in-**Live-Modus** (Topbar-Toggle, persistiert) macht die Karte zum Monitor: Ein neues Memory landet als **Supernova** mit Preview-Card und Sekundenzähler, Reads/Änderungen/Löschungen erscheinen als typisierte **Live-Notices** mit Anti-Spam-Regeln, Nodes blitzen je nach Notice-Art auf, und neugeborene Nodes werden in die laufende Simulation aufgenommen — klickbar, und sie bleiben, wenn die Supernova verglüht. Das **Session-History**-Panel (Topbar-Button) listet alles, was während des Zuschauens passierte.
+
+### Areas-Manager
+
+Überbereiche direkt im Browser anlegen, umbenennen und löschen: Scopes werden über die betroffenen Memories umgeschrieben, `dokumentationen/<scope>` zieht mit, und Löschen wandert in den Vault-Trash — nie ein Hard-Delete.
 
 ### Care-Flags (Vault-Pflege)
 
