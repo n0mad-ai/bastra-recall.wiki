@@ -40,7 +40,19 @@ Clicking any result selects the memory on the map: inspector with the full note,
 
 ### Live mode & session history
 
-An opt-in **live mode** (topbar toggle, persisted) turns the map into a monitor: a new memory lands as a **supernova** with a preview card and seconds counter, reads/changes/deletes appear as typed **live notices** with anti-spam rules, nodes flash per notice kind, and newborn nodes join the running simulation — clickable, and they stay after the supernova fades. The **session history** panel (topbar button) lists everything that happened while you watched.
+An opt-in **live mode** (topbar toggle, persisted) turns the map into a monitor: a new memory lands as a **supernova** with a preview card and seconds counter, reads/changes/deletes appear as typed **live notices** with anti-spam rules, nodes flash per notice kind, and newborn nodes join the running simulation — clickable, and they stay after the supernova fades. Since v0.8.6 the notices form a **deck with a tick rail** rather than a wall of cards, and the **session history** panel (topbar button) uses the same rail. Every hit that `recall` and the edit-time hook actually serve surfaces as a notice too, so you can watch which memories your agent is being handed while it works.
+
+### Activity on the strands *(v0.8.6)*
+
+When a memory is recalled, read or written, the flare no longer stays on the node: **activity travels the edges** to its neighbours, memory to memory to memory, so a burst of work draws the shape of what is actually connected. Three sidebar controls, because ambient motion is a preference and not a feature: an **off switch**, a slider for **how long activity keeps running**, and one for **how far a bolt may leave its strand**.
+
+### Usage heat *(v0.8.6)*
+
+Nodes glow by demand rather than by attention: heat is drawn only where a memory is genuinely being used, not after a single graze, and the demand clock carries a time term so old interest fades. A node's tooltip says **why** it glows. `GET /api/v1/graph` serves the raw counts behind the normalized share, so the brightness is auditable instead of merely decorative.
+
+### Local weather *(v0.8.6, opt-in)*
+
+The map can tint its backdrop with the weather where you are — chosen by GPS or typed into a **topbar chip** that shows temperature, condition and place. Nothing is requested until you pick a place. Coordinates are rounded to roughly 11 km, and the picker states plainly, *before* you decide, that they leave the machine. The chip catches up when the tab returns from the background, so the reading is never quietly hours old.
 
 ### Areas manager
 
@@ -108,7 +120,19 @@ Ein Klick auf ein Ergebnis wählt das Memory auf der Karte aus: Inspector mit de
 
 ### Live-Modus & Session-History
 
-Ein Opt-in-**Live-Modus** (Topbar-Toggle, persistiert) macht die Karte zum Monitor: Ein neues Memory landet als **Supernova** mit Preview-Card und Sekundenzähler, Reads/Änderungen/Löschungen erscheinen als typisierte **Live-Notices** mit Anti-Spam-Regeln, Nodes blitzen je nach Notice-Art auf, und neugeborene Nodes werden in die laufende Simulation aufgenommen — klickbar, und sie bleiben, wenn die Supernova verglüht. Das **Session-History**-Panel (Topbar-Button) listet alles, was während des Zuschauens passierte.
+Ein Opt-in-**Live-Modus** (Topbar-Toggle, persistiert) macht die Karte zum Monitor: Ein neues Memory landet als **Supernova** mit Preview-Card und Sekundenzähler, Reads/Änderungen/Löschungen erscheinen als typisierte **Live-Notices** mit Anti-Spam-Regeln, Nodes blitzen je nach Notice-Art auf, und neugeborene Nodes werden in die laufende Simulation aufgenommen — klickbar, und sie bleiben, wenn die Supernova verglüht. Seit v0.8.6 stapeln sich die Notices als **Deck mit Tick-Leiste** statt als Kartenwand, und das **Session-History**-Panel (Topbar-Button) nutzt dieselbe Leiste. Auch jeder Treffer, den `recall` und der Edit-Hook tatsächlich ausliefern, erscheint als Notice — man sieht also zu, welche Memories der Agent gerade in die Hand bekommt.
+
+### Aktivität auf den Strängen *(v0.8.6)*
+
+Wird ein Memory abgerufen, gelesen oder geschrieben, bleibt das Aufleuchten nicht mehr am Knoten: **Aktivität wandert die Kanten entlang** zu den Nachbarn, Memory für Memory, sodass eine Arbeitsphase die Form dessen zeichnet, was tatsächlich zusammenhängt. Drei Regler in der Sidebar, weil ambiente Bewegung Geschmackssache ist und kein Feature: ein **Aus-Schalter**, ein Regler für die **Laufdauer** und einer dafür, **wie weit ein Blitz seinen Strang verlassen darf**.
+
+### Nutzungs-Heat *(v0.8.6)*
+
+Knoten glühen nach Nachfrage statt nach Aufmerksamkeit: Heat wird nur gezeichnet, wo ein Memory wirklich benutzt wird, nicht nach einem einzelnen Streifschuss, und die Nachfrage-Uhr trägt einen Zeitterm, sodass altes Interesse verblasst. Der Tooltip eines Knotens sagt, **warum** er glüht. `GET /api/v1/graph` liefert die Rohzahlen hinter dem normalisierten Anteil mit — die Helligkeit ist damit nachprüfbar und nicht bloß Dekoration.
+
+### Lokales Wetter *(v0.8.6, opt-in)*
+
+Die Karte kann ihren Hintergrund mit dem Wetter an deinem Ort einfärben — per GPS gewählt oder in einen **Topbar-Chip** getippt, der Temperatur, Zustand und Ort zeigt. Vor der Ortswahl wird nichts angefragt. Koordinaten werden auf rund 11 km gerundet, und der Picker sagt **vor** der Entscheidung klar, dass sie das Gerät verlassen. Kommt der Tab aus dem Hintergrund zurück, holt der Chip nach — der Wert ist nie still veraltet.
 
 ### Areas-Manager
 

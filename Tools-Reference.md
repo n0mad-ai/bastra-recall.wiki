@@ -38,6 +38,12 @@ Key fields: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `p
 
 Admission rules (v0.8.0): no negative capability claims (capture the fix, not the failure as a constraint), no stale-in-7-days artifacts (task progress, PR numbers), declarative facts instead of imperative self-directives. `save_quality` flags obvious violations as advisories.
 
+### `archive_memory`
+
+Retire a memory into the vault trash — recoverable, never `rm`. Added in v0.8.5 as the closing move of **intake adoption**: once an imported memory has been rewritten into the full format as a new memory, `archive_memory` clears the original out of the living vault. `superseded_by` is stamped into the archived copy, so a later audit can see from the trash folder where each memory was adopted to.
+
+Takes `id` and an optional `superseded_by`. It is **not** a general delete: use it for intake originals you have just adopted, or for a memory the user explicitly retires — never to tidy up on your own initiative.
+
 ### `find_document` / `read_document`
 
 Search and read documents in the vault (PDFs, scans with OCR), separate from memories.
@@ -97,6 +103,12 @@ Eine Memory als Markdown-File mit YAML-Frontmatter persistieren. Autonom speiche
 Kernfelder: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `project-fact` \| `decision` \| `workflow` \| `meta-working` \| `reference`), `summary` (≤400 Zeichen), `body`, `topic_path`, `tags`, `scope`, und **`recall_when`** — 2–4 konkrete Trigger-Phrasen, das höchstgewichtete Suchfeld. `overwrite: true` aktualisiert eine bestehende id statt zu erroren. `write_origin` (`user-directed` | `agent-session` | `capture-review`, seit v0.8.0) hält fest, wer die Memory verfasst hat: `user-directed` nur setzen, wenn der Mensch explizit ums Merken gebeten hat — solche Memories sind für automatisierte Lifecycle-Pässe (Curator) tabu; weggelassen = `agent-session`, ein Overwrite ohne das Feld erhält die bestehende Provenance. Seit v0.8.2 ergänzen drei optionale Human-Memory-Achsen das Schema (siehe [[Valence and Reflex]]): `salience` (0–1, verlangsamt das Staleness-Altern und speist den shadow-gegateten Ranking-Multiplikator), `emotion` (`frustration` \| `success` \| `risk` \| `neutral`, in der Map als Valence-Glow gerendert) und `recall_mode: "reflex"` (deterministische prompt-getriggerte Injektion — nur nach expliziter User-Bestätigung setzen). Ein Overwrite ohne diese Felder erhält bestehende Werte.
 
 Admission-Rules (v0.8.0): keine negativen Capability-Behauptungen (den Fix festhalten, nicht das Scheitern als Constraint), keine In-7-Tagen-stale-Artefakte (Task-Fortschritt, PR-Nummern), deklarative Fakten statt imperativer Selbst-Direktiven. `save_quality` markiert offensichtliche Verstöße als Advisories.
+
+### `archive_memory`
+
+Eine Memory in den Vault-Trash zurückziehen — wiederherstellbar, nie `rm`. Seit v0.8.5 der Abschluss der **Intake-Adoption**: Sobald eine importierte Memory als neue Memory ins Vollformat überführt wurde, räumt `archive_memory` das Original aus dem lebenden Vault. `superseded_by` wird in die archivierte Kopie gestempelt, damit ein späteres Audit am Trash-Ordner ablesen kann, wohin adoptiert wurde.
+
+Nimmt `id` und optional `superseded_by`. **Kein** generisches Delete: gedacht für Intake-Originale, die gerade adoptiert wurden, oder für eine Memory, die der Nutzer ausdrücklich zurückzieht — niemals zum eigenmächtigen Aufräumen.
 
 ### `find_document` / `read_document`
 

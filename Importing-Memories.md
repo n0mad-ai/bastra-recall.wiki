@@ -55,6 +55,14 @@ Imports a whole folder of foreign memory files in one command — the exception 
 
 Foreign memories are exactly what the vault's admission rules warn about: stale facts, negative capability claims, imperative self-directives. That's why every path stages instead of saving. Your next AI session sees the open candidates via the session hook and offers to distill them: accepted items become real memories (typed, triggered, deduped, stamped `write_origin: "capture-review"`); rejected ones are ticked off and never resurface — the staging file dedupes against every entry, including rejected ones.
 
+### Intake adoption *(v0.8.5)*
+
+`bastra import vault` lands foreign memories in an isolated intake area (`memories/imported/<label>/`, scope = the import label, tag `imported`). They are findable immediately, but they carry only transcribed metadata: no real `recall_when`, no relations. Writing all of that up front would mean inventing triggers for memories nobody has used yet.
+
+So the missing structure is minted at the one moment it exists for free — **when a memory actually proves useful**. If a hit from the intake area genuinely helps the task at hand, it is adopted right there: rewritten into the full format, with `recall_when` built from the trigger that just fired, links to the memories it connects with, and `source: "migrated:<original-id>"`. The original then goes to the trash via [[Tools Reference|`archive_memory`]] with `superseded_by` stamped on it, so the adoption stays auditable from both ends. At most one adoption per turn — it must never derail the work you were doing.
+
+The curator watches for intake memories that keep earning their recalls (≥ 2 acted-on recalls in 30 days, `BASTRA_ADOPTION_PROMOTION_MIN`) and proposes them as adoption candidates through the pending-suggestions relay. It only ever proposes; it never rewrites a memory by itself.
+
 ---
 
 ## 🇩🇪 Deutsch
@@ -111,3 +119,11 @@ Importiert einen ganzen Ordner fremder Memory-Dateien in einem Befehl — die Au
 ### Das Review-Gate
 
 Fremde Memories sind genau das, wovor die Admission-Rules des Vaults warnen: veraltete Fakten, negative Capability-Claims, imperative Selbst-Anweisungen. Deshalb staged jeder Weg, statt zu speichern. Deine nächste AI-Session sieht die offenen Kandidaten über den Session-Hook und bietet die Destillation an: Akzeptierte werden echte Memories (typisiert, mit Triggern, dedupliziert, gestempelt mit `write_origin: "capture-review"`); abgelehnte werden abgehakt und tauchen nie wieder auf — die Staging-Datei dedupliziert gegen jeden Eintrag, auch abgelehnte.
+
+### Intake-Adoption *(v0.8.5)*
+
+`bastra import vault` legt fremde Memories in einem isolierten Intake-Bereich ab (`memories/imported/<label>/`, Scope = das Import-Label, Tag `imported`). Sie sind sofort auffindbar, tragen aber nur übernommene Metadaten: kein echtes `recall_when`, keine Beziehungen. All das vorab zu schreiben hieße, Trigger für Memories zu erfinden, die noch niemand benutzt hat.
+
+Die fehlende Struktur entsteht deshalb in dem einen Moment, in dem sie umsonst zu haben ist — **wenn eine Memory sich tatsächlich als nützlich erweist**. Hilft ein Treffer aus dem Intake-Bereich wirklich bei der laufenden Aufgabe, wird er genau dort adoptiert: ins Vollformat überführt, mit einem `recall_when` aus dem Trigger, der gerade gefeuert hat, mit Verknüpfungen zu den Memories, an die er anschließt, und mit `source: "migrated:<original-id>"`. Das Original wandert per [[Tools Reference|`archive_memory`]] in den Trash, `superseded_by` eingestempelt — die Adoption bleibt von beiden Seiten nachvollziehbar. Höchstens eine Adoption pro Zug; die eigentliche Arbeit darf sie nie unterbrechen.
+
+Der Curator beobachtet, welche Intake-Memories ihre Recalls wiederholt verdienen (≥ 2 acted-on Recalls in 30 Tagen, `BASTRA_ADOPTION_PROMOTION_MIN`), und schlägt sie über den Pending-Suggestions-Kanal als Adoptionskandidaten vor. Er schlägt nur vor — er schreibt nie selbst um.
