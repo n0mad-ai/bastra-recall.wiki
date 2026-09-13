@@ -1,99 +1,61 @@
-# How Recall Works
+# How Recall Works / Wie der Abruf funktioniert
 
-## 🇬🇧 English
+## English
 
-A `recall(query, k)` runs a multi-stage pipeline in `@bastra-recall/core` (`search.ts`). Each stage emits a start/stop event so latency can be streamed and logged.
+Bastra Recall searches for memories that may help with the current task. It first returns short candidates; the assistant loads the full text of the ones it needs. A search result is a starting point for checking relevance, not proof that the memory answers the question.
 
-### The pipeline
+### From question to context
 
-```
-query.parse → [cache.hit] → bm25.search → vector.search → rrf.fuse → hops.expand → staleness.rank → done
-```
+1. Keyword search matches the question against memory titles, summaries, tags, triggers and bodies.
+2. If configured and available, embeddings add matches based on meaning.
+3. The service combines rankings, applies the relevant filters and returns candidates. The current branch also includes relevance evidence and per-call context-budget handling; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for release availability.
+4. The assistant checks the candidates and uses `load_memory` to read the useful entries before applying them.
 
-1. **query.parse** — tokenize/validate the query.
-2. **cache.hit** *(optional)* — a 30-second LRU query cache (max 100 entries). On a hit, the rest of the pipeline is skipped and `done` fires immediately. Invalidated on any vault change.
-3. **bm25.search** — full-text search over a MiniSearch index. Field weights: **`recall_when` ×5**, `title` ×4, `tags` ×3, then `summary`, `topic_path`, `body`. `recall_when` is the highest-weighted field, which is why good `recall_when` phrases at save time matter most.
-4. **vector.search** *(hybrid only)* — embedding similarity, if an embedding provider is configured (Ollama `embeddinggemma` or OpenAI). Skipped when no embeddings exist (then recall is BM25-only).
-5. **rrf.fuse** *(hybrid only)* — Reciprocal-Rank-Fusion merges the BM25 and vector rankings into one score.
-6. **hops.expand** *(if `expand_hops=1`)* — after the direct hits, pull in their 1-hop neighbors via `related_via` links, with a reduced score, tagged `hop: "1-hop"`.
-7. **staleness.rank** — re-rank by lifecycle. Each memory's score is multiplied by a freshness factor: **fresh ×1.0, aging ×0.85, stale ×0.5, expired ×0.2**. Type-specific expiration windows (e.g. lessons age slower than project-facts).
+`recall_when` describes situations where a memory should be useful. Clear, concrete triggers help retrieval. Outdated or irrelevant memories still need review; finding a note does not make its contents correct.
 
-The result is the top-`k` hits, each with a `score`.
+### Reading scores
 
-### Score bands (what the assistant does with a hit)
-
-| Score | Meaning |
+| Field | How to interpret it |
 |---|---|
-| **≥ ~100** | Strong match. `load_memory` and apply before acting. |
-| **30–100** | Read the summary; load only if directly relevant. |
-| **< 30** | Noise. `recall` drops these by default (the score floor). |
+| `score_kind: rrf` | A combined rank score. A high value reflects position in the search lists, not a probability of relevance. |
+| `score_kind: bm25` | A keyword-search score on a different scale. Do not apply fused score bands to it. |
+| `score_arms`, `score_version` | Scores are comparable only within the same arm set and formula version. |
+| `weak_result`, degradation or evidence metadata | Read these alongside the title and summary. A high-ranked candidate can still lack evidence of relevance. |
 
-The **score floor** (`BASTRA_RECALL_FLOOR`, default 30) is applied in `recallHandler`: hits below it never leave the daemon, so tail-noise doesn't cost context. Override per call with `min_score`.
+`min_score` is a score filter, not a confidence threshold. Increasing it does not prove that the remaining results are useful. An empty result can be the appropriate answer when the vault has no relevant memory.
 
-### Lean vs. full payloads (#50)
+### Context and performance
 
-`recall` returns **lean** payloads by default to keep Claude's context small. The assistant validates from the lean candidate, then `load_memory`s only what it needs — a two-step flow.
+Lean results avoid loading every full note into the conversation. This reduces the search response size; it is not a promise about total session token use. `verbosity: "full"` adds diagnostic details. Where available, `max_tokens` limits the estimated size of one recall response; the session-wide budget is a separate feature and currently measured in shadow mode.
 
-| | **lean (default)** | **`verbosity: "full"`** |
-|---|---|---|
-| per hit | `id, title, type, scope, summary, score` | + `matched_terms, mode, hop, topic_path` |
-| `summary` | truncated to ~160 chars (word boundary + …) | full (≤400 chars) |
-| top-level `stages` block | omitted | included |
+The service caches queries and can fall back to keyword search when semantic search is unavailable. Runtime measurements depend on the vault, query, model and warm-up state. For exact ranking, cache and lifecycle behavior, use the maintained [architecture reference](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/architecture.md#search-and-recall) and [tool definitions](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts).
 
-Use `verbosity: "full"` for debugging or for UIs that render the extra fields (e.g. the Mac-App). On the Claude Code MCP path, the forwarder additionally drops its synthesized `stages` block and uses `expand_hops=0` (exactly `k` hits).
+## Deutsch
 
-Measured saving on a real 141-memory vault: **~32 %** per recall vs. full, mostly from dropping `matched_terms` and `stages`. See `scripts/measure-recall-payload.ts`.
+Bastra Recall sucht nach Erinnerungen, die bei der aktuellen Aufgabe helfen könnten. Zuerst liefert es kurze Kandidaten; der Assistent lädt den vollständigen Text der benötigten Einträge. Ein Suchtreffer ist ein Ausgangspunkt zur Relevanzprüfung, kein Beweis dafür, dass die Erinnerung die Frage beantwortet.
 
-### `load_memory` (step two)
+### Von der Frage zum Kontext
 
-`load_memory(id)` returns the full content. Lean by default: essential frontmatter + body with the auto-related section stripped; `verbosity: "full"` returns the complete frontmatter (`related_via` cosines, `source`, `confidence`, …) and the raw body.
+1. Die Stichwortsuche gleicht die Frage mit Titeln, Zusammenfassungen, Tags, Auslösern und Texten ab.
+2. Wenn eingerichtet und verfügbar, ergänzen Embeddings Treffer anhand ihrer Bedeutung.
+3. Der Dienst verbindet Ranglisten, wendet passende Filter an und liefert Kandidaten. Der aktuelle Branch enthält außerdem Relevanzevidenz und Kontextbudgets pro Aufruf; den Veröffentlichungsstand nennt der [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
+4. Der Assistent prüft die Kandidaten und liest nützliche Einträge mit `load_memory`, bevor er sie anwendet.
 
----
+`recall_when` beschreibt Situationen, in denen eine Erinnerung nützlich sein soll. Klare, konkrete Auslöser erleichtern den Abruf. Veraltete oder unpassende Erinnerungen benötigen weiterhin Prüfung; das Finden einer Notiz macht ihren Inhalt nicht automatisch richtig.
 
-## 🇩🇪 Deutsch
+### Scores verstehen
 
-Ein `recall(query, k)` durchläuft eine mehrstufige Pipeline in `@bastra-recall/core` (`search.ts`). Jede Stage emittiert ein Start-/Stop-Event, damit Latenz gestreamt und geloggt werden kann.
-
-### Die Pipeline
-
-```
-query.parse → [cache.hit] → bm25.search → vector.search → rrf.fuse → hops.expand → staleness.rank → done
-```
-
-1. **query.parse** — Query tokenisieren/validieren.
-2. **cache.hit** *(optional)* — ein 30-Sekunden-LRU-Query-Cache (max 100 Einträge). Bei Treffer wird der Rest der Pipeline übersprungen und `done` feuert sofort. Invalidiert bei jeder Vault-Änderung.
-3. **bm25.search** — Volltextsuche über einen MiniSearch-Index. Feld-Gewichte: **`recall_when` ×5**, `title` ×4, `tags` ×3, dann `summary`, `topic_path`, `body`. `recall_when` ist das höchstgewichtete Feld — deshalb sind gute `recall_when`-Phrasen beim Speichern am wichtigsten.
-4. **vector.search** *(nur hybrid)* — Embedding-Ähnlichkeit, falls ein Embedding-Provider konfiguriert ist (Ollama `embeddinggemma` oder OpenAI). Übersprungen, wenn keine Embeddings existieren (dann ist Recall BM25-only).
-5. **rrf.fuse** *(nur hybrid)* — Reciprocal-Rank-Fusion verschmilzt BM25- und Vector-Ranking zu einem Score.
-6. **hops.expand** *(bei `expand_hops=1`)* — nach den direkten Treffern deren 1-Hop-Nachbarn über `related_via`-Links einhängen, mit reduziertem Score, markiert als `hop: "1-hop"`.
-7. **staleness.rank** — Re-Ranking nach Lifecycle. Der Score jeder Memory wird mit einem Frische-Faktor multipliziert: **fresh ×1.0, aging ×0.85, stale ×0.5, expired ×0.2**. Typ-spezifische Ablauffenster (z.B. altern Lessons langsamer als Project-Facts).
-
-Ergebnis sind die Top-`k`-Hits, je mit `score`.
-
-### Score-Bänder (was der Assistent mit einem Hit tut)
-
-| Score | Bedeutung |
+| Feld | Bedeutung |
 |---|---|
-| **≥ ~100** | Starker Match. `load_memory` und vor dem Handeln anwenden. |
-| **30–100** | Summary lesen; nur laden, wenn direkt relevant. |
-| **< 30** | Rauschen. `recall` dropt diese standardmäßig (Score-Floor). |
+| `score_kind: rrf` | Ein kombinierter Rangwert. Ein hoher Wert beschreibt die Position in Suchlisten, keine Wahrscheinlichkeit für Relevanz. |
+| `score_kind: bm25` | Ein Stichwort-Suchwert auf einer anderen Skala. Die Score-Bänder kombinierter Rangwerte gelten hier nicht. |
+| `score_arms`, `score_version` | Werte sind nur bei gleichen Sucharmen und gleicher Formelversion vergleichbar. |
+| `weak_result`, Hinweise auf Fallback oder Relevanzevidenz | Zusammen mit Titel und Zusammenfassung prüfen. Auch ein hoch platzierter Kandidat kann ohne passende Relevanzevidenz sein. |
 
-Der **Score-Floor** (`BASTRA_RECALL_FLOOR`, Default 30) wird in `recallHandler` angewandt: Hits darunter verlassen den Daemon nie, sodass Tail-Rauschen keinen Context kostet. Pro Call mit `min_score` überschreibbar.
+`min_score` filtert einen Rangwert und ist keine Vertrauensschwelle. Ein höherer Wert beweist nicht, dass die verbleibenden Treffer nützlich sind. Ein leeres Ergebnis kann richtig sein, wenn der Vault keine passende Erinnerung enthält.
 
-### Lean vs. full Payloads (#50)
+### Kontext und Laufzeit
 
-`recall` liefert standardmäßig **lean** Payloads, um Claudes Context klein zu halten. Der Assistent validiert anhand des lean-Kandidaten und `load_memory`t dann nur das Nötige — ein Zwei-Schritt-Flow.
+Kompakte Treffer verhindern, dass jede vollständige Notiz direkt in der Unterhaltung landet. Das verkleinert die Suchantwort; es verspricht keine bestimmte Token-Ersparnis für die gesamte Sitzung. `verbosity: "full"` ergänzt Diagnosedetails. Soweit verfügbar, begrenzt `max_tokens` die geschätzte Größe einer einzelnen Abrufantwort; das globale Sitzungsbudget ist eine separate Funktion und wird derzeit im Shadow-Modus gemessen.
 
-| | **lean (Default)** | **`verbosity: "full"`** |
-|---|---|---|
-| pro Hit | `id, title, type, scope, summary, score` | + `matched_terms, mode, hop, topic_path` |
-| `summary` | auf ~160 Zeichen gekürzt (Wortgrenze + …) | voll (≤400 Zeichen) |
-| top-level `stages`-Block | weggelassen | enthalten |
-
-`verbosity: "full"` für Debugging oder UIs, die die Extra-Felder rendern (z.B. die Mac-App). Auf dem Claude-Code-MCP-Pfad dropt der Forwarder zusätzlich seinen synthetisierten `stages`-Block und nutzt `expand_hops=0` (genau `k` Hits).
-
-Gemessene Ersparnis auf einem echten 141-Memory-Vault: **~32 %** pro Recall vs. full, vor allem durch Wegfall von `matched_terms` und `stages`. Siehe `scripts/measure-recall-payload.ts`.
-
-### `load_memory` (Schritt zwei)
-
-`load_memory(id)` liefert den vollen Inhalt. Lean by default: essenzielle Frontmatter + body ohne Auto-Related-Section; `verbosity: "full"` liefert die komplette Frontmatter (`related_via`-Cosines, `source`, `confidence`, …) und den rohen body.
+Der Dienst speichert Suchergebnisse zwischen und kann bei nicht verfügbarer semantischer Suche auf Stichwörter zurückfallen. Laufzeiten hängen von Vault, Anfrage, Modell und Aufwärmzustand ab. Genaue Details zu Ranking, Cache und Lebenszyklus stehen in der gepflegten [Architekturreferenz](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/architecture.md#search-and-recall) und den [Tool-Definitionen](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts).

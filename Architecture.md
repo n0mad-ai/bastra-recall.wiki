@@ -2,6 +2,8 @@
 
 ## 🇬🇧 English
 
+This is a contributor reference. For setup, start with [[Home]]; for data boundaries, see [[Privacy]].
+
 ### Components
 
 `bastra-recall` is a TypeScript monorepo (`packages/`):
@@ -11,7 +13,7 @@
 | **`@bastra-recall/core`** | The engine. Vault loader (`vault.ts`), BM25 index + hybrid recall pipeline (`search.ts`), embeddings (`embeddings.ts`), save path + frontmatter schema (`save.ts`, `schema.ts`). No transport, no I/O beyond the vault. |
 | **`@bastra-recall/daemon`** | The process. Wraps core in two transports — **MCP over stdio** (`index.ts`) and **HTTP REST** (`http.ts`) — plus the tool handlers (`tool-handlers.ts`), the reflex hooks (`hook.ts`, `session-hook.ts`), the MCP forwarder (`mcp-forwarder.ts`), and telemetry. |
 | **`skill`** | The Claude Code Skill (`SKILL.md`) — the trigger discipline that teaches the assistant *when* to save and recall. |
-| **`@bastra-recall/statusline`** | A powerline statusline segment showing live recall stats + vault size, fed out-of-band (Claude Code does not render MCP progress in the TUI). |
+| **`@bastra-recall/statusline`** | A powerline statusline segment showing live recall stats + vault size, fed out-of-band (see [[Statusline]] for client-version support for MCP progress). |
 
 ### One daemon, many clients
 
@@ -65,11 +67,13 @@ This trips people up. The `mcp-forwarder` does **not** send the `recall` tool ca
 
 - The **forwarder** dies with its client session (stdin EOF / SIGTERM). If the shared daemon is down when a tool call arrives, the forwarder **auto-spawns** it.
 - The **daemon** self-terminates after `BASTRA_DAEMON_IDLE_SHUTDOWN_MS` (default 30 min) of no activity — `/health` pings don't count as activity. The next recall respawns it. This keeps the process table clean (no orphaned daemons after sessions end).
-- **Restart rule:** to pick up new daemon code, just `pkill -f "packages/daemon/dist/index.js"` and let the forwarder respawn it. Do **not** manually `nohup node dist/index.js` — that creates an orphan that fights the auto-spawn for the port.
+- **Updates:** use `bastra update` for a managed installation; see [[Updating]]. After changing forwarder code in a source checkout, start a new client session. Use `bastra doctor` to diagnose the running installation rather than relying on a process-name match.
 
 ---
 
 ## 🇩🇪 Deutsch
+
+Diese Referenz richtet sich an Mitwirkende. Für die Einrichtung beginne bei [[Home]], für Datengrenzen bei [[Privacy]].
 
 ### Komponenten
 
@@ -80,7 +84,7 @@ This trips people up. The `mcp-forwarder` does **not** send the `recall` tool ca
 | **`@bastra-recall/core`** | Die Engine. Vault-Loader (`vault.ts`), BM25-Index + Hybrid-Recall-Pipeline (`search.ts`), Embeddings (`embeddings.ts`), Save-Pfad + Frontmatter-Schema (`save.ts`, `schema.ts`). Kein Transport, keine I/O außer dem Vault. |
 | **`@bastra-recall/daemon`** | Der Prozess. Verpackt core in zwei Transports — **MCP über stdio** (`index.ts`) und **HTTP REST** (`http.ts`) — plus Tool-Handler (`tool-handlers.ts`), Reflex-Hooks (`hook.ts`, `session-hook.ts`), MCP-Forwarder (`mcp-forwarder.ts`) und Telemetry. |
 | **`skill`** | Der Claude-Code-Skill (`SKILL.md`) — die Trigger-Disziplin, die dem Assistenten beibringt, *wann* gespeichert und abgerufen wird. |
-| **`@bastra-recall/statusline`** | Ein Powerline-Statusline-Segment mit Live-Recall-Stats + Vault-Größe, out-of-band gefüttert (Claude Code rendert MCP-Progress nicht im TUI). |
+| **`@bastra-recall/statusline`** | Ein Powerline-Statusline-Segment mit Live-Recall-Stats + Vault-Größe, out-of-band gefüttert (Client-Versionen mit MCP-Progress-Unterstützung stehen unter [[Statusline]]). |
 
 ### Ein Daemon, viele Clients
 
@@ -134,4 +138,4 @@ Hierüber stolpert man. Der `mcp-forwarder` schickt den `recall`-Tool-Call **nic
 
 - Der **Forwarder** stirbt mit seiner Client-Session (stdin-EOF / SIGTERM). Ist der geteilte Daemon beim Eintreffen eines Tool-Calls unten, **auto-spawnt** der Forwarder ihn.
 - Der **Daemon** beendet sich nach `BASTRA_DAEMON_IDLE_SHUTDOWN_MS` (Default 30 min) ohne Aktivität — `/health`-Pings zählen nicht als Aktivität. Der nächste Recall respawnt ihn. Das hält die Prozessliste sauber (keine verwaisten Daemons nach Session-Ende).
-- **Restart-Regel:** Um neuen Daemon-Code zu laden, einfach `pkill -f "packages/daemon/dist/index.js"` und den Forwarder respawnen lassen. **Nicht** manuell `nohup node dist/index.js` — das erzeugt einen Orphan, der mit dem Auto-Spawn um den Port kämpft.
+- **Updates:** Nutze bei einer verwalteten Installation `bastra update`; siehe [[Updating]]. Nach Änderungen am Forwarder in einem Quellcode-Checkout beginne eine neue Client-Sitzung. `bastra doctor` prüft die laufende Installation zuverlässiger als ein Prozessnamenvergleich.

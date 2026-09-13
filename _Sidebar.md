@@ -1,15 +1,17 @@
-### Bastra.Recall Wiki
+### Bastra Recall
 
 - [[Home]]
 - [[System Requirements]]
-- [[Architecture]]
+- [[Claude Desktop]]
+- [Codex + ChatGPT Desktop](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md)
+- [[Importing Memories]]
+- [[Vault Map]]
+- [[Privacy]]
+- [[Updating]]
+- [[Statusline]]
+- [[Product Docs]]
+- [[Bastra Commons]]
 - [[How Recall Works]]
 - [[Valence and Reflex]]
 - [[Tools Reference]]
-- [[Vault Map]]
-- [[Importing Memories]]
-- [[Claude Desktop]]
-- [[Statusline]]
-- [[Updating]]
-- [[Bastra Commons]]
-- [[Product Docs]]
+- [[Architecture]]

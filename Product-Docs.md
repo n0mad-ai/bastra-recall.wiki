@@ -9,7 +9,7 @@
 
 ### What it is
 
-Beyond memories (lessons, decisions, project facts), the vault can hold **product documentation**: docs written for the *end user* of whatever you're building — "what does this feature do, how do I use it, what are the quirks". They live as plain markdown in your vault:
+Keep your project’s user guide up to date as its features change. Beyond memories (lessons, decisions, project facts), the vault can hold **product documentation**: docs written for the *end user* of whatever you're building — "what does this feature do, how do I use it, what are the quirks". They live as plain markdown in your vault:
 
 ```
 <vault>/
@@ -55,7 +55,7 @@ With `docs.mode` set to `suggest` or `auto`, the **SessionStart hook** injects a
 - **Audience**: the end user. Features, usage, tips, quirks — in the configured `docs.language`.
 - **Mode**: `suggest` proposes the update first (one line) and writes only after you agree; `auto` writes autonomously and acks in one line.
 
-The opt-in **Stop hook** complements this: its feature-completion suggestion (user-confirmed `git commit` + several source files) reminds the agent to also refresh the affected product doc.
+The optional **Stop hook** (enabled by default by the CLI) complements this: its feature-completion suggestion (user-confirmed `git commit` + several source files) reminds the agent to also refresh the affected product doc.
 
 ### Ranking
 
@@ -71,7 +71,7 @@ Product docs share `type: doc` with document sidecars. In the default `recall` t
 
 ### Was es ist
 
-Neben Memories (Lessons, Decisions, Project-Facts) kann der Vault **Produkt-Dokumentation** führen: Doku, geschrieben für den *Endnutzer* dessen, was du baust — „was tut das Feature, wie benutze ich es, welche Eigenheiten gibt es". Sie liegt als reines Markdown im Vault:
+Lass die Anleitung deines Projekts mit seinen Funktionen mitwachsen. Neben Erinnerungen an Entscheidungen und Erkenntnisse kann der Vault **Produkt-Dokumentation** führen: Doku, geschrieben für den *Endnutzer* dessen, was du baust — „was tut das Feature, wie benutze ich es, welche Eigenheiten gibt es". Sie liegt als reines Markdown im Vault:
 
 ```
 <vault>/
@@ -117,7 +117,7 @@ Mit `docs.mode` auf `suggest` oder `auto` injiziert der **SessionStart-Hook** ei
 - **Zielgruppe**: der Endnutzer. Features, Bedienung, Tipps, Eigenheiten — in der konfigurierten `docs.language`.
 - **Modus**: `suggest` schlägt das Update erst vor (eine Zeile) und schreibt erst nach Zustimmung; `auto` schreibt selbstständig und ackt einzeilig.
 
-Der Opt-in-**Stop-Hook** ergänzt das: Seine Feature-Completion-Suggestion (User-bestätigter `git commit` + mehrere Source-Files) erinnert den Agent daran, auch die betroffene Produkt-Doku aufzufrischen.
+Der optionale **Stop-Hook** (im CLI standardmäßig aktiviert) ergänzt das: Seine Feature-Completion-Suggestion (User-bestätigter `git commit` + mehrere Source-Files) erinnert den Agent daran, auch die betroffene Produkt-Doku aufzufrischen.
 
 ### Ranking
 

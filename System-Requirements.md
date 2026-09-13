@@ -1,120 +1,65 @@
-# Bastra.Recall — System Requirements
+# System Requirements / Systemvoraussetzungen
 
-> What you need to run the local daemon, and how the embedding (semantic-recall) options trade off.
-> Was du brauchst, um den lokalen Daemon zu betreiben, und wie die Embedding-Optionen (semantischer Recall) sich unterscheiden.
+## English
 
----
-
-## 🇬🇧 English
+Start with the [guided installer](https://github.com/n0mad-ai/bastra-recall#install). The [README support matrix](https://github.com/n0mad-ai/bastra-recall#supported-platforms) is the canonical platform and client list.
 
 ### Platforms
 
-| Platform | Status |
+| Platform | Support |
 |---|---|
-| **macOS — Apple Silicon** | ✅ Supported |
-| macOS — Intel | ⚠️ Untested |
-| **Windows** | 🛣️ Planned — see the [Windows Support milestone](https://github.com/n0mad-ai/bastra-recall/milestone/11) ([epic #86](https://github.com/n0mad-ai/bastra-recall/issues/86)) |
-| Linux | ❌ Not yet (the daemon is Node, but the installer + autostart are macOS-only) |
+| macOS — Apple Silicon and Intel | Supported: Homebrew or npm, optional LaunchAgent, Claude Desktop extension and compiled hook client |
+| Linux — x86_64 and arm64 | Daemon, CLI, MCP and hooks through npm. No macOS LaunchAgent, `.mcpb` extension installation, `open_document` or Homebrew install path |
+| Windows | Not covered or tested; no compiled hook client |
 
-bastra-recall is **macOS-only today**: the daemon runs as a launchd LaunchAgent, config and vault live under `~/Library/Application Support`, and the document/OCR path is darwin-only. Windows is on the roadmap — the port is broken down into a service manager, cross-platform paths, a Windows Ollama bundle, and a document/OCR backend (see the milestone).
+npm and source installations require **Node 22+**. On supported platforms, the MCP forwarder starts the shared daemon when needed. On macOS, `bastra autostart on` optionally keeps it running; it is not required for normal MCP use.
 
-### Recall modes (embeddings)
+### Choose a search mode
 
-Recall is **hybrid**: a lexical half (BM25) always works; a semantic half needs an embedding provider. You pick the provider with `BASTRA_EMBEDDING_PROVIDER`:
-
-| Mode | Enable | Local cost | Privacy | Recall quality |
-|---|---|---|---|---|
-| **Ollama (local)** — recommended | `BASTRA_EMBEDDING_PROVIDER=ollama` (model `embeddinggemma`) | tiny — see below | 🔒 everything stays on your machine | full semantic + BM25 |
-| **OpenAI (cloud)** | `BASTRA_EMBEDDING_PROVIDER=openai` + `OPENAI_API_KEY` | ~none | ⚠️ vault text is sent to OpenAI | full semantic + BM25 |
-| **BM25 only** *(default if unset)* | leave unset | none | 🔒 local | keyword only — no semantic matches |
-
-> **Activating it:** on macOS, `bastra install` detects Ollama and — if it's missing — offers to install it via Homebrew, pull `embeddinggemma`, and start it as a local login service. With no provider set, recall stays on **BM25-only** (no semantic matches), but `bastra status` shows the active mode — it's never silently off.
-
-**Setup paths:**
-
-```bash
-# Automatic (recommended) — detects, asks, installs via Homebrew, pulls, activates:
-bastra install --ollama          # --no-ollama to skip
-
-# Manual:
-brew install ollama
-ollama pull embeddinggemma        # ~621 MB, one time
-bastra config set embedding.provider ollama
-
-# Ollama runs at login by default; turn the service off with:
-bastra config set ollama.autostart off
-```
-
-Notes: `--yes` does **not** trigger the Ollama download (use `--ollama`). The Pro Mac app bundles its own Ollama under `~/Library/Application Support/Bastra/ollama/`; the OSS CLI instead delegates to Homebrew (it bundles no binary). Homebrew and the model come from third parties (Homebrew core, ollama.com).
-
-### Hardware (macOS)
-
-The embedding model — Google's [EmbeddingGemma](https://ai.google.dev/gemma/docs/embeddinggemma) (308M params) — is built for phones and laptops and stays **under ~200 MB RAM when quantized**. So the bar is low:
-
-| | Minimum | Comfortable |
+| Mode | Setup | Processing |
 |---|---|---|
-| **BM25 / OpenAI mode** | any Apple Silicon Mac, 8 GB RAM | — |
-| **Ollama (local embeddings)** | any Apple Silicon Mac, **8 GB RAM** | 16 GB if you also run other local models |
+| Keyword search | Works by default | Local; no embedding model required |
+| Local semantic search | `bastra embeddings on` | Ollama adds meaning-based matching to keyword search |
+| Remote semantic search | Explicit OpenAI provider choice and API credentials | Queries and indexed memory text go to OpenAI |
 
-- **Disk:** ~621 MB for `embeddinggemma` + a few hundred MB for the bundled Ollama. The vault itself is plain Markdown (negligible).
-- **CPU/GPU:** Apple Silicon (Metal) is what makes local embeddings fast; Intel Macs are untested.
+Use `bastra embeddings off` to return to keyword-only search. Check `bastra embeddings status` for the active provider and `bastra doctor` for setup problems. Model installation requires a download and additional disk space.
 
-> 💡 **Cold-start caveat:** if the daemon went idle and has to reload the model, the **first** recall after a pause can stall — and on Claude Desktop that can surface as *"no access to the MCP server"* ([#78](https://github.com/n0mad-ai/bastra-recall/issues/78)). The fix is to keep the model and daemon warm (`OLLAMA_KEEP_ALIVE=-1`, and don't let the daemon self-terminate when it runs as a LaunchAgent). This is a load-time delay, **not** a RAM-pressure problem — EmbeddingGemma is small.
+Local semantic search uses the configured Ollama model, normally `embeddinggemma`. Memory use and first-query latency depend on the model variant, runtime, hardware and vault size. A model's advertised quantized size is not a measurement of the whole running service; this guide does not promise a fixed RAM footprint.
 
----
+A cold model can take longer to answer. Before changing keep-alive settings, check the active mode and [troubleshooting guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#troubleshooting).
 
-## 🇩🇪 Deutsch
+### Privacy
+
+Local search and local storage do not make a cloud-backed assistant offline. Retrieved text is passed to your client as context. See [[Privacy]] for embeddings, import, file synchronization and other network use.
+
+## Deutsch
+
+Beginne mit dem [geführten Installer](https://github.com/n0mad-ai/bastra-recall#installation). Die [README-Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-plattformen) ist die verbindliche Liste für Plattformen und Clients.
 
 ### Plattformen
 
-| Plattform | Status |
+| Plattform | Unterstützung |
 |---|---|
-| **macOS — Apple Silicon** | ✅ Unterstützt |
-| macOS — Intel | ⚠️ Ungetestet |
-| **Windows** | 🛣️ Geplant — siehe [Windows-Support-Milestone](https://github.com/n0mad-ai/bastra-recall/milestone/11) ([Epic #86](https://github.com/n0mad-ai/bastra-recall/issues/86)) |
-| Linux | ❌ Noch nicht (der Daemon ist Node, aber Installer + Autostart sind macOS-only) |
+| macOS — Apple Silicon und Intel | Unterstützt: Homebrew oder npm, optionaler LaunchAgent, Claude-Desktop-Extension und kompilierter Hook-Client |
+| Linux — x86_64 und arm64 | Daemon, CLI, MCP und Hooks über npm. Kein macOS-LaunchAgent, keine `.mcpb`-Extension-Installation, kein `open_document` oder Homebrew-Installationsweg |
+| Windows | Nicht abgedeckt oder getestet; kein kompilierter Hook-Client |
 
-bastra-recall ist **heute macOS-only**: Der Daemon läuft als launchd-LaunchAgent, Config und Vault liegen unter `~/Library/Application Support`, und der Dokument-/OCR-Pfad ist darwin-only. Windows steht auf der Roadmap — der Port ist aufgeteilt in Service-Manager, plattformübergreifende Pfade, ein Windows-Ollama-Bundle und ein Dokument-/OCR-Backend (siehe Milestone).
+npm- und Quellcode-Installationen benötigen **Node 22+**. Auf unterstützten Plattformen startet der MCP-Forwarder den gemeinsamen Daemon bei Bedarf. Auf macOS hält `bastra autostart on` ihn optional dauerhaft bereit; für normale MCP-Nutzung ist das nicht erforderlich.
 
-### Recall-Modi (Embeddings)
+### Suchmodus wählen
 
-Recall ist **hybrid**: Die lexikalische Hälfte (BM25) funktioniert immer; die semantische Hälfte braucht einen Embedding-Provider. Den Provider wählst du mit `BASTRA_EMBEDDING_PROVIDER`:
-
-| Modus | Aktivierung | Lokale Last | Privacy | Recall-Qualität |
-|---|---|---|---|---|
-| **Ollama (lokal)** — empfohlen | `BASTRA_EMBEDDING_PROVIDER=ollama` (Modell `embeddinggemma`) | minimal — siehe unten | 🔒 alles bleibt auf deiner Maschine | voll semantisch + BM25 |
-| **OpenAI (Cloud)** | `BASTRA_EMBEDDING_PROVIDER=openai` + `OPENAI_API_KEY` | ~null | ⚠️ Vault-Text geht an OpenAI | voll semantisch + BM25 |
-| **Nur BM25** *(Default, wenn nicht gesetzt)* | nichts setzen | keine | 🔒 lokal | nur Stichwort — keine semantischen Treffer |
-
-> **Aktivierung:** Auf macOS erkennt `bastra install` Ollama und bietet — falls es fehlt — an, es via Homebrew zu installieren, `embeddinggemma` zu ziehen und als lokalen Login-Service zu starten. Ohne gesetzten Provider bleibt Recall im **BM25-only**-Modus (keine semantischen Treffer), aber `bastra status` zeigt den aktiven Modus — also nie still aus.
-
-**Einrichtungs-Wege:**
-
-```bash
-# Automatisch (empfohlen) — erkennt, fragt, installiert via Homebrew, pullt, aktiviert:
-bastra install --ollama          # --no-ollama überspringt
-
-# Manuell:
-brew install ollama
-ollama pull embeddinggemma        # ~621 MB, einmalig
-bastra config set embedding.provider ollama
-
-# Ollama läuft per Default beim Login; Service abschalten mit:
-bastra config set ollama.autostart off
-```
-
-Hinweise: `--yes` löst den Ollama-Download **nicht** aus (dafür `--ollama`). Die Pro-Mac-App bringt ihr eigenes Ollama unter `~/Library/Application Support/Bastra/ollama/` mit; die OSS-CLI delegiert stattdessen an Homebrew (bundlet kein Binary). Homebrew und das Modell kommen von Dritten (Homebrew Core, ollama.com).
-
-### Hardware (macOS)
-
-Das Embedding-Modell — Googles [EmbeddingGemma](https://ai.google.dev/gemma/docs/embeddinggemma) (308M Parameter) — ist für Handys und Laptops gebaut und bleibt **quantisiert unter ~200 MB RAM**. Die Hürde ist also niedrig:
-
-| | Minimum | Komfortabel |
+| Modus | Einrichtung | Verarbeitung |
 |---|---|---|
-| **BM25- / OpenAI-Modus** | jeder Apple-Silicon-Mac, 8 GB RAM | — |
-| **Ollama (lokale Embeddings)** | jeder Apple-Silicon-Mac, **8 GB RAM** | 16 GB, wenn du nebenbei weitere lokale Modelle fährst |
+| Stichwortsuche | Standardmäßig verfügbar | Lokal; kein Embedding-Modell nötig |
+| Lokale semantische Suche | `bastra embeddings on` | Ollama ergänzt bedeutungsbasierte Treffer zur Stichwortsuche |
+| Entfernte semantische Suche | Ausdrückliche OpenAI-Provider-Wahl und API-Zugangsdaten | Suchanfragen und indizierte Erinnerungstexte gehen an OpenAI |
 
-- **Disk:** ~621 MB für `embeddinggemma` + ein paar hundert MB für das gebundlete Ollama. Der Vault selbst ist reines Markdown (vernachlässigbar).
-- **CPU/GPU:** Apple Silicon (Metal) macht lokale Embeddings schnell; Intel-Macs sind ungetestet.
+Mit `bastra embeddings off` kehrst du zur Stichwortsuche zurück. `bastra embeddings status` zeigt den aktiven Provider, `bastra doctor` prüft die Einrichtung. Die Modelleinrichtung benötigt einen Download und zusätzlichen Speicherplatz.
 
-> 💡 **Cold-Start-Hinweis:** Wenn der Daemon idle war und das Modell neu laden muss, kann der **erste** Recall nach einer Pause hängen — auf Claude Desktop äußert sich das als *„kein Zugriff auf den MCP-Server"* ([#78](https://github.com/n0mad-ai/bastra-recall/issues/78)). Der Fix: Modell und Daemon warm halten (`OLLAMA_KEEP_ALIVE=-1`, und den Daemon nicht self-terminaten lassen, wenn er als LaunchAgent läuft). Das ist eine Lade-Verzögerung, **kein** RAM-Druck-Problem — EmbeddingGemma ist klein.
+Lokale semantische Suche verwendet das konfigurierte Ollama-Modell, normalerweise `embeddinggemma`. Speicherbedarf und Laufzeit der ersten Abfrage hängen von Modellvariante, Laufzeitumgebung, Hardware und Vault-Größe ab. Die beworbene quantisierte Modellgröße ist keine Messung des gesamten laufenden Dienstes; diese Anleitung verspricht keinen festen RAM-Verbrauch.
+
+Ein kaltes Modell kann länger zum Antworten brauchen. Prüfe vor Änderungen an Keep-alive-Einstellungen den aktiven Modus und die [Fehlerbehebung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#fehlerbehebung).
+
+### Datenschutz
+
+Lokale Suche und Speicherung machen einen cloudbasierten Assistenten nicht offline. Abgerufener Text wird deinem Client als Kontext übergeben. [[Privacy]] erklärt Embeddings, Import, Datei-Sync und weitere Netzwerkzugriffe.

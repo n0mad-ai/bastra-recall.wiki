@@ -30,7 +30,7 @@ Running `bastra` with **no arguments** prints a one-shot status panel:
   bastra config set update.mode …   notify | auto | off
 ```
 
-It probes the local daemon's `/health` for the live version, vault size and update status. If the daemon isn't running, it falls back to the compiled-in version and says so. This is the OSS "control surface" — status and flags only; browsing and editing memories lives in the Bastra Mac app.
+It probes the local daemon's `/health` for the live version, vault size and update status. If the daemon isn't running, it falls back to the compiled-in version and says so. For browsing, search and memory care, open the included local [[Vault Map]] with `bastra map`. The native Mac app is a separate project in development.
 
 ### Update detection
 
@@ -108,7 +108,7 @@ bastra config set update.mode auto  # freihändige Updates am Session-Start akti
   bastra config set update.mode …   notify | auto | off
 ```
 
-Es fragt `/health` des lokalen Daemons nach Live-Version, Vault-Größe und Update-Status ab. Läuft der Daemon nicht, fällt es auf die einkompilierte Version zurück und sagt das. Das ist die OSS-„Steuerfläche" — nur Status und Flags; das Durchsuchen und Bearbeiten von Memories bleibt der Bastra Mac App vorbehalten.
+Es fragt `/health` des lokalen Daemons nach Live-Version, Vault-Größe und Update-Status ab. Läuft der Daemon nicht, fällt es auf die einkompilierte Version zurück und sagt das. Zum Stöbern, Suchen und Pflegen öffnest du die enthaltene lokale [[Vault Map]] mit `bastra map`. Die native Mac-App ist ein separates Projekt in Entwicklung.
 
 ### Update-Erkennung
 

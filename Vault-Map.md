@@ -2,7 +2,7 @@
 
 ## 🇬🇧 English
 
-An interactive, **local-only** map of your vault, served by the daemon at `http://127.0.0.1:6723/ui`. Off by default — enable and open it with one command:
+Browse your memories, search their contents and flag notes that need care. This interactive map runs in your browser, served by the local daemon at `http://127.0.0.1:6723/ui`. Off by default — enable and open it with one command:
 
 ```bash
 bastra map        # offers to enable ui.enabled, then opens the browser
@@ -27,7 +27,7 @@ The **structure** toggle (clusters ↔ blocks) recolors and regroups every view;
 
 ### Search & copilot
 
-The search box combines three sources, labelled in the dropdown: instant title matches, **AI recall** (the daemon's hybrid BM25 + vector search — full sentences welcome), and the **search copilot**: a small chat docked beside the results. Ask it to dig deeper — it fans your question out into several recall queries (fixing typos, translating angles), answers grounded in the actual note bodies, and pins its finds highlighted on top of the result list. The copilot runs on the same local Ollama generation model as doc2query; without one, the chat reports itself unavailable. Nothing ever leaves your machine.
+The search box combines three sources, labelled in the dropdown: instant title matches, **AI recall** (the daemon's hybrid BM25 + vector search — full sentences welcome), and the **search copilot**: a small chat docked beside the results. Ask it to dig deeper — it fans your question out into several recall queries (fixing typos, translating angles), answers grounded in the actual note bodies, and pins its finds highlighted on top of the result list. The copilot runs on the same local Ollama generation model as doc2query; without one, the chat reports itself unavailable. With local model endpoints, the copilot processes text on your computer. Remote embedding settings and optional network features have separate data paths; see [[Privacy]].
 
 Clicking any result selects the memory on the map: inspector with the full note, camera flight to its neighborhood, strands lit with a quiet light animation, and a sonar beacon on the picked node.
 
@@ -41,6 +41,10 @@ Clicking any result selects the memory on the map: inspector with the full note,
 ### Live mode & session history
 
 An opt-in **live mode** (topbar toggle, persisted) turns the map into a monitor: a new memory lands as a **supernova** with a preview card and seconds counter, reads/changes/deletes appear as typed **live notices** with anti-spam rules, nodes flash per notice kind, and newborn nodes join the running simulation — clickable, and they stay after the supernova fades. Since v0.8.6 the notices form a **deck with a tick rail** rather than a wall of cards, and the **session history** panel (topbar button) uses the same rail. Every hit that `recall` and the edit-time hook actually serve surfaces as a notice too, so you can watch which memories your agent is being handed while it works.
+
+### Telemetry (v1.0 preparation)
+
+The current branch adds a Telemetry view showing recall activity, context use and latency from local logs. Missing measurements are identified in the view. See the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for release availability.
 
 ### Activity on the strands *(v0.8.6)*
 
@@ -82,7 +86,7 @@ Memories with `sensitivity: private` never appear — not as nodes, not as ghost
 
 ## 🇩🇪 Deutsch
 
-Eine interaktive, **rein lokale** Karte deines Vaults, ausgeliefert vom Daemon unter `http://127.0.0.1:6723/ui`. Standardmäßig aus — aktivieren und öffnen mit einem Befehl:
+Erkunde deine Erinnerungen, durchsuche ihre Inhalte und markiere Notizen zur Pflege. Diese interaktive Karte läuft im Browser und wird vom lokalen Daemon ausgeliefert unter `http://127.0.0.1:6723/ui`. Standardmäßig aus — aktivieren und öffnen mit einem Befehl:
 
 ```bash
 bastra map        # bietet an, ui.enabled zu setzen, und öffnet den Browser
@@ -107,7 +111,7 @@ Der **Structure**-Umschalter (clusters ↔ blocks) färbt und gruppiert jede Ans
 
 ### Suche & Copilot
 
-Die Suchbox kombiniert drei Quellen, im Dropdown beschriftet: Sofort-Titel-Treffer, **AI recall** (die Hybrid-Suche des Daemons aus BM25 + Vektoren — ganze Sätze willkommen) und den **Search-Copiloten**: ein kleiner Chat, der neben den Ergebnissen andockt. Bitte ihn, tiefer zu graben — er fächert deine Frage in mehrere Recall-Queries auf (korrigiert Tippfehler, variiert Blickwinkel), antwortet gegroundet auf den echten Notiz-Inhalten und pinnt seine Funde hervorgehoben oben in die Ergebnisliste. Der Copilot läuft auf demselben lokalen Ollama-Generierungsmodell wie doc2query; ohne eines meldet sich der Chat als nicht verfügbar. Nichts verlässt jemals deine Maschine.
+Die Suchbox kombiniert drei Quellen, im Dropdown beschriftet: Sofort-Titel-Treffer, **AI recall** (die Hybrid-Suche des Daemons aus BM25 + Vektoren — ganze Sätze willkommen) und den **Search-Copiloten**: ein kleiner Chat, der neben den Ergebnissen andockt. Bitte ihn, tiefer zu graben — er fächert deine Frage in mehrere Recall-Queries auf (korrigiert Tippfehler, variiert Blickwinkel), antwortet gegroundet auf den echten Notiz-Inhalten und pinnt seine Funde hervorgehoben oben in die Ergebnisliste. Der Copilot läuft auf demselben lokalen Ollama-Generierungsmodell wie doc2query; ohne eines meldet sich der Chat als nicht verfügbar. Mit lokalen Modell-Endpunkten verarbeitet der Copilot Text auf deinem Rechner. Entfernte Embedding-Einstellungen und optionale Netzwerkfunktionen haben eigene Datenwege; siehe [[Privacy]].
 
 Ein Klick auf ein Ergebnis wählt das Memory auf der Karte aus: Inspector mit der vollen Notiz, Kameraflug zur Nachbarschaft, Stränge mit leiser Lichtanimation, Sonar-Beacon auf der gewählten Node.
 
@@ -121,6 +125,10 @@ Ein Klick auf ein Ergebnis wählt das Memory auf der Karte aus: Inspector mit de
 ### Live-Modus & Session-History
 
 Ein Opt-in-**Live-Modus** (Topbar-Toggle, persistiert) macht die Karte zum Monitor: Ein neues Memory landet als **Supernova** mit Preview-Card und Sekundenzähler, Reads/Änderungen/Löschungen erscheinen als typisierte **Live-Notices** mit Anti-Spam-Regeln, Nodes blitzen je nach Notice-Art auf, und neugeborene Nodes werden in die laufende Simulation aufgenommen — klickbar, und sie bleiben, wenn die Supernova verglüht. Seit v0.8.6 stapeln sich die Notices als **Deck mit Tick-Leiste** statt als Kartenwand, und das **Session-History**-Panel (Topbar-Button) nutzt dieselbe Leiste. Auch jeder Treffer, den `recall` und der Edit-Hook tatsächlich ausliefern, erscheint als Notice — man sieht also zu, welche Memories der Agent gerade in die Hand bekommt.
+
+### Telemetrie (v1.0-Vorbereitung)
+
+Der aktuelle Branch ergänzt eine Telemetrieansicht mit Abrufaktivität, Kontextverbrauch und Laufzeiten aus lokalen Logs. Fehlende Messwerte werden in der Ansicht kenntlich gemacht. Den Veröffentlichungsstand findest du im [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
 ### Aktivität auf den Strängen *(v0.8.6)*
 

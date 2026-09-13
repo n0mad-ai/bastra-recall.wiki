@@ -2,6 +2,8 @@
 
 ## 🇬🇧 English
 
+This is a compact reference for the current branch, which can include unreleased additions. Response metadata such as `score_kind`, `score_arms`, `score_version` and `revision` matters when interpreting results; consult [[How Recall Works]] and the linked tool schema.
+
 The daemon exposes these tools over MCP (to AI clients) and REST (`POST /api/v1/<tool>`). All are defined in `tool-handlers.ts` (`MEMORY_TOOL_DEFS`).
 
 ### `recall`
@@ -15,7 +17,8 @@ Search the vault. Step 1 of a two-step flow — returns lean candidates, no bodi
 | `scope` | string | — | Exact-match filter, e.g. `carnexus`, `user-preference`. |
 | `type` | string | — | Exact-match filter, e.g. `lesson`, `decision`, `project-fact`. |
 | `verbosity` | `"lean"` \| `"full"` | `"lean"` | `full` adds `matched_terms`, `mode`, `hop`, `topic_path`, the `stages` block, and the untruncated summary. |
-| `min_score` | number | 30 | Drop hits below this score (the noise floor). Raise for high-confidence only. |
+| `min_score` | number | 30 | Filter by rank score, not a confidence probability. See [[How Recall Works]]. |
+| `max_tokens` | number | unset | Optional estimated response budget on the current branch; see the changelog for release availability. |
 
 **Lean hit:** `{ id, title, type, scope, summary, score }` (summary ~160 chars). **Full hit** additionally: `{ matched_terms, mode, hop, topic_path }` + full summary.
 
@@ -37,6 +40,10 @@ Persist a memory as a Markdown file with YAML frontmatter. Save autonomously on 
 Key fields: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `project-fact` \| `decision` \| `workflow` \| `meta-working` \| `reference`), `summary` (≤400 chars), `body`, `topic_path`, `tags`, `scope`, and **`recall_when`** — 2–4 concrete trigger phrases, the highest-weighted search field. `overwrite: true` updates an existing id instead of erroring. `write_origin` (`user-directed` | `agent-session` | `capture-review`, since v0.8.0) records who authored the memory: set `user-directed` only when the human explicitly asked to remember something — such memories are exempt from automated lifecycle passes (curator); omitted = `agent-session`, and an overwrite without the field preserves the existing provenance. Since v0.8.2 three optional human-memory axes join the schema (see [[Valence and Reflex]]): `salience` (0–1, slows staleness aging and feeds the shadow-gated ranking multiplier), `emotion` (`frustration` \| `success` \| `risk` \| `neutral`, rendered as the map's valence glow), and `recall_mode: "reflex"` (deterministic prompt-triggered injection — set only after explicit user confirmation). An overwrite without these fields preserves existing values.
 
 Admission rules (v0.8.0): no negative capability claims (capture the fix, not the failure as a constraint), no stale-in-7-days artifacts (task progress, PR numbers), declarative facts instead of imperative self-directives. `save_quality` flags obvious violations as advisories.
+
+### `edit_memory`
+
+Update part of an existing memory with a text replacement, appended text or supported frontmatter changes. Read it with `load_memory` first and pass the returned `revision` as `expected_revision` to detect concurrent edits. The current branch exposes this tool; check the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for release availability. The [tool schema](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) defines exact parameters.
 
 ### `archive_memory`
 
@@ -68,6 +75,8 @@ Returns `{ id, file_path, created, updated }`.
 
 ## 🇩🇪 Deutsch
 
+Dies ist eine Kurzreferenz zum aktuellen Branch, der unveröffentlichte Ergänzungen enthalten kann. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
+
 Der Daemon stellt diese Tools über MCP (für AI-Clients) und REST (`POST /api/v1/<tool>`) bereit. Alle sind in `tool-handlers.ts` (`MEMORY_TOOL_DEFS`) definiert.
 
 ### `recall`
@@ -81,7 +90,8 @@ Vault durchsuchen. Schritt 1 eines Zwei-Schritt-Flows — liefert lean Kandidate
 | `scope` | string | — | Exact-Match-Filter, z.B. `carnexus`, `user-preference`. |
 | `type` | string | — | Exact-Match-Filter, z.B. `lesson`, `decision`, `project-fact`. |
 | `verbosity` | `"lean"` \| `"full"` | `"lean"` | `full` ergänzt `matched_terms`, `mode`, `hop`, `topic_path`, den `stages`-Block und die ungekürzte summary. |
-| `min_score` | number | 30 | Hits unter diesem Score droppen (Noise-Floor). Höher = nur High-Confidence. |
+| `min_score` | number | 30 | Nach Rangwert filtern, nicht nach einer Vertrauenswahrscheinlichkeit. Siehe [[How Recall Works]]. |
+| `max_tokens` | number | nicht gesetzt | Optionales geschätztes Antwortbudget im aktuellen Branch; Veröffentlichungsstand siehe Changelog. |
 
 **Lean-Hit:** `{ id, title, type, scope, summary, score }` (summary ~160 Zeichen). **Full-Hit** zusätzlich: `{ matched_terms, mode, hop, topic_path }` + volle summary.
 
@@ -103,6 +113,10 @@ Eine Memory als Markdown-File mit YAML-Frontmatter persistieren. Autonom speiche
 Kernfelder: `title`, `type` (`lesson` \| `preference` \| `user-preference` \| `project-fact` \| `decision` \| `workflow` \| `meta-working` \| `reference`), `summary` (≤400 Zeichen), `body`, `topic_path`, `tags`, `scope`, und **`recall_when`** — 2–4 konkrete Trigger-Phrasen, das höchstgewichtete Suchfeld. `overwrite: true` aktualisiert eine bestehende id statt zu erroren. `write_origin` (`user-directed` | `agent-session` | `capture-review`, seit v0.8.0) hält fest, wer die Memory verfasst hat: `user-directed` nur setzen, wenn der Mensch explizit ums Merken gebeten hat — solche Memories sind für automatisierte Lifecycle-Pässe (Curator) tabu; weggelassen = `agent-session`, ein Overwrite ohne das Feld erhält die bestehende Provenance. Seit v0.8.2 ergänzen drei optionale Human-Memory-Achsen das Schema (siehe [[Valence and Reflex]]): `salience` (0–1, verlangsamt das Staleness-Altern und speist den shadow-gegateten Ranking-Multiplikator), `emotion` (`frustration` \| `success` \| `risk` \| `neutral`, in der Map als Valence-Glow gerendert) und `recall_mode: "reflex"` (deterministische prompt-getriggerte Injektion — nur nach expliziter User-Bestätigung setzen). Ein Overwrite ohne diese Felder erhält bestehende Werte.
 
 Admission-Rules (v0.8.0): keine negativen Capability-Behauptungen (den Fix festhalten, nicht das Scheitern als Constraint), keine In-7-Tagen-stale-Artefakte (Task-Fortschritt, PR-Nummern), deklarative Fakten statt imperativer Selbst-Direktiven. `save_quality` markiert offensichtliche Verstöße als Advisories.
+
+### `edit_memory`
+
+Aktualisiere Teile einer bestehenden Erinnerung durch Textersetzung, Ergänzungen oder unterstützte Metadatenänderungen. Lies sie vorher mit `load_memory` und übergib die zurückgegebene `revision` als `expected_revision`, um gleichzeitige Änderungen zu erkennen. Der aktuelle Branch stellt dieses Tool bereit; Veröffentlichungsstand siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md), genaue Parameter siehe [Tool-Schema](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts).
 
 ### `archive_memory`
 

@@ -6,7 +6,7 @@
 
 ## 🇬🇧 English
 
-Human memory doesn't treat every moment equally: emotionally charged moments consolidate harder and resurface faster, and some cues fire *reflexively* — no deliberate search involved. bastra-recall mirrors both axes (issue [#217](https://github.com/n0mad-ai/bastra-recall/issues/217)).
+Give important lessons a priority signal and selected rules a dedicated reminder path. `salience` and `emotion` are metadata about the situation in which a memory was saved; they do not mean the assistant has feelings. `recall_mode: reflex` marks rules for trigger-based reminders. The settings and limits below describe the current implementation.
 
 ### Valence — emotional salience
 
@@ -63,7 +63,7 @@ Settings file: `reflex: { enabled, maxPerTurn }` in `~/.bastra/cli-settings.json
 
 ## 🇩🇪 Deutsch
 
-Menschliches Gedächtnis behandelt nicht jeden Moment gleich: Emotional aufgeladene Momente konsolidieren stärker und tauchen schneller wieder auf, und manche Reize feuern *reflexhaft* — ganz ohne bewusste Suche. bastra-recall bildet beide Achsen ab (Issue [#217](https://github.com/n0mad-ai/bastra-recall/issues/217)).
+Gib wichtigen Erkenntnissen ein Prioritätssignal und ausgewählten Regeln einen eigenen Erinnerungsweg. `salience` und `emotion` beschreiben die Situation beim Speichern; sie bedeuten nicht, dass der Assistent Gefühle hat. `recall_mode: reflex` markiert Regeln für auslöserbasierte Erinnerungen. Die Einstellungen und Grenzen unten beschreiben die aktuelle Implementierung.
 
 ### Valenz — emotionale Salience
 

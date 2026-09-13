@@ -1,103 +1,84 @@
 # Claude Desktop
 
-## 🇬🇧 English
+## English
 
-Claude Desktop has **no hook system** — no SessionStart, no PreToolUse, no automatic context injection (verified against the app: the MCP `instructions` field is currently stored but never read). bastra-recall reaches autonomy there anyway, through the MCP layer itself plus a two-minute one-time setup.
+Connect Claude Desktop to the same memory vault as your other AI tools. This page covers the regular chat integration. The Code tab and Cowork use different execution environments; do not assume they inherit every chat permission or hook setting.
 
 ### Install
 
-**Option A — Desktop Extension, no CLI needed:** download `bastra-recall-<version>.mcpb` from the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest) and double-click it (or: Claude Desktop → Settings → Extensions → Advanced settings → Install extension…). Pick your vault folder in the dialog — done. The extension carries the Bastra logo, bundles the MCP forwarder, and the shared local daemon starts automatically on first use. Already have the CLI? `bastra install claude-desktop --extension` fetches the bundle, offers to remove a config-file registration (duplicate tools otherwise), and opens Desktop's install dialog — one click left.
+**macOS extension:** download `bastra-recall-<version>.mcpb` from the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest) and open it in Claude Desktop's extension installer. Choose your vault folder. The bundle includes the MCP forwarder; the shared daemon starts on first use.
 
-**Option B — CLI:**
+**CLI:**
 
 ```bash
-bastra install claude-desktop     # or: bastra install all
+bastra install claude-desktop
 ```
 
-Registers the MCP server in `claude_desktop_config.json` and drops the skill into `~/.claude/skills/` (the Desktop app reads the same folder). Restart Claude Desktop afterwards.
+Restart Claude Desktop after registration. If you already use the CLI and want the extension, `bastra install claude-desktop --extension` opens that setup and offers to remove the config-file registration to avoid duplicate tools.
 
-### What works automatically
+### Make memory available in chats
 
-- **First-call session context** — the forwarder process lives exactly one Desktop session. The first tool call of a session gets the same context block the SessionStart hook injects in Claude Code appended to its result: pinned memories, durable user preferences, taxonomy conventions, open care/import/onboarding state. Claude Code sessions are detected and skipped (no double injection). Opt out: `BASTRA_MCP_SESSION_CONTEXT=0`.
-- **Read-only annotations** — `recall`, `load_memory`, `find_document`, `read_document` are marked `readOnlyHint` and land in the bulk-approvable "Read-only tools" group of Desktop's permission UI.
-- **Server instructions** — shipped in the MCP handshake. Claude Code loads them at session start (official channel); Desktop currently ignores them, but the day Anthropic wires the field up, bastra is already there.
-- **Directive tool descriptions** — the recall/save descriptions carry the when-to-act rules ("at session start", "save autonomously, do not wait to be asked"); Desktop reads them whenever the tools are in context.
+1. Open the Bastra connector or extension settings in Claude Desktop and enable its tools. UI labels can vary by app version.
+2. Choose the access level you want for read tools. These retrieve vault text and pass it to Claude; see [[Privacy]].
+3. Add this to your personal instructions if you want memory-first behavior:
 
-### One-time setup (~2 minutes)
-
-1. **Settings → Connectors → bastra-recall → tool access: "Always available"** — keeps the memory tools and their guidance always in Claude's context (recommended by Anthropic for servers with fewer than ten tools).
-2. On the first tool call pick **"Allow always"** — the read tools are annotated read-only and safe to run unsupervised.
-3. **Settings → Profile → personal preferences ("Instructions for Claude")** — paste:
-
-```
-Memory: I use bastra-recall (local MCP). Begin every conversation by silently
-retrieving context with its recall tool. Before answering anything about my past,
-projects, documents or preferences, search bastra-recall first (recall +
-find_document) — before any other lookup. When I state a durable preference,
-rule, decision or fact worth keeping, save it via save_memory without being
-asked, then confirm in one short line.
+```text
+I use bastra-recall for persistent memory. At the start of a conversation,
+retrieve relevant context with recall. Search it before answering questions
+about my previous decisions, preferences or stored documents. Save durable
+preferences and lessons when appropriate, and confirm briefly when you do.
 ```
 
-This is the same pattern the official MCP memory reference server canonizes ("begin every chat by retrieving…") — personal preferences are injected into your conversations, so the very first recall happens without you asking, and that first recall pulls in the full session context (see above).
+Then try the [first-memory example](https://github.com/n0mad-ai/bastra-recall#try-your-first-memory). Check the saved wording and retrieve it in a new conversation.
 
-### The Code tab — full Claude Code parity
+### How the integration works
 
-The Desktop app's **Code tab** runs the Claude Code engine and *shares its configuration*: `~/.claude.json` and `~/.claude/settings.json` are the same files, and per Anthropic's docs "hooks and skills defined in settings apply to both." Your bastra hooks (SessionStart context, PreToolUse recall hints), skill and CLAUDE.md work there unchanged — additionally, Desktop loads the `claude_desktop_config.json` server into Code-tab sessions, so the MCP registration carries over too. Nothing to configure.
+The regular chat path uses MCP tool guidance and context attached to the first tool call of a client session. It does not rely on Claude Code's edit hooks. The assistant must make a tool call before that first-call context is available. Server instructions and tool descriptions provide guidance, but the assistant's behavior and client permissions determine when it uses the tools.
 
-**Cowork limitation:** Cowork sessions run in a VM sandbox that does not mount `~/.claude/settings.json` — user hooks do not fire there, and tool approvals are not persisted across Cowork sessions (known upstream issue). The MCP tools themselves remain available.
+`BASTRA_MCP_SESSION_CONTEXT=0` disables first-call context. The read-only tool annotations help the client distinguish retrieval from writes.
 
-### Coexistence with Claude's own memory
+For the Code tab, use the Claude Code installation and verify hook availability in that environment. Cowork may have different sandbox access and permission persistence; verify that the vault connection is available in the session you are using. Client settings can change with app updates.
 
-Anthropic's native memory learns automatically within conversations; bastra-recall is your durable, multi-session, local-first memory across ALL your AI tools. They don't conflict — the preferences prompt above simply makes bastra the first stop for retrieval.
+Bastra can coexist with Claude's built-in memory. Its purpose is to keep a readable memory collection available across connected tools. You decide which system to use for a particular fact.
 
----
+## Deutsch
 
-## 🇩🇪 Deutsch
-
-Claude Desktop hat **kein Hook-System** — kein SessionStart, kein PreToolUse, keine automatische Kontext-Injektion (gegen die App verifiziert: das MCP-`instructions`-Feld wird derzeit gespeichert, aber nie gelesen). bastra-recall erreicht Autonomie trotzdem — über die MCP-Schicht selbst plus ein einmaliges Zwei-Minuten-Setup.
+Verbinde Claude Desktop mit demselben Gedächtnis wie deine anderen KI-Tools. Diese Seite beschreibt die normale Chat-Integration. Code-Tab und Cowork verwenden andere Ausführungsumgebungen; gehe nicht davon aus, dass sie sämtliche Chat-Freigaben oder Hook-Einstellungen übernehmen.
 
 ### Installation
 
-**Option A — Desktop Extension, ganz ohne CLI:** `bastra-recall-<version>.mcpb` vom [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest) laden und doppelklicken (oder: Claude Desktop → Settings → Extensions → Advanced settings → Install extension…). Im Dialog den Vault-Ordner wählen — fertig. Die Extension trägt das Bastra-Logo, bündelt den MCP-Forwarder, und der geteilte lokale Daemon startet beim ersten Gebrauch automatisch. CLI schon da? `bastra install claude-desktop --extension` holt das Bundle, bietet an, eine Config-Registrierung zu entfernen (sonst doppelte Tools), und öffnet Desktops Install-Dialog — ein Klick bleibt.
+**macOS-Extension:** Lade `bastra-recall-<version>.mcpb` aus dem [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest) und öffne es in Claude Desktops Extension-Installer. Wähle deinen Vault-Ordner. Das Paket enthält den MCP-Forwarder; der gemeinsame Daemon startet bei der ersten Nutzung.
 
-**Option B — CLI:**
+**CLI:**
 
 ```bash
-bastra install claude-desktop     # oder: bastra install all
+bastra install claude-desktop
 ```
 
-Registriert den MCP-Server in `claude_desktop_config.json` und legt die Skill in `~/.claude/skills/` ab (die Desktop-App liest denselben Ordner). Danach Claude Desktop neu starten.
+Starte Claude Desktop nach der Registrierung neu. Wenn du die CLI bereits nutzt und zur Extension wechseln möchtest, öffnet `bastra install claude-desktop --extension` die Einrichtung und bietet an, die Konfigurationsdatei-Registrierung zu entfernen, damit keine doppelten Tools entstehen.
 
-### Was automatisch funktioniert
+### Gedächtnis im Chat bereitstellen
 
-- **First-Call-Session-Kontext** — der Forwarder-Prozess lebt genau eine Desktop-Session. Der erste Tool-Call einer Session bekommt denselben Kontext-Block ans Ergebnis gehängt, den in Claude Code der SessionStart-Hook injiziert: gepinnte Memories, dauerhafte Präferenzen, Taxonomie-Konventionen, offene Care-/Import-/Onboarding-Stände. Claude-Code-Sessions werden erkannt und übersprungen (keine Doppel-Injektion). Abschalten: `BASTRA_MCP_SESSION_CONTEXT=0`.
-- **Read-only-Annotations** — `recall`, `load_memory`, `find_document`, `read_document` tragen `readOnlyHint` und landen in der gesammelt freigebbaren „Read-only tools"-Gruppe der Desktop-Permission-UI.
-- **Server-Instructions** — im MCP-Handshake mitgeliefert. Claude Code lädt sie beim Session-Start (offizieller Kanal); Desktop ignoriert sie derzeit — sobald Anthropic das Feld anschließt, ist bastra schon da.
-- **Direktive Tool-Descriptions** — die recall-/save-Descriptions tragen die Wann-handeln-Regeln („at session start", „save autonomously, do not wait to be asked"); Desktop liest sie, sobald die Tools im Kontext sind.
+1. Öffne die Einstellungen des Bastra-Connectors oder der Extension in Claude Desktop und aktiviere die Tools. Die Bezeichnungen können je nach App-Version abweichen.
+2. Wähle den gewünschten Zugriff für Lese-Tools. Sie rufen Vault-Texte ab und übergeben sie an Claude; siehe [[Privacy]].
+3. Ergänze deine persönlichen Anweisungen, wenn du ein gedächtnisorientiertes Verhalten möchtest:
 
-### Einmaliges Setup (~2 Minuten)
-
-1. **Settings → Connectors → bastra-recall → Tool-Zugriff: „Always available"** — hält die Memory-Tools und ihre Anleitung immer in Claudes Kontext (von Anthropic für Server mit unter zehn Tools empfohlen).
-2. Beim ersten Tool-Call **„Allow always"** wählen — die Lese-Tools sind als read-only annotiert und laufen gefahrlos unbeaufsichtigt.
-3. **Settings → Profil → persönliche Präferenzen („Instructions for Claude")** — einfügen:
-
-```
-Memory: I use bastra-recall (local MCP). Begin every conversation by silently
-retrieving context with its recall tool. Before answering anything about my past,
-projects, documents or preferences, search bastra-recall first (recall +
-find_document) — before any other lookup. When I state a durable preference,
-rule, decision or fact worth keeping, save it via save_memory without being
-asked, then confirm in one short line.
+```text
+Ich nutze bastra-recall als dauerhaftes Gedächtnis. Rufe beim Beginn einer
+Unterhaltung relevanten Kontext mit recall ab. Suche dort, bevor du Fragen
+zu meinen früheren Entscheidungen, Vorlieben oder gespeicherten Dokumenten
+beantwortest. Speichere dauerhafte Vorlieben und Erkenntnisse, wenn es passt,
+und bestätige das kurz.
 ```
 
-Das ist dasselbe Muster, das der offizielle MCP-Memory-Referenz-Server kanonisiert („begin every chat by retrieving…") — persönliche Präferenzen werden in deine Konversationen injiziert, der allererste recall passiert also ungefragt, und genau dieser erste recall zieht den vollen Session-Kontext nach (siehe oben).
+Probiere danach das [Beispiel zur ersten Erinnerung](https://github.com/n0mad-ai/bastra-recall#probiere-deine-erste-erinnerung-aus). Prüfe die gespeicherte Formulierung und rufe sie in einer neuen Unterhaltung ab.
 
-### Der Code-Tab — volle Claude-Code-Parität
+### So arbeitet die Integration
 
-Der **Code-Tab** der Desktop-App fährt die Claude-Code-Engine und *teilt ihre Konfiguration*: `~/.claude.json` und `~/.claude/settings.json` sind dieselben Dateien, und laut Anthropic-Doku gelten „hooks and skills defined in settings" für beide. Deine bastra-Hooks (SessionStart-Kontext, PreToolUse-Recall-Hints), Skill und CLAUDE.md funktionieren dort unverändert — zusätzlich lädt Desktop den `claude_desktop_config.json`-Server in Code-Tab-Sessions, die MCP-Registrierung zieht also mit. Nichts zu konfigurieren.
+Der normale Chat-Weg nutzt MCP-Tool-Anleitungen und Kontext beim ersten Tool-Aufruf einer Client-Sitzung. Er setzt nicht auf Claude Codes Edit-Hooks. Der Assistent muss ein Tool aufrufen, bevor der First-Call-Kontext verfügbar ist. Serveranweisungen und Tool-Beschreibungen geben Orientierung; Verhalten des Assistenten und Client-Freigaben bestimmen, wann er die Tools nutzt.
 
-**Cowork-Einschränkung:** Cowork-Sessions laufen in einer VM-Sandbox, die `~/.claude/settings.json` nicht mountet — User-Hooks feuern dort nicht, und Tool-Freigaben überleben Cowork-Sessions nicht (bekanntes Upstream-Issue). Die MCP-Tools selbst bleiben verfügbar.
+`BASTRA_MCP_SESSION_CONTEXT=0` deaktiviert diesen Anfangskontext. Read-only-Annotationen helfen dem Client, Abrufe von Schreibzugriffen zu unterscheiden.
 
-### Koexistenz mit Claudes eigenem Memory
+Nutze für den Code-Tab die Claude-Code-Installation und prüfe die Hooks in dieser Umgebung. Cowork kann andere Sandbox-Zugriffe und eine andere Dauer für Freigaben haben; prüfe die Vault-Verbindung in der tatsächlich verwendeten Sitzung. App-Updates können Client-Einstellungen verändern.
 
-Anthropics natives Memory lernt automatisch innerhalb von Konversationen; bastra-recall ist dein dauerhaftes, sessionübergreifendes, lokales Gedächtnis über ALLE deine AI-Tools hinweg. Beides kollidiert nicht — der Präferenzen-Prompt oben macht bastra schlicht zur ersten Anlaufstelle fürs Abrufen.
+Bastra kann neben Claudes eingebautem Gedächtnis verwendet werden. Es soll eine lesbare Sammlung von Erinnerungen über verbundene Tools hinweg verfügbar machen. Du bestimmst, welches System du für eine Information nutzen möchtest.

@@ -1,6 +1,6 @@
 # Bastra Commons (beta)
 
-A community vault of **verified engineering recipes**, served through `recall` as a second, read-only source. Where your private vault remembers *your* lessons, Commons remembers what the community has **proven to work** — so neither you nor your AI agent re-derives the same fix again. Every avoided iteration round is saved tokens, time, and energy.
+An optional community vault of engineering recipes, available through `recall` alongside your private memories. Each recipe carries an evidence status: some are candidates, others have author tests or independent confirmations. Check the recorded environment and failures before applying a recipe to your project.
 
 ## The model: best practice is earned, never declared
 
@@ -44,7 +44,7 @@ Recipe texts CC BY 4.0; code snippets inside recipes are CC0 — paste them into
 
 ## Status
 
-Beta. The Commons repository opens to the public with its launch. The **verification loop is live**:
+Beta. The [Commons repository](https://github.com/n0mad-ai/bastra-commons) is public. You can submit a verification record with:
 
 ```bash
 bastra commons verify <recipe-id> <works|fails> ["env note"]

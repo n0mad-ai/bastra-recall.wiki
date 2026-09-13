@@ -2,7 +2,7 @@
 
 ## 🇬🇧 English
 
-Your other AI tools already know you — `bastra import` brings that head start along instead of starting cold. Three paths, one gate: candidates land as checkbox lines in **`import-review.md`** at the vault root, and your next AI session distills accepted ones **with you** — proper type, concrete triggers, deduped against what the vault already holds. Nothing is ever saved without your accept.
+Bring useful context from other tools with `bastra import`. Memory lists, chat extracts and rules are staged in **`import-review.md`** for review with your assistant. Whole-folder imports are different: `bastra import vault` writes into a separate intake area without reviewing each memory first. Onboarding answers are also saved directly, because you supply them yourself.
 
 ### 0. No exports? The onboarding interview
 
@@ -31,7 +31,7 @@ One fact per line; bullets, numbering and JSON string arrays are all fine. The s
 bastra import conversations.json       # the official ChatGPT/Claude data export
 ```
 
-This never stages raw chat history. The CLI keeps only **your own messages** (assistant turns are dropped), and queues them locally under `~/.bastra/` — the queue never leaves the machine, is deleted when mining completes, and `bastra import clear` discards it anytime.
+This never stages raw chat history. The CLI keeps only **your own messages** (assistant turns are dropped), and queues them locally under `~/.bastra/` — the queue is deleted when mining completes, and `bastra import clear` discards it anytime. Your assistant reads chunks to extract memories; a cloud-backed assistant may process that text with its provider. See [[Privacy]].
 
 Your AI session does the actual extraction — a session-grade model, not a local 4b one. The session hook announces a pending queue, so you can just say *"mine the imported chat history"*: the session runs `bastra import mine` (one chunk of ~16k characters, newest conversations first), distills durable lessons, decisions and preferences, stages them as candidates, and repeats until the queue is drained. This is where years of chat history pay out.
 
@@ -53,7 +53,7 @@ Imports a whole folder of foreign memory files in one command — the exception 
 
 ### The review gate
 
-Foreign memories are exactly what the vault's admission rules warn about: stale facts, negative capability claims, imperative self-directives. That's why every path stages instead of saving. Your next AI session sees the open candidates via the session hook and offers to distill them: accepted items become real memories (typed, triggered, deduped, stamped `write_origin: "capture-review"`); rejected ones are ticked off and never resurface — the staging file dedupes against every entry, including rejected ones.
+Foreign memories are exactly what the vault's admission rules warn about: stale facts, negative capability claims, imperative self-directives. That is why lists, chat extracts and rules stage candidates for review; the whole-folder path above is the explicit exception. Your next AI session sees the open candidates via the session hook and offers to distill them: accepted items become real memories (typed, triggered, deduped, stamped `write_origin: "capture-review"`); rejected ones are ticked off and never resurface — the staging file dedupes against every entry, including rejected ones.
 
 ### Intake adoption *(v0.8.5)*
 
@@ -67,7 +67,7 @@ The curator watches for intake memories that keep earning their recalls (≥ 2 a
 
 ## 🇩🇪 Deutsch
 
-Deine anderen AI-Tools kennen dich schon — `bastra import` nimmt diesen Vorsprung mit, statt bei null anzufangen. Drei Wege, ein Gate: Kandidaten landen als Checkbox-Zeilen in **`import-review.md`** im Vault-Root, und deine nächste AI-Session destilliert akzeptierte **gemeinsam mit dir** — richtiger Typ, konkrete Trigger, dedupliziert gegen den Bestand. Nichts wird je ohne dein Okay gespeichert.
+Übernimm nützlichen Kontext aus anderen Tools mit `bastra import`. Memory-Listen, Chat-Auszüge und Regeln landen in **`import-review.md`** zur gemeinsamen Prüfung mit deinem Assistenten. Ordnerimporte funktionieren anders: `bastra import vault` schreibt ohne Einzelprüfung in einen getrennten Importbereich. Auch Onboarding-Antworten werden direkt gespeichert, weil du sie selbst eingibst.
 
 ### 0. Keine Exporte? Das Onboarding-Interview
 
@@ -96,7 +96,7 @@ Ein Fakt pro Zeile; Bullets, Nummerierung und JSON-String-Arrays funktionieren a
 bastra import conversations.json       # der offizielle ChatGPT-/Claude-Daten-Export
 ```
 
-Hier wird nie rohe Chat-History gestaged. Die CLI behält nur **deine eigenen Messages** (Assistant-Antworten fliegen raus) und queued sie lokal unter `~/.bastra/` — die Queue verlässt nie die Maschine, wird nach dem Mining gelöscht, und `bastra import clear` verwirft sie jederzeit.
+Hier wird nie rohe Chat-History gestaged. Die CLI behält nur **deine eigenen Messages** (Assistant-Antworten fliegen raus) und queued sie lokal unter `~/.bastra/` — die Queue wird nach dem Mining gelöscht, und `bastra import clear` verwirft sie jederzeit. Dein Assistent liest Abschnitte zur Extraktion; ein cloudbasierter Assistent kann diese bei seinem Anbieter verarbeiten. Siehe [[Privacy]].
 
 Die eigentliche Extraktion macht deine AI-Session — ein Session-Modell, kein lokales 4b-Modell. Der Session-Hook meldet eine wartende Queue, du sagst einfach *„durchsuche die importierte Chat-History"*: Die Session ruft `bastra import mine` auf (ein Chunk mit ~16k Zeichen, neueste Conversations zuerst), destilliert dauerhafte Lessons, Entscheidungen und Präferenzen, staged sie als Kandidaten und wiederholt das, bis die Queue leer ist. Hier zahlen sich Jahre an Chat-History aus.
 
@@ -118,7 +118,7 @@ Importiert einen ganzen Ordner fremder Memory-Dateien in einem Befehl — die Au
 
 ### Das Review-Gate
 
-Fremde Memories sind genau das, wovor die Admission-Rules des Vaults warnen: veraltete Fakten, negative Capability-Claims, imperative Selbst-Anweisungen. Deshalb staged jeder Weg, statt zu speichern. Deine nächste AI-Session sieht die offenen Kandidaten über den Session-Hook und bietet die Destillation an: Akzeptierte werden echte Memories (typisiert, mit Triggern, dedupliziert, gestempelt mit `write_origin: "capture-review"`); abgelehnte werden abgehakt und tauchen nie wieder auf — die Staging-Datei dedupliziert gegen jeden Eintrag, auch abgelehnte.
+Fremde Memories sind genau das, wovor die Admission-Rules des Vaults warnen: veraltete Fakten, negative Capability-Claims, imperative Selbst-Anweisungen. Deshalb werden Listen, Chat-Auszüge und Regeln zur Prüfung vorbereitet; der Ordnerimport oben ist die ausdrückliche Ausnahme. Deine nächste AI-Session sieht die offenen Kandidaten über den Session-Hook und bietet die Destillation an: Akzeptierte werden echte Memories (typisiert, mit Triggern, dedupliziert, gestempelt mit `write_origin: "capture-review"`); abgelehnte werden abgehakt und tauchen nie wieder auf — die Staging-Datei dedupliziert gegen jeden Eintrag, auch abgelehnte.
 
 ### Intake-Adoption *(v0.8.5)*
 
