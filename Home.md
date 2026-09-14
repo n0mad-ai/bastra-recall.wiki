@@ -8,7 +8,7 @@
 
 Bastra Recall keeps preferences, decisions and lessons in readable Markdown files on your computer. Connected assistants can retrieve that context in later sessions; supported integrations also help them save and recall during normal work.
 
-**v1.0 is in preparation.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app's tested status. The wiki follows the current branch, which can include work not yet in the latest release.
+**Version 1.0 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Start here
 
@@ -37,7 +37,7 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Markdown-Dateien auf deinem Rechner. Verbundene Assistenten können diesen Kontext in späteren Sitzungen abrufen; unterstützte Integrationen helfen außerdem beim Speichern und Erinnern während der Arbeit.
 
-**v1.0 ist in Vorbereitung.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Das Wiki folgt dem aktuellen Branch und kann Arbeit beschreiben, die noch nicht im neuesten Release enthalten ist.
+**Version 1.0 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Hier anfangen
 

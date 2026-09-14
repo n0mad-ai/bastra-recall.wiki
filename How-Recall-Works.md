@@ -8,7 +8,7 @@ Bastra Recall searches for memories that may help with the current task. It firs
 
 1. Keyword search matches the question against memory titles, summaries, tags, triggers and bodies.
 2. If configured and available, embeddings add matches based on meaning.
-3. The service combines rankings, applies the relevant filters and returns candidates. The current branch also includes relevance evidence and per-call context-budget handling; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for release availability.
+3. The service combines rankings, applies the relevant filters and returns candidates. Version 1.0 includes relevance evidence and per-call context-budget handling; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for release availability.
 4. The assistant checks the candidates and uses `load_memory` to read the useful entries before applying them.
 
 `recall_when` describes situations where a memory should be useful. Clear, concrete triggers help retrieval. Outdated or irrelevant memories still need review; finding a note does not make its contents correct.
@@ -38,7 +38,7 @@ Bastra Recall sucht nach Erinnerungen, die bei der aktuellen Aufgabe helfen kön
 
 1. Die Stichwortsuche gleicht die Frage mit Titeln, Zusammenfassungen, Tags, Auslösern und Texten ab.
 2. Wenn eingerichtet und verfügbar, ergänzen Embeddings Treffer anhand ihrer Bedeutung.
-3. Der Dienst verbindet Ranglisten, wendet passende Filter an und liefert Kandidaten. Der aktuelle Branch enthält außerdem Relevanzevidenz und Kontextbudgets pro Aufruf; den Veröffentlichungsstand nennt der [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
+3. Der Dienst verbindet Ranglisten, wendet passende Filter an und liefert Kandidaten. Version 1.0 enthält Relevanzevidenz und Kontextbudgets pro Aufruf; den Veröffentlichungsstand nennt der [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 4. Der Assistent prüft die Kandidaten und liest nützliche Einträge mit `load_memory`, bevor er sie anwendet.
 
 `recall_when` beschreibt Situationen, in denen eine Erinnerung nützlich sein soll. Klare, konkrete Auslöser erleichtern den Abruf. Veraltete oder unpassende Erinnerungen benötigen weiterhin Prüfung; das Finden einer Notiz macht ihren Inhalt nicht automatisch richtig.

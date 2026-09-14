@@ -2,7 +2,7 @@
 
 ## 🇬🇧 English
 
-This is a compact reference for the current branch, which can include unreleased additions. Response metadata such as `score_kind`, `score_arms`, `score_version` and `revision` matters when interpreting results; consult [[How Recall Works]] and the linked tool schema.
+This is a compact reference for the 1.0 release line. Response metadata such as `score_kind`, `score_arms`, `score_version` and `revision` matters when interpreting results; consult [[How Recall Works]] and the linked tool schema.
 
 The daemon exposes these tools over MCP (to AI clients) and REST (`POST /api/v1/<tool>`). All are defined in `tool-handlers.ts` (`MEMORY_TOOL_DEFS`).
 
@@ -18,7 +18,7 @@ Search the vault. Step 1 of a two-step flow — returns lean candidates, no bodi
 | `type` | string | — | Exact-match filter, e.g. `lesson`, `decision`, `project-fact`. |
 | `verbosity` | `"lean"` \| `"full"` | `"lean"` | `full` adds `matched_terms`, `mode`, `hop`, `topic_path`, the `stages` block, and the untruncated summary. |
 | `min_score` | number | 30 | Filter by rank score, not a confidence probability. See [[How Recall Works]]. |
-| `max_tokens` | number | unset | Optional estimated response budget on the current branch; see the changelog for release availability. |
+| `max_tokens` | number | unset | Optional estimated response budget, available in 1.0. |
 
 **Lean hit:** `{ id, title, type, scope, summary, score }` (summary ~160 chars). **Full hit** additionally: `{ matched_terms, mode, hop, topic_path }` + full summary.
 
@@ -43,7 +43,7 @@ Admission rules (v0.8.0): no negative capability claims (capture the fix, not th
 
 ### `edit_memory`
 
-Update part of an existing memory with a text replacement, appended text or supported frontmatter changes. Read it with `load_memory` first and pass the returned `revision` as `expected_revision` to detect concurrent edits. The current branch exposes this tool; check the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for release availability. The [tool schema](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) defines exact parameters.
+Update part of an existing memory with a text replacement, appended text or supported frontmatter changes. Read it with `load_memory` first and pass the returned `revision` as `expected_revision` to detect concurrent edits. This tool is available in 1.0; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for release availability. The [tool schema](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) defines exact parameters.
 
 ### `archive_memory`
 
@@ -75,7 +75,7 @@ Returns `{ id, file_path, created, updated }`.
 
 ## 🇩🇪 Deutsch
 
-Dies ist eine Kurzreferenz zum aktuellen Branch, der unveröffentlichte Ergänzungen enthalten kann. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
+Dies ist eine Kurzreferenz zur Release-Linie 1.0. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
 
 Der Daemon stellt diese Tools über MCP (für AI-Clients) und REST (`POST /api/v1/<tool>`) bereit. Alle sind in `tool-handlers.ts` (`MEMORY_TOOL_DEFS`) definiert.
 
@@ -91,7 +91,7 @@ Vault durchsuchen. Schritt 1 eines Zwei-Schritt-Flows — liefert lean Kandidate
 | `type` | string | — | Exact-Match-Filter, z.B. `lesson`, `decision`, `project-fact`. |
 | `verbosity` | `"lean"` \| `"full"` | `"lean"` | `full` ergänzt `matched_terms`, `mode`, `hop`, `topic_path`, den `stages`-Block und die ungekürzte summary. |
 | `min_score` | number | 30 | Nach Rangwert filtern, nicht nach einer Vertrauenswahrscheinlichkeit. Siehe [[How Recall Works]]. |
-| `max_tokens` | number | nicht gesetzt | Optionales geschätztes Antwortbudget im aktuellen Branch; Veröffentlichungsstand siehe Changelog. |
+| `max_tokens` | number | nicht gesetzt | Optionales geschätztes Antwortbudget, verfügbar in 1.0. |
 
 **Lean-Hit:** `{ id, title, type, scope, summary, score }` (summary ~160 Zeichen). **Full-Hit** zusätzlich: `{ matched_terms, mode, hop, topic_path }` + volle summary.
 
@@ -116,7 +116,7 @@ Admission-Rules (v0.8.0): keine negativen Capability-Behauptungen (den Fix festh
 
 ### `edit_memory`
 
-Aktualisiere Teile einer bestehenden Erinnerung durch Textersetzung, Ergänzungen oder unterstützte Metadatenänderungen. Lies sie vorher mit `load_memory` und übergib die zurückgegebene `revision` als `expected_revision`, um gleichzeitige Änderungen zu erkennen. Der aktuelle Branch stellt dieses Tool bereit; Veröffentlichungsstand siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md), genaue Parameter siehe [Tool-Schema](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts).
+Aktualisiere Teile einer bestehenden Erinnerung durch Textersetzung, Ergänzungen oder unterstützte Metadatenänderungen. Lies sie vorher mit `load_memory` und übergib die zurückgegebene `revision` als `expected_revision`, um gleichzeitige Änderungen zu erkennen. Dieses Tool ist in 1.0 verfügbar; Versionsdetails siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md), genaue Parameter siehe [Tool-Schema](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts).
 
 ### `archive_memory`
 
