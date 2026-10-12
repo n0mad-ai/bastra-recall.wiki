@@ -4,6 +4,20 @@
 
 Bastra Recall uses one shared daemon for connected clients. It loads readable Markdown memories, watches changes and answers keyword search; optional embeddings add semantic matching. A thin MCP forwarder connects each supported client to the daemon; short-lived hooks request context at session start and around actions. The default local HTTP port is **6723**. Custom REST integration is available, while the finished ChatGPT Custom GPT Actions integration remains planned. See the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces).
 
+### One daemon, many clients
+
+```text
+Markdown vault <-> shared daemon (HTTP :6723)
+                        ^
+                        | local HTTP
+                MCP forwarders / hooks / browser map
+                        ^
+                        | MCP
+                Claude Code / Desktop / Codex / Cursor
+```
+
+The daemon exits after 30 minutes without activity and restarts on demand through the forwarder; `/health` probes do not count as activity. For `/api/v1/*`, direct local tools with both a loopback peer and a loopback Host skip token authentication by default (`BASTRA_AUTH_LOOPBACK_SKIP=1`); `0` requires the token locally too. Requests with a browser Origin need an allowed origin and a token even locally; remote API requests also need a configured token. `/health` and hook endpoints are loopback-only. Review the REST/authentication guide before exposing the service.
+
 Use [[Doctor]] to inspect the running daemon's origin and configuration. Since 1.0.1, a forwarder-spawned daemon drops client-only settings and uses stored `daemon.env` pins. Since 1.1.0, an installed macOS managed service gets up to ten seconds before fallback spawn, and headless service retries back off up to thirty seconds. Remote/TLS endpoints do not trigger a local fallback. Linux managed setup is a separate open item. [[Updating]] explains restart/staging behaviour.
 
 The local browser map, [[Telemetry]], optional [[Code Awareness]], [[Local Drafts]] and [[Pending Relay]] use the same service. Storage being local does not make a cloud assistant offline; retrieved context and reviewed quotes reach the client. [[Privacy]] describes network access, controls and retention.
@@ -13,6 +27,20 @@ For contributor-level modules, MCP-versus-REST differences, HTTP authentication,
 ## Deutsch
 
 Bastra Recall verwendet einen gemeinsamen Daemon für verbundene Clients. Er lädt lesbare Markdown-Erinnerungen, beobachtet Änderungen und beantwortet Stichwortsuche; optionale Embeddings ergänzen semantische Treffer. Ein schlanker MCP-Forwarder verbindet jeden unterstützten Client mit dem Daemon; kurzlebige Hooks fordern Kontext beim Sitzungsstart und rund um Aktionen an. Der lokale HTTP-Standardport ist **6723**. Eigene REST-Integration ist verfügbar, die fertige ChatGPT-Custom-GPT-Actions-Integration bleibt geplant. Siehe [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen).
+
+### Ein Daemon, viele Clients
+
+```text
+Markdown-Vault <-> gemeinsamer Daemon (HTTP :6723)
+                         ^
+                         | lokales HTTP
+                 MCP-Forwarder / Hooks / Browser-Map
+                         ^
+                         | MCP
+                 Claude Code / Desktop / Codex / Cursor
+```
+
+Der Daemon beendet sich nach 30 Minuten ohne Aktivität und startet bei Bedarf durch den Forwarder neu; `/health`-Abfragen zählen nicht als Aktivität. Für `/api/v1/*` überspringen direkte lokale Tools mit Loopback-Peer und Loopback-Host standardmäßig Token-Authentifizierung (`BASTRA_AUTH_LOOPBACK_SKIP=1`); mit `0` ist das Token auch lokal nötig. Anfragen mit Browser-Origin brauchen auch lokal einen erlaubten Origin und ein Token; entfernte API-Anfragen ebenfalls ein konfiguriertes Token. `/health` und Hook-Endpunkte sind nur über Loopback erreichbar. Prüfe vor dem Bereitstellen die REST-/Auth-Anleitung.
 
 Prüfe Ursprung und Konfiguration des laufenden Daemons mit [[Doctor]]. Seit 1.0.1 verwirft ein vom Forwarder gestarteter Daemon reine Client-Einstellungen und nutzt gespeicherte `daemon.env`-Pins. Seit 1.1.0 bekommt ein installierter verwalteter macOS-Dienst bis zu zehn Sekunden vor einem Fallback-Start; Headless-Dienstversuche warten zunehmend bis dreißig Sekunden. Entfernte/TLS-Endpunkte lösen keinen lokalen Fallback aus. Verwaltete Linux-Einrichtung ist ein eigener offener Punkt. [[Updating]] erklärt Neustart-/Staging-Verhalten.
 

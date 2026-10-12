@@ -27,7 +27,7 @@ Bastra Recall stores memories as files in your chosen vault. Keyword search runs
 
 These requests are distinct from uploading a vault. Local telemetry records activity and timings; the map's telemetry view reads local logs. Before sharing logs or a bug report, check for personal information, tokens and private paths.
 
-One local file can hold text you typed and excerpts of your notes: `training-capture.jsonl` in the log directory. It is written only when `BASTRA_TRAINING_CAPTURE` is enabled (`1`, `true`, `on` or `yes`), which is off by default; it is a temporary tool for the evaluation in #1128 and is never sent anywhere. See [training signal capture](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/training-capture.md).
+One local file can hold text you typed and excerpts of your notes: `training-capture.jsonl` in the log directory. It is written only when `BASTRA_TRAINING_CAPTURE` is enabled (`1`, `true`, `on` or `yes`), which is off by default; it is a temporary local capture option and is never sent anywhere. See [training signal capture](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/training-capture.md).
 
 ### Local drafts
 
@@ -227,7 +227,7 @@ Bastra Recall speichert Erinnerungen als Dateien in deinem gewählten Vault. Die
 
 Diese Anfragen sind vom Hochladen eines Vaults zu unterscheiden. Lokale Telemetrie zeichnet Aktivitäten und Laufzeiten auf; die Telemetrieansicht der Map liest lokale Logs. Prüfe Logs und Fehlerberichte vor dem Teilen auf persönliche Angaben, Tokens und private Pfade.
 
-Eine lokale Datei kann Text enthalten, den du getippt hast, und Auszüge deiner Notizen: `training-capture.jsonl` im Protokollverzeichnis. Sie wird nur geschrieben, wenn `BASTRA_TRAINING_CAPTURE` eingeschaltet ist (`1`, `true`, `on` oder `yes`), und das ist standardmäßig aus; sie ist ein befristetes Werkzeug für die Prüfung in #1128 und wird nirgendwohin gesendet. Siehe [Trainingssignal mitschreiben](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/training-capture.md#deutsch).
+Eine lokale Datei kann Text enthalten, den du getippt hast, und Auszüge deiner Notizen: `training-capture.jsonl` im Protokollverzeichnis. Sie wird nur geschrieben, wenn `BASTRA_TRAINING_CAPTURE` eingeschaltet ist (`1`, `true`, `on` oder `yes`), und das ist standardmäßig aus; sie ist eine befristete lokale Aufzeichnungsoption und wird nirgendwohin gesendet. Siehe [Trainingssignal mitschreiben](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/training-capture.md#deutsch).
 
 ### Lokale Entwürfe
 

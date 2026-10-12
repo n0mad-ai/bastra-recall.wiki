@@ -12,9 +12,7 @@ The current stable release is **1.1.0** (11 October 2026). Read the [changelog](
 
 The release is staged as a private draft bound to a specific commit. The workflow refuses a dispatch on a different commit or with package versions different from the tag. Assets are built and checked before publishing the npm set; the wrapper package is last. Already-published versions must match the expected artifact. Only after the complete set is verified is the GitHub draft published. Stable versions and prereleases have different latest-release behaviour.
 
-Since 1.1.0, `node scripts/publish-release-set.mjs --verify` checks the entire npm set in one five-minute window, polling only unfinished packages with increasing pauses capped at 30 seconds. Registry reads share the deadline; late-visible manifests still must match the release. On timeout it names all unfinished packages. **Verification never publishes.** This command belongs in a built source checkout, not a user update command.
-
-Repository maintainers should also check README and Wiki in both languages, hook/command changes and links before releasing. See the [release scripts](https://github.com/n0mad-ai/bastra-recall/blob/main/scripts/bump.mjs). A successful build or a version label alone does not prove publication is complete.
+For the maintainer checklist, see [RELEASING.md](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/RELEASING.md).
 
 ## Deutsch
 
@@ -26,6 +24,4 @@ Der aktuelle stabile Release ist **1.1.0** (11. Oktober 2026). Lies im [Changelo
 
 Der Release wird als privater Draft an einen bestimmten Commit gebunden. Der Workflow verweigert einen Dispatch auf anderem Commit oder mit Paketversionen, die vom Tag abweichen. Assets werden vor dem npm-Paketset gebaut und geprüft; das Wrapper-Paket kommt zuletzt. Bereits veröffentlichte Versionen müssen dem erwarteten Artefakt entsprechen. Erst nach Prüfung des vollständigen Sets wird der GitHub-Draft veröffentlicht. Stabile Versionen und Prereleases behandeln den Latest-Release unterschiedlich.
 
-Seit 1.1.0 prüft `node scripts/publish-release-set.mjs --verify` das gesamte npm-Set in einem gemeinsamen Fünf-Minuten-Fenster. Nur unfertige Pakete werden erneut abgefragt, mit wachsenden Pausen bis 30 Sekunden. Registry-Lesungen teilen die Frist; verspätet sichtbare Manifeste müssen weiterhin zum Release passen. Nach Fristablauf nennt es alle unfertigen Pakete. **Verifikation veröffentlicht nie.** Dieser Befehl gehört in einen gebauten Quellcode-Checkout, nicht in ein Nutzer-Update.
-
-Maintainer sollten vor dem Release auch README und Wiki in beiden Sprachen, Hook-/Befehlsänderungen und Links prüfen. Siehe [Release-Skripte](https://github.com/n0mad-ai/bastra-recall/blob/main/scripts/bump.mjs). Ein erfolgreicher Build oder eine Versionszeile allein beweist keine vollständige Veröffentlichung.
+Die Maintainer-Checkliste steht in [RELEASING.md](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/RELEASING.md#deutsch).

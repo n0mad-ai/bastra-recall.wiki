@@ -34,7 +34,6 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Read recall activity and costs | [[Telemetry]] |
 | Understand optional training data capture | [[Training Capture]] |
 | Set up Codex save notices | [[Codex Save Notices]] |
-| Review recorded recall misses offline | [[Reviewed Miss Harvester]] |
 | Opt into reversible shell operations | [[Archiving and Git Snapshots]] |
 | Compare copies of one vault | [[Vault Reconciliation]] |
 | Reduce background work on battery | [[Battery Saver]] |
@@ -80,7 +79,6 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Abrufaktivität und Kosten lesen | [[Telemetry]] |
 | Optionale Trainingsaufzeichnung verstehen | [[Training Capture]] |
 | Codex-Speicherhinweise einrichten | [[Codex Save Notices]] |
-| Vermerkte Abruflücken offline prüfen | [[Reviewed Miss Harvester]] |
 | Rückgängig machbare Shell-Aktionen einschalten | [[Archiving and Git Snapshots]] |
 | Kopien eines Vaults vergleichen | [[Vault Reconciliation]] |
 | Hintergrundarbeit auf Akku verringern | [[Battery Saver]] |

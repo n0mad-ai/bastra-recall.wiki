@@ -1,7 +1,8 @@
-# Secret redaction in local drafts and the suggestion relay
+# Secret redaction / Geheimnisse schwärzen
+
+[English](#english) · [Deutsch](#deutsch)
 
 ## English
-
 
 The local draft store removes recognizable credential values and keeps useful
 locations. It uses technical binding names, provider prefixes, private-key
@@ -22,7 +23,7 @@ exemptions include PascalCase and acronyms. Named command/field contexts can
 retain technical identifiers; those exemptions never suppress an explicit
 credential binding.
 
-## Network credentials
+### Network credentials
 
 Explicit password positions also redact word-only values: `nmcli dev|device wifi
 connect … password`, `networksetup -setairportnetwork`, netsh's `Key Content:`
@@ -39,7 +40,7 @@ arbitrary shell/C evaluation; word-only PSK values in ordinary prose keep their
 existing readable boundary. Unquoted `WiFi.begin` password values and other
 vendor grammars can remain visible.
 
-## Suggestion relay
+### Suggestion relay
 
 The pending suggestion relay uses this same filter on its text blocks before
 storage, including retained legacy rows on every write. It also cleans old rows
@@ -51,59 +52,7 @@ visible suggestions, as with draft fingerprints. The harvest's already-stored
 vault comparison still sees the original quote before relay storage. Provisional
 withdrawal compares safe text and returns the original caller strings.
 
-## Fixed acceptance corpus
-
-`packages/core/__tests__/redact-secrets-corpus.test.ts` retains every literal and
-performance input from the seven reviewer scripts (`verify-a/adv`,
-`verify-a2/adv` and `adv2`, `verify-a3/red`, `verify-1091/classes`, `reach` and
-`port`). The 46-row `reach` secrets table and the one-character `red` result-key probe
-are included. Duplicate inputs are retained with their source labels. Provider-shaped
-fixtures are assembled from short chunks.
-
-The seeded `port` samples reproduce seed `0x1091abcd`, all eight families and all
-5,000 samples per family, with four wrappers. `adv2` did not retain its crypto-
-random samples; the same eleven distributions and 2,000-sample counts are now
-frozen with the continued seed, with three wrappers. This is a reproducible
-replacement, not a claim to recover unrecorded random bytes.
-
-Baseline outcome bits were measured against `main` commit `226dd628` and are
-stored in the test, never recomputed from the implementation. Each static row
-has a `knownLimit` marker; seeded rows use a separate frozen outcome bitmap.
-Both new regressions and changes to a known limit fail the acceptance test.
-The frozen #1113 extension lives in `__tests__/fixtures/network-redaction-corpus.ts`
-and is included by this same test: 17 positive/negative pairs. On pre-filter main
-`75a469de`, all 17 positive targets failed and all 17 negative cases passed; after
-the change all 34 pass. The fixture SHA-256 is
-`30161c0e8753cddcd2c14f716ccb0c2b009de0639b98de801f12eeea0e6da1d0`.
-No further counterexample search or language-specific word list was added.
-The remaining limits below are recorded, not expanded into more filter rules.
-
-| Corpus section | Entries | Worse than main | Known limits |
-| --- | ---: | ---: | ---: |
-| Literal/property rows, including network extension | 829 | 0 | 78 |
-| Seeded token rows | 226,000 | 0 | 17,965 |
-| Runtime rows | 66 | 0 | 0 |
-| Total | 226,895 | 0 | 18,043 |
-
-The runtime rows must finish below two seconds each. Local measurements after
-the correction: 50k `a=` characters about 4 ms, 100k about 8 ms (the previous PR
-measured 6,879 / 27,595 ms); 400k `eyJa-` characters about 21 ms (main measured
-about 14,924 ms). These are individual local measurements, not universal speed
-guarantees.
-
-`packages/core/__tests__/redact-loose-forms.test.ts` additionally runs twelve
-repeated PSK and curl shapes at 50 KB and 200 KB. The larger input must finish
-below two seconds and within eight times the smaller one plus 100 ms; a
-quadratic scan needs about sixteen times as long.
-
-## Known limits, with examples
-
-The added `reach` table pins four unchanged leaks as limits: `password=$ecr3t`
-(has variable-reference syntax); `redis://:12?34@cache.internal:6379`
-(numeric password/query ambiguity); `jwt_eyJ…` (underscore-prefixed JWT);
-and `echo S3cret | docker login --password-stdin` (value passed through stdin).
-The filter is unchanged by the corpus/Unicode-clipping follow-up.
-
+### Known limits, with examples
 
 This is a heuristic, not a guarantee that a conversation contains no secrets.
 Avoid placing actual credentials in conversations.
@@ -125,25 +74,19 @@ Avoid placing actual credentials in conversations.
 | Standalone technical identifiers | `aarch64-unknown-linux-gnu`, `srv_db01_prod_euc1_replica02`, some EC2/VPC/runner names, `base64EncodedStringWithOptions`, `kCFStreamPropertyHTTPProxyHost` can be redacted outside a recognized context. |
 | Public hashes, versions and request IDs | `md5 d41d8cd98f00b204e9800998ecf8427e`, a `trace_id`, a `sha512-` value, `v1.0.1-rc.2+build.20261007` or a request ID can trigger opaque-value heuristics. |
 
-One original keep-unchanged row contains a real credential-shaped header
-(`curl -H "Authorization: Bearer abc123" …`). Its credential is deliberately
-redacted; the original unchanged expectation is marked as a limit, while a
-separate regression requires the URL suffix to survive. No true credentials or
-private vault content are included in these examples.
+The filter can also leave `password=$ecr3t` (variable-reference syntax), `redis://:12?34@cache.internal:6379` (numeric password/query ambiguity), `jwt_eyJ…` (underscore-prefixed JWT) and `echo S3cret | docker login --password-stdin` (stdin value) readable. `curl -H "Authorization: Bearer abc123" …` has its credential redacted.
 
----
+Full coverage and technical details: [secret-redaction guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/secret-redaction.md).
 
-## Deutsch: fester Maßstab und Grenzen
+## Deutsch
 
-Der feste Korpus prüft 226.895 Einträge mit dem eingefrorenen Altmaßstab
-`226dd628` und der Netzwerk-Erweiterung: keine Verschlechterung, 18.043
-markierte Grenzen einschließlich synthetischer
-Zufallstoken. Die Grenzen werden nicht durch weitere Sonderregeln verfolgt.
-Ein slashbeginnendes Passwort ist auch ein gültiger Pfad; nackte Labels wie
-`Token: <Prosa>` sind mehrdeutig. Zusätzliche Befehlsgrammatiken, kurze Werte,
-Signaturfelder und manche öffentliche Bezeichner bleiben ebenfalls Grenzen.
-Entwurfsfelder werden vor dem Schwärzen gekürzt; angeschnittene Tokens werden bei vorhandener Leerzeichengrenze weggelassen.
-Ohne Leerzeichen bleibt ein gekürzter Präfix stehen, ohne Surrogatpaar zu teilen. Tatsächliche Zugangsdaten gehören nicht in ein Gespräch.
+Der lokale Entwurfspeicher entfernt erkennbare Zugangswerte und erhält nützliche Ortsangaben. Er erkennt technische Bindungsnamen, Anbieterpräfixe, Private-Key-Blöcke, URL-Zugangsdaten und opake Zeichenfolgen. Er verwendet keine natürlichsprachigen Passwort-Wortlisten. Vorhandene `[REDACTED]`-Platzhalter sind idempotent: erneutes Schwärzen verändert sie nicht.
+
+Pfade sowie `$NAME`-/`${NAME}`-Referenzen bleiben sichtbar. Entwurfsfelder werden vor dem Schwärzen gekürzt (Zitat: 600 Zeichen; Kontext: 160; andere Felder: 160 oder 200). Gibt es eine Leerzeichengrenze, wird ein über die Grenze reichendes Token verworfen. Ohne Leerzeichen bleibt ein gekürzter Präfix stehen, ohne ein Surrogatpaar zu teilen. Dieselbe Zeichengrenzenprüfung gilt nach dem Schwärzen. Verschachtelte Bindungen werden ohne wiederholtes Parsen desselben neutralen Wrappers geprüft. Query- und Flag-Prüfungen überspringen bereits verarbeitete Wertbereiche.
+
+URL-Zugangsdaten werden vom Host getrennt, bevor spätere `@`-Zeichen in Pfaden oder Queries betrachtet werden. Quotierte Authorization-Header enden an ihrem umschließenden Anführungszeichen; darin enthaltene Digest-Parameter werden gemeinsam entfernt. Ausnahmen für Code-Symbole umfassen PascalCase und Akronyme. Benannte Befehls-/Feldkontexte können technische Bezeichner erhalten; diese Ausnahmen unterdrücken nie eine explizite Zugangsdaten-Bindung.
+
+### Netzwerk-Zugangsdaten
 
 Explizite Passwortpositionen schwärzen auch reine Wörter: `nmcli dev|device wifi
 connect … password`, `networksetup -setairportnetwork`, netshs Feld `Key Content:`,
@@ -160,21 +103,22 @@ reine Wort-Passphrasen in gewöhnlicher PSK-Prosa bleiben wie bisher lesbar.
 Unquotierte `WiFi.begin`-Passwortwerte und andere Hersteller-Grammatiken können
 lesbar bleiben.
 
-Die Erweiterung umfasst 17 feste Positiv-/Negativpaare in
-`__tests__/fixtures/network-redaction-corpus.ts`, eingebunden in denselben Test.
-Vor der Filteränderung auf main `75a469de`: 17 Positivziele verfehlt, alle 17
-Negativfälle bestanden; danach 34/34 bestanden. Die Fixture-SHA-256 lautet:
-`30161c0e8753cddcd2c14f716ccb0c2b009de0639b98de801f12eeea0e6da1d0`.
-Keine weitere Gegenbeispielsuche und keine Wortliste natürlicher Sprache.
+### Vorschlags-Relay
+
+Der Pending-Relay nutzt denselben Filter für seine Textblöcke vor dem Speichern,
+auch für verbliebene alte Zeilen bei jedem Schreiben. Alte Zeilen werden ebenso
+vor der Auslieferung geschwärzt. Die Datei bleibt dasselbe JSON-Array und wird
+wie `drafts.json` mit Rechten 0600 geschrieben; es läuft keine Migration.
+Grenzen gelten vor und nach der Schwärzung, mit derselben Zeichen-/Platzhaltergrenze
+wie bei Entwürfen. Die Dublettensuche vergleicht den sicheren Relay-Text;
+Unterschiede nur in Zugangsdaten stapeln deshalb keine gleich sichtbaren
+Vorschläge, wie bei Entwurfs-Fingerprints. Der Harvester-Abgleich „schon im Vault“
+sieht weiterhin das ursprüngliche Zitat vor der Relay-Speicherung. Die vorläufige
+Rücknahme vergleicht sicheren Text und gibt die ursprünglichen Aufrufer-Strings
+zurück.
 
 ### Bekannte Grenzen mit Beispielen
 
-Die zusätzliche `reach`-Tabelle hält vier unveränderte lesbare Fälle als Grenzen
-fest: `password=$ecr3t` (Syntax einer Variablenreferenz),
-`redis://:12?34@cache.internal:6379` (mehrdeutiges numerisches Passwort/Query),
-`jwt_eyJ…` (JWT mit Unterstrich-Präfix) und
-`echo S3cret | docker login --password-stdin` (Wert über stdin).
-Der Korpus-/Unicode-Kürzungsnachtrag verändert den Filter nicht.
 Das ist eine Heuristik, keine Garantie für ein Gespräch ohne Zugangsdaten.
 Echte Zugangsdaten nicht in Gespräche schreiben.
 
@@ -194,23 +138,6 @@ Echte Zugangsdaten nicht in Gespräche schreiben.
 | URL-Authority nur mit Nutzername | `ssh://deploy@build-box.internal:2222/srv/app` verliert den Nutzer, weil Nutzername und Token-Zugang dieselbe Form haben. Der Host bleibt. |
 | Alleinstehende technische Bezeichner | `aarch64-unknown-linux-gnu`, `srv_db01_prod_euc1_replica02`, manche EC2-/VPC-/Runner-Namen, `base64EncodedStringWithOptions`, `kCFStreamPropertyHTTPProxyHost` können außerhalb eines erkannten Kontexts geschwärzt werden. |
 | Öffentliche Hashes, Versionen und Request-IDs | `md5 d41d8cd98f00b204e9800998ecf8427e`, eine `trace_id`, ein `sha512-`-Wert, `v1.0.1-rc.2+build.20261007` oder eine Request-ID können die Heuristik für opake Werte auslösen. |
+Auch `password=$ecr3t` (Syntax einer Variablenreferenz), `redis://:12?34@cache.internal:6379` (mehrdeutiges numerisches Passwort/Query), `jwt_eyJ…` (JWT mit Unterstrich-Präfix) und `echo S3cret | docker login --password-stdin` (Wert über stdin) können lesbar bleiben. In `curl -H "Authorization: Bearer abc123" …` wird der Zugangswert geschwärzt.
 
-Eine ursprüngliche Unverändert-Zeile enthält einen Credential-förmigen Header
-(`curl -H "Authorization: Bearer abc123" …`). Sein Zugangswert wird absichtlich
-geschwärzt; die ursprüngliche Unverändert-Erwartung gilt als Grenze, während ein
-separater Regressionstest den URL-Suffix erhält. Diese Beispiele enthalten keine
-echten Zugangsdaten oder Inhalte eines privaten Vaults.
-
-## Deutsch: Vorschlags-Relay
-
-Der Pending-Relay nutzt denselben Filter für seine Textblöcke vor dem Speichern,
-auch für verbliebene alte Zeilen bei jedem Schreiben. Alte Zeilen werden ebenso
-vor der Auslieferung geschwärzt. Die Datei bleibt dasselbe JSON-Array und wird
-wie `drafts.json` mit Rechten 0600 geschrieben; es läuft keine Migration.
-Grenzen gelten vor und nach der Schwärzung, mit derselben Zeichen-/Platzhaltergrenze
-wie bei Entwürfen. Die Dublettensuche vergleicht den sicheren Relay-Text;
-Unterschiede nur in Zugangsdaten stapeln deshalb keine gleich sichtbaren
-Vorschläge, wie bei Entwurfs-Fingerprints. Der Harvester-Abgleich „schon im Vault“
-sieht weiterhin das ursprüngliche Zitat vor der Relay-Speicherung. Die vorläufige
-Rücknahme vergleicht sicheren Text und gibt die ursprünglichen Aufrufer-Strings
-zurück.
+Vollständige Abdeckung und technische Details: [Schwärzungsanleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/secret-redaction.md#deutsch).
