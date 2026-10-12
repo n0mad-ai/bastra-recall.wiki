@@ -59,11 +59,15 @@ Foreign memories are exactly what the vault's admission rules warn about: stale 
 
 `bastra import vault` lands foreign memories in an isolated intake area (`memories/imported/<label>/`, scope = the import label, tag `imported`). They are findable immediately, but they carry only transcribed metadata: no real `recall_when`, no relations. Writing all of that up front would mean inventing triggers for memories nobody has used yet.
 
-So the missing structure is minted at the one moment it exists for free — **when a memory actually proves useful**. If a hit from the intake area genuinely helps the task at hand, it is adopted right there: rewritten into the full format, with `recall_when` built from the trigger that just fired, links to the memories it connects with, and `source: "migrated:<original-id>"`. The original then goes to the trash via [[Tools Reference|`archive_memory`]] with `superseded_by` stamped on it, so the adoption stays auditable from both ends. At most one adoption per turn — it must never derail the work you were doing.
+So the missing structure is minted at the one moment it exists for free — **when a memory actually proves useful**. If a hit from the intake area genuinely helps the task at hand, it is adopted right there: rewritten into the full format, with `recall_when` built from the trigger that just fired, links to the memories it connects with, and `source: "migrated:<original-id>"`. The original then goes to the trash via [`archive_memory`](https://github.com/n0mad-ai/bastra-recall/wiki/Tools-Reference#archive_memory) with `superseded_by` stamped on it, so the adoption stays auditable from both ends. At most one adoption per turn — it must never derail the work you were doing.
 
 The curator watches for intake memories that keep earning their recalls (≥ 2 acted-on recalls in 30 days, `BASTRA_ADOPTION_PROMOTION_MIN`) and proposes them as adoption candidates through the pending-suggestions relay. It only ever proposes; it never rewrites a memory by itself.
 
 ---
+
+### Import client memory folders (1.0.1)
+
+`bastra doctor` lists Claude Code project memory folders and `~/.codex/memories`, with counts not yet in the vault. `bastra import clients --dry-run` previews and `bastra import clients` imports them under separate labels through the folder-import path (adapter, audit trail, idempotent reruns). Home-directory projects use the neutral `claude-code-home` label; an old user-name label is migrated without duplicating notes. Folder import warns about repaired/cut triggers, keeps Unicode letters/marks and skips notes containing only a type word with no meaningful text. See [[Doctor]] and [[Vault Reconciliation]].
 
 ## 🇩🇪 Deutsch
 
@@ -124,6 +128,10 @@ Fremde Memories sind genau das, wovor die Admission-Rules des Vaults warnen: ver
 
 `bastra import vault` legt fremde Memories in einem isolierten Intake-Bereich ab (`memories/imported/<label>/`, Scope = das Import-Label, Tag `imported`). Sie sind sofort auffindbar, tragen aber nur übernommene Metadaten: kein echtes `recall_when`, keine Beziehungen. All das vorab zu schreiben hieße, Trigger für Memories zu erfinden, die noch niemand benutzt hat.
 
-Die fehlende Struktur entsteht deshalb in dem einen Moment, in dem sie umsonst zu haben ist — **wenn eine Memory sich tatsächlich als nützlich erweist**. Hilft ein Treffer aus dem Intake-Bereich wirklich bei der laufenden Aufgabe, wird er genau dort adoptiert: ins Vollformat überführt, mit einem `recall_when` aus dem Trigger, der gerade gefeuert hat, mit Verknüpfungen zu den Memories, an die er anschließt, und mit `source: "migrated:<original-id>"`. Das Original wandert per [[Tools Reference|`archive_memory`]] in den Trash, `superseded_by` eingestempelt — die Adoption bleibt von beiden Seiten nachvollziehbar. Höchstens eine Adoption pro Zug; die eigentliche Arbeit darf sie nie unterbrechen.
+Die fehlende Struktur entsteht deshalb in dem einen Moment, in dem sie umsonst zu haben ist — **wenn eine Memory sich tatsächlich als nützlich erweist**. Hilft ein Treffer aus dem Intake-Bereich wirklich bei der laufenden Aufgabe, wird er genau dort adoptiert: ins Vollformat überführt, mit einem `recall_when` aus dem Trigger, der gerade gefeuert hat, mit Verknüpfungen zu den Memories, an die er anschließt, und mit `source: "migrated:<original-id>"`. Das Original wandert per [`archive_memory`](https://github.com/n0mad-ai/bastra-recall/wiki/Tools-Reference#archive_memory) in den Trash, `superseded_by` eingestempelt — die Adoption bleibt von beiden Seiten nachvollziehbar. Höchstens eine Adoption pro Zug; die eigentliche Arbeit darf sie nie unterbrechen.
 
 Der Curator beobachtet, welche Intake-Memories ihre Recalls wiederholt verdienen (≥ 2 acted-on Recalls in 30 Tagen, `BASTRA_ADOPTION_PROMOTION_MIN`), und schlägt sie über den Pending-Suggestions-Kanal als Adoptionskandidaten vor. Er schlägt nur vor — er schreibt nie selbst um.
+
+### Client-Memory-Ordner importieren (1.0.1)
+
+`bastra doctor` listet Claude-Code-Projekt-Memory-Ordner und `~/.codex/memories` mit der Zahl noch nicht im Vault enthaltener Notizen. `bastra import clients --dry-run` zeigt die Vorschau, `bastra import clients` importiert sie unter getrennten Labels über den Ordnerimport (Adapter, Audit-Spur, idempotente Wiederholung). Home-Verzeichnis-Projekte heißen neutral `claude-code-home`; ein altes Benutzername-Label wird ohne Notiz-Dubletten migriert. Der Ordnerimport warnt über reparierte/gekürzte Trigger, erhält Unicode-Buchstaben/Markierungen und überspringt Notizen nur mit einem Typwort ohne sinnvollen Text. Siehe [[Doctor]] und [[Vault Reconciliation]].

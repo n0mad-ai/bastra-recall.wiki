@@ -42,9 +42,11 @@ Clicking any result selects the memory on the map: inspector with the full note,
 
 An opt-in **live mode** (topbar toggle, persisted) turns the map into a monitor: a new memory lands as a **supernova** with a preview card and seconds counter, reads/changes/deletes appear as typed **live notices** with anti-spam rules, nodes flash per notice kind, and newborn nodes join the running simulation — clickable, and they stay after the supernova fades. Since v0.8.6 the notices form a **deck with a tick rail** rather than a wall of cards, and the **session history** panel (topbar button) uses the same rail. Every hit that `recall` and the edit-time hook actually serve surfaces as a notice too, so you can watch which memories your agent is being handed while it works.
 
-### Telemetry (1.0)
+### Telemetry (1.1.0)
 
 Version 1.0 adds a Telemetry view showing recall activity, context use and latency from local logs. Missing measurements are identified in the view. See the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for release availability.
+
+Since 1.0.1, raw top-k is labelled candidates; latency excludes restart windows and names the excluded count. Since 1.1.0, code-block count and token cost use the same delivery records; passive code share is Write/Edit injection, and lock/skipped runs are excluded from build durations. See [[Telemetry]] and [[Code Awareness]].
 
 ### Activity on the strands *(v0.8.6)*
 
@@ -126,9 +128,11 @@ Ein Klick auf ein Ergebnis wählt das Memory auf der Karte aus: Inspector mit de
 
 Ein Opt-in-**Live-Modus** (Topbar-Toggle, persistiert) macht die Karte zum Monitor: Ein neues Memory landet als **Supernova** mit Preview-Card und Sekundenzähler, Reads/Änderungen/Löschungen erscheinen als typisierte **Live-Notices** mit Anti-Spam-Regeln, Nodes blitzen je nach Notice-Art auf, und neugeborene Nodes werden in die laufende Simulation aufgenommen — klickbar, und sie bleiben, wenn die Supernova verglüht. Seit v0.8.6 stapeln sich die Notices als **Deck mit Tick-Leiste** statt als Kartenwand, und das **Session-History**-Panel (Topbar-Button) nutzt dieselbe Leiste. Auch jeder Treffer, den `recall` und der Edit-Hook tatsächlich ausliefern, erscheint als Notice — man sieht also zu, welche Memories der Agent gerade in die Hand bekommt.
 
-### Telemetrie (1.0)
+### Telemetrie (1.1.0)
 
 Version 1.0 ergänzt eine Telemetrieansicht mit Abrufaktivität, Kontextverbrauch und Laufzeiten aus lokalen Logs. Fehlende Messwerte werden in der Ansicht kenntlich gemacht. Den Veröffentlichungsstand findest du im [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
+
+Seit 1.0.1 heißt das rohe Top-k Kandidaten; Laufzeiten schließen Neustartfenster aus und nennen die ausgeschlossene Zahl. Seit 1.1.0 verwenden Code-Blockzahl und Tokenkosten dieselben Lieferbelege; passiver Code-Anteil meint Write/Edit-Injektionen, Lock-/übersprungene Läufe zählen nicht zu Build-Zeiten. Siehe [[Telemetry]] und [[Code Awareness]].
 
 ### Aktivität auf den Strängen *(v0.8.6)*
 

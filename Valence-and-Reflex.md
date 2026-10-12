@@ -61,6 +61,10 @@ Settings file: `reflex: { enabled, maxPerTurn }` in `~/.bastra/cli-settings.json
 
 ---
 
+### Trigger controls since 1.0.1
+
+Reflex trigger expansion also writes inflected forms from the configured local model; the word matcher itself is unchanged. Alternatives use per-language data and a free-standing `/` or `|`, while tokenization preserves Unicode letters and marks. `bastra config set reflex.enabled on|off` controls reflex memories; `bastra config set promptImpact.enabled on|off` controls the separate experimental change-impact block. Environment overrides are shown by config/Doctor. See [[Doctor]] and [[How Recall Works]].
+
 ## 🇩🇪 Deutsch
 
 Gib wichtigen Erkenntnissen ein Prioritätssignal und ausgewählten Regeln einen eigenen Erinnerungsweg. `salience` und `emotion` beschreiben die Situation beim Speichern; sie bedeuten nicht, dass der Assistent Gefühle hat. `recall_mode: reflex` markiert Regeln für auslöserbasierte Erinnerungen. Die Einstellungen und Grenzen unten beschreiben die aktuelle Implementierung.
@@ -115,3 +119,7 @@ Routine-Saves tragen keines der Felder — der Assistent erfindet sie nie. Bei O
 | `BASTRA_REFLEX_PROMOTION_MIN` | `3` | Acted-on-Recalls (30 T) bis der Curator eine Promotion vorschlägt |
 
 Settings-Datei: `reflex: { enabled, maxPerTurn }` in `~/.bastra/cli-settings.json` (Env gewinnt).
+
+### Trigger-Steuerung seit 1.0.1
+
+Reflex-Trigger-Expansion schreibt auch gebeugte Formen aus dem konfigurierten lokalen Modell; der Wortmatcher selbst bleibt unverändert. Alternativen verwenden Sprachdaten und ein freistehendes `/` oder `|`, die Tokenisierung erhält Unicode-Buchstaben und Markierungen. `bastra config set reflex.enabled on|off` steuert Reflex-Erinnerungen; `bastra config set promptImpact.enabled on|off` steuert den getrennten experimentellen Change-Impact-Block. Umgebungs-Overrides zeigen Config/Doctor an. Siehe [[Doctor]] und [[How Recall Works]].

@@ -12,7 +12,7 @@ Start with the [guided installer](https://github.com/n0mad-ai/bastra-recall#inst
 | Linux — x86_64 and arm64 | Daemon, CLI, MCP and hooks through npm. No macOS LaunchAgent, `.mcpb` extension installation, `open_document` or Homebrew install path |
 | Windows | Not covered or tested; no compiled hook client |
 
-npm and source installations require **Node 22+**. On supported platforms, the MCP forwarder starts the shared daemon when needed. On macOS, `bastra autostart on` optionally keeps it running; it is not required for normal MCP use.
+npm installations require **Node 22+**; source builds require **Node 22.18+**. On supported platforms, the MCP forwarder starts the shared daemon when needed. On macOS, `bastra autostart on` optionally keeps it running; it is not required for normal MCP use.
 
 ### Choose a search mode
 
@@ -27,6 +27,8 @@ Use `bastra embeddings off` to return to keyword-only search. Check `bastra embe
 Local semantic search uses the configured Ollama model, normally `embeddinggemma`. Memory use and first-query latency depend on the model variant, runtime, hardware and vault size. A model's advertised quantized size is not a measurement of the whole running service; this guide does not promise a fixed RAM footprint.
 
 A cold model can take longer to answer. Before changing keep-alive settings, check the active mode and [troubleshooting guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#troubleshooting).
+
+For local text-model RAM tiers and downloads (`tev1:4b` / `gemma4:12b`), see [[Model Recommendations]]. Text models are separate from embeddings and existing installs are never switched automatically. [[Battery Saver]] can pause background Ollama work on battery.
 
 ### Privacy
 
@@ -44,7 +46,7 @@ Beginne mit dem [geführten Installer](https://github.com/n0mad-ai/bastra-recall
 | Linux — x86_64 und arm64 | Daemon, CLI, MCP und Hooks über npm. Kein macOS-LaunchAgent, keine `.mcpb`-Extension-Installation, kein `open_document` oder Homebrew-Installationsweg |
 | Windows | Nicht abgedeckt oder getestet; kein kompilierter Hook-Client |
 
-npm- und Quellcode-Installationen benötigen **Node 22+**. Auf unterstützten Plattformen startet der MCP-Forwarder den gemeinsamen Daemon bei Bedarf. Auf macOS hält `bastra autostart on` ihn optional dauerhaft bereit; für normale MCP-Nutzung ist das nicht erforderlich.
+npm-Installationen benötigen **Node 22+**; Quellcode-Builds **Node 22.18+**. Auf unterstützten Plattformen startet der MCP-Forwarder den gemeinsamen Daemon bei Bedarf. Auf macOS hält `bastra autostart on` ihn optional dauerhaft bereit; für normale MCP-Nutzung ist das nicht erforderlich.
 
 ### Suchmodus wählen
 
@@ -59,6 +61,8 @@ Mit `bastra embeddings off` kehrst du zur Stichwortsuche zurück. `bastra embedd
 Lokale semantische Suche verwendet das konfigurierte Ollama-Modell, normalerweise `embeddinggemma`. Speicherbedarf und Laufzeit der ersten Abfrage hängen von Modellvariante, Laufzeitumgebung, Hardware und Vault-Größe ab. Die beworbene quantisierte Modellgröße ist keine Messung des gesamten laufenden Dienstes; diese Anleitung verspricht keinen festen RAM-Verbrauch.
 
 Ein kaltes Modell kann länger zum Antworten brauchen. Prüfe vor Änderungen an Keep-alive-Einstellungen den aktiven Modus und die [Fehlerbehebung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#fehlerbehebung).
+
+RAM-Klassen und Downloads lokaler Textmodelle (`tev1:4b` / `gemma4:12b`) erklärt [[Model Recommendations]]. Textmodelle sind von Embeddings getrennt; bestehende Installationen werden nie automatisch umgestellt. [[Battery Saver]] kann Ollama-Hintergrundarbeit auf Akku pausieren.
 
 ### Datenschutz
 

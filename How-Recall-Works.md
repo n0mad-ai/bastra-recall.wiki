@@ -24,6 +24,8 @@ Bastra Recall searches for memories that may help with the current task. It firs
 
 `min_score` is a score filter, not a confidence threshold. Increasing it does not prove that the remaining results are useful. An empty result can be the appropriate answer when the vault has no relevant memory.
 
+Since 1.0.1, dense fusion weight defaults to `1.5` (`score_version: rrf-2`): rank 1 in both arms is about 163.934, BM25-only about 65.6 and vector-only about 98.4. `BASTRA_RRF_VECTOR_WEIGHT=1` restores equal weighting; compare scores only within the same formula version. The live query router (`BASTRA_QUERY_ROUTER=live`) answers short (at most two words) and identifier-shaped hook queries with BM25 only; `shadow` records without routing, `off` disables it. Prompt recall runs for every non-trivial prompt by default (`BASTRA_PROMPT_HOOK_MODE=all`), with score-gated hints; `retrieval-only` restores the old prompt gate. An injected candidate list already counts as recall: load useful candidates directly and search again for a different intent, scope or reformulation. Learned bridge expansion is shadow by default; see [[Learned Bridges]].
+
 ### Context and performance
 
 Lean results avoid loading every full note into the conversation. This reduces the search response size; it is not a promise about total session token use. `verbosity: "full"` adds diagnostic details. Where available, `max_tokens` limits the estimated size of one recall response; the session-wide budget is a separate feature and currently measured in shadow mode.
@@ -53,6 +55,8 @@ Bastra Recall sucht nach Erinnerungen, die bei der aktuellen Aufgabe helfen kön
 | `weak_result`, Hinweise auf Fallback oder Relevanzevidenz | Zusammen mit Titel und Zusammenfassung prüfen. Auch ein hoch platzierter Kandidat kann ohne passende Relevanzevidenz sein. |
 
 `min_score` filtert einen Rangwert und ist keine Vertrauensschwelle. Ein höherer Wert beweist nicht, dass die verbleibenden Treffer nützlich sind. Ein leeres Ergebnis kann richtig sein, wenn der Vault keine passende Erinnerung enthält.
+
+Seit 1.0.1 ist das Dense-Fusionsgewicht standardmäßig `1.5` (`score_version: rrf-2`): Rang 1 in beiden Armen liegt bei etwa 163.934, nur BM25 etwa 65.6 und nur Vektor etwa 98.4. `BASTRA_RRF_VECTOR_WEIGHT=1` stellt gleiche Gewichtung her; vergleiche Scores nur innerhalb derselben Formelversion. Der Live-Query-Router (`BASTRA_QUERY_ROUTER=live`) beantwortet kurze (höchstens zwei Wörter) und bezeichnerförmige Hook-Anfragen nur mit BM25; `shadow` protokolliert ohne Routing, `off` deaktiviert es. Prompt-Recall läuft standardmäßig für jeden nicht trivialen Prompt (`BASTRA_PROMPT_HOOK_MODE=all`), mit score-gegateten Hinweisen; `retrieval-only` stellt das alte Prompt-Gate her. Eine injizierte Kandidatenliste zählt bereits als Recall: Lade nützliche Kandidaten direkt und suche erneut bei anderer Absicht, anderem Scope oder bewusster Umformulierung. Gelernte Bridge-Expansion ist standardmäßig Shadow; siehe [[Learned Bridges]].
 
 ### Kontext und Laufzeit
 

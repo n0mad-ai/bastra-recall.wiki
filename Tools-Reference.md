@@ -2,9 +2,9 @@
 
 ## 🇬🇧 English
 
-This is a compact reference for the 1.0 release line. Response metadata such as `score_kind`, `score_arms`, `score_version` and `revision` matters when interpreting results; consult [[How Recall Works]] and the linked tool schema.
+This is a compact reference for version 1.1.0. Response metadata such as `score_kind`, `score_arms`, `score_version` and `revision` matters when interpreting results; consult [[How Recall Works]] and the linked tool schema.
 
-The daemon exposes these tools over MCP (to AI clients) and REST (`POST /api/v1/<tool>`). All are defined in `tool-handlers.ts` (`MEMORY_TOOL_DEFS`).
+The daemon exposes these tools over MCP (to AI clients) and REST (`POST /api/v1/<tool>`). The maintained schemas are split into [memory tool definitions](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) and their neighbouring definition modules.
 
 ### `recall`
 
@@ -12,7 +12,7 @@ Search the vault. Step 1 of a two-step flow — returns lean candidates, no bodi
 
 | Param | Type | Default | Notes |
 |---|---|---|---|
-| `query` | string | — | Natural-language query or a description of what you're about to do. **Required.** |
+| `query` | string | — | Natural-language query or a description of what you're about to do. Required unless `queries` is supplied. |
 | `k` | number | 5 | Max results (1–20). |
 | `scope` | string | — | Exact-match filter, e.g. `carnexus`, `user-preference`. |
 | `type` | string | — | Exact-match filter, e.g. `lesson`, `decision`, `project-fact`. |
@@ -28,7 +28,7 @@ Load one memory's content by id. Step 2 of the recall flow.
 
 | Param | Type | Default | Notes |
 |---|---|---|---|
-| `id` | string | — | The memory slug (no `.md`). **Required.** |
+| `id` | string | — | The memory slug (no `.md`). Required unless `queries` is supplied. |
 | `verbosity` | `"lean"` \| `"full"` | `"lean"` | `lean` = essential frontmatter + body without the auto-related block. `full` = complete frontmatter (`related_via` cosines, `source`, `confidence`, …) + raw body. |
 
 Lean frontmatter keys: `id, title, type, scope, summary, topic_path, tags, recall_when, related, created, updated`.
@@ -61,11 +61,11 @@ Create or update the **product documentation** for one feature area of a project
 
 | Param | Type | Default | Notes |
 |---|---|---|---|
-| `project` | string | — | Project the doc belongs to (becomes the folder). **Required.** |
-| `area` | string | — | Feature area, e.g. `user-guide`, `recall-tab` — slugified into the id. **Required.** |
-| `title` | string | — | Human-readable doc title. **Required.** |
-| `summary` | string | — | One sentence, shows in `find_document` hits. **Required.** |
-| `body` | string | — | The COMPLETE markdown document (replaces the previous body). **Required.** |
+| `project` | string | — | Project the doc belongs to (becomes the folder). Required unless `queries` is supplied. |
+| `area` | string | — | Feature area, e.g. `user-guide`, `recall-tab` — slugified into the id. Required unless `queries` is supplied. |
+| `title` | string | — | Human-readable doc title. Required unless `queries` is supplied. |
+| `summary` | string | — | One sentence, shows in `find_document` hits. Required unless `queries` is supplied. |
+| `body` | string | — | The COMPLETE markdown document (replaces the previous body). Required unless `queries` is supplied. |
 | `tags` | string[] | `["product-doc", <project>]` | Retrieval tags. |
 | `recall_when` | string[] | derived | Trigger phrases for retrieval. |
 
@@ -73,11 +73,19 @@ Returns `{ id, file_path, created, updated }`.
 
 ---
 
+### Additional 1.0.1 / 1.1.0 capabilities
+
+- `recall` also accepts `queries` for several phrasings in one call. It can return user-wired `reflex_hits` below top-k; MCP uses the caller project for the scope filter (shadow by default), while explicit `scope` skips it. Evidence/deadline and REST-path differences remain; see [[How Recall Works]].
+- `load_memory` checks optional `derived_claims` without changing note or source. See [[Derived Claims]].
+- `find_code` locates symbols; `find_affected_files` returns import/call dependents for an enabled repository. These are candidates to verify, not proof of complete impact. See [[Code Awareness]].
+- `review_draft` takes `id` and `decision: "confirm" | "reject"`. Confirmation records a verdict only; it saves nothing and never starts promotion. Rejection closes the draft with a fingerprint against identical recapture. Search-only tool surfaces omit it. See [[Local Drafts]].
+- Successful write tools can show a save notice; refusals stay silent. Re-register clients after updating, review Codex hooks, and use `BASTRA_SAVE_NOTICE=0` to disable. See [[Codex Save Notices]].
+
 ## 🇩🇪 Deutsch
 
-Dies ist eine Kurzreferenz zur Release-Linie 1.0. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
+Dies ist eine Kurzreferenz zur Version 1.1.0. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
 
-Der Daemon stellt diese Tools über MCP (für AI-Clients) und REST (`POST /api/v1/<tool>`) bereit. Alle sind in `tool-handlers.ts` (`MEMORY_TOOL_DEFS`) definiert.
+Der Daemon stellt diese Tools über MCP (für AI-Clients) und REST (`POST /api/v1/<tool>`) bereit. Die gepflegten Schemas sind in [Memory-Tool-Definitionen](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) und benachbarte Definitionsmodule aufgeteilt.
 
 ### `recall`
 
@@ -85,7 +93,7 @@ Vault durchsuchen. Schritt 1 eines Zwei-Schritt-Flows — liefert lean Kandidate
 
 | Param | Typ | Default | Hinweise |
 |---|---|---|---|
-| `query` | string | — | Natural-Language-Query oder Beschreibung dessen, was du gleich tust. **Pflicht.** |
+| `query` | string | — | Natural-Language-Query oder Beschreibung dessen, was du gleich tust. Pflicht, außer wenn `queries` angegeben ist. |
 | `k` | number | 5 | Max. Ergebnisse (1–20). |
 | `scope` | string | — | Exact-Match-Filter, z.B. `carnexus`, `user-preference`. |
 | `type` | string | — | Exact-Match-Filter, z.B. `lesson`, `decision`, `project-fact`. |
@@ -143,3 +151,11 @@ Die **Produkt-Dokumentation** eines Feature-Bereichs anlegen oder aktualisieren 
 | `recall_when` | string[] | abgeleitet | Trigger-Phrasen für Retrieval. |
 
 Liefert `{ id, file_path, created, updated }`.
+
+### Weitere Funktionen aus 1.0.1 / 1.1.0
+
+- `recall` akzeptiert auch `queries` für mehrere Formulierungen in einem Aufruf. Es kann vom Nutzer verdrahtete `reflex_hits` unterhalb Top-k liefern; MCP verwendet das Caller-Projekt für den Scope-Filter (standardmäßig Shadow), explizites `scope` überspringt ihn. Evidenz-/Deadline- und REST-Unterschiede bleiben; siehe [[How Recall Works]].
+- `load_memory` prüft optionale `derived_claims`, ohne Notiz oder Quelle zu ändern. Siehe [[Derived Claims]].
+- `find_code` findet Symbole; `find_affected_files` liefert Import-/Aufrufabhängigkeiten für ein aktiviertes Repository. Das sind zu prüfende Kandidaten, kein Beweis vollständiger Auswirkungen. Siehe [[Code Awareness]].
+- `review_draft` nimmt `id` und `decision: "confirm" | "reject"`. Bestätigung vermerkt nur ein Urteil; sie speichert nichts und startet nie Beförderung. Ablehnung schließt den Entwurf mit einem Fingerabdruck gegen identische erneute Erfassung. Reine Such-Tool-Oberflächen enthalten es nicht. Siehe [[Local Drafts]].
+- Erfolgreiche Schreibwerkzeuge können einen Speicherhinweis zeigen; Verweigerungen bleiben still. Nach dem Update Clients neu registrieren, Codex-Hooks prüfen und mit `BASTRA_SAVE_NOTICE=0` deaktivieren. Siehe [[Codex Save Notices]].

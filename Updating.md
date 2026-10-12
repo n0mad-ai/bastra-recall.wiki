@@ -21,7 +21,7 @@ Running `bastra` with **no arguments** prints a one-shot status panel:
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  0.6.0  ✓ up to date
+  version  1.1.0  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories
@@ -30,7 +30,7 @@ Running `bastra` with **no arguments** prints a one-shot status panel:
   bastra config set update.mode …   notify | auto | off
 ```
 
-It probes the local daemon's `/health` for the live version, vault size and update status. If the daemon isn't running, it falls back to the compiled-in version and says so. For browsing, search and memory care, open the included local [[Vault Map]] with `bastra map`. The native Mac app is a separate project in development.
+It probes the local daemon's `/health` for the live version, vault size and update status. If the daemon isn't running, it falls back to the installed package version and says so. For browsing, search and memory care, open the included local [[Vault Map]] with `bastra map`. The native Mac app is a separate project in development.
 
 ### Update detection
 
@@ -83,6 +83,12 @@ bastra update --staged   # swap files only, no restart (what auto-mode uses)
 
 ---
 
+### After updating to 1.1.0
+
+Re-run `bastra install claude-code` / `bastra install codex` if the new save-notice matcher is missing; [[Doctor]] distinguishes this from broken recall hooks. Trust the Codex write-tool hook in `/hooks`. [[Model Recommendations]] describes the local text-model question: `switch`, `later` (seven days) or `dismiss`, never an automatic switch, even in auto-update mode. Settings that exist but cannot be read are preserved; writing commands stop instead of replacing them.
+
+[[Release Check]] explains complete publication checks. The macOS forwarder gives a managed service up to ten seconds before spawning a fallback; headless service retries back off up to thirty seconds. This adds no setting and makes no Linux managed-service claim.
+
 ## 🇩🇪 Deutsch
 
 ### TL;DR
@@ -99,7 +105,7 @@ bastra config set update.mode auto  # freihändige Updates am Session-Start akti
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  0.6.0  ✓ up to date
+  version  1.1.0  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories
@@ -108,7 +114,7 @@ bastra config set update.mode auto  # freihändige Updates am Session-Start akti
   bastra config set update.mode …   notify | auto | off
 ```
 
-Es fragt `/health` des lokalen Daemons nach Live-Version, Vault-Größe und Update-Status ab. Läuft der Daemon nicht, fällt es auf die einkompilierte Version zurück und sagt das. Zum Stöbern, Suchen und Pflegen öffnest du die enthaltene lokale [[Vault Map]] mit `bastra map`. Die native Mac-App ist ein separates Projekt in Entwicklung.
+Es fragt `/health` des lokalen Daemons nach Live-Version, Vault-Größe und Update-Status ab. Läuft der Daemon nicht, fällt es auf die installierte Paketversion zurück und sagt das. Zum Stöbern, Suchen und Pflegen öffnest du die enthaltene lokale [[Vault Map]] mit `bastra map`. Die native Mac-App ist ein separates Projekt in Entwicklung.
 
 ### Update-Erkennung
 
@@ -158,3 +164,9 @@ bastra update            # Update + neu registrieren + Neustart
 bastra update --dry-run  # zeigt, was passieren würde, ändert nichts
 bastra update --staged   # nur Dateien tauschen, kein Neustart (was Auto-Mode nutzt)
 ```
+
+### Nach dem Update auf 1.1.0
+
+Führe `bastra install claude-code` / `bastra install codex` erneut aus, wenn der neue Speicherhinweis-Matcher fehlt; [[Doctor]] trennt das von defekten Recall-Hooks. Bestätige in Codex den Schreib-Tool-Hook in `/hooks`. [[Model Recommendations]] erklärt die Frage zum lokalen Textmodell: `switch`, `later` (sieben Tage) oder `dismiss`, nie eine automatische Umstellung, auch nicht im Auto-Update-Modus. Vorhandene unlesbare Einstellungen bleiben erhalten; schreibende Befehle brechen ab, statt sie zu ersetzen.
+
+[[Release Check]] erklärt vollständige Veröffentlichungsprüfungen. Der macOS-Forwarder gibt einem verwalteten Dienst bis zu zehn Sekunden vor einem Fallback-Start; Headless-Dienstversuche warten zunehmend bis dreißig Sekunden. Das führt keinen Schalter ein und behauptet keine verwaltete Linux-Dienstunterstützung.

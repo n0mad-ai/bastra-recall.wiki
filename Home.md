@@ -8,7 +8,7 @@
 
 Bastra Recall keeps preferences, decisions and lessons in readable Markdown files on your computer. Connected assistants can retrieve that context in later sessions; supported integrations also help them save and recall during normal work.
 
-**Version 1.0 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.1.0 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Start here
 
@@ -21,9 +21,26 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Browse, search and care for memories | [[Vault Map]] |
 | Understand what stays local | [[Privacy]] |
 | Update or remove registrations | [[Updating]] |
-| See activity in Claude Code | [[Statusline]] |
+| See activity in Claude Code and Codex | [[Statusline]] |
 | Maintain user guides for your projects | [[Product Docs]] |
 | Use community recipes | [[Bastra Commons]] |
+| Check setup and configuration | [[Doctor]] |
+| Review unsaved local context | [[Local Drafts]] |
+| Control pending suggestions | [[Pending Relay]] |
+| Understand credential redaction limits | [[Secret Redaction]] |
+| Choose a local text model | [[Model Recommendations]] |
+| Compare measured local models | [[Local Model Comparison]] |
+| Explore code dependencies (experimental) | [[Code Awareness]] |
+| Read recall activity and costs | [[Telemetry]] |
+| Understand optional training data capture | [[Training Capture]] |
+| Set up Codex save notices | [[Codex Save Notices]] |
+| Review recorded recall misses offline | [[Reviewed Miss Harvester]] |
+| Opt into reversible shell operations | [[Archiving and Git Snapshots]] |
+| Compare copies of one vault | [[Vault Reconciliation]] |
+| Reduce background work on battery | [[Battery Saver]] |
+| Check claims against their sources | [[Derived Claims]] |
+| Understand learned vocabulary links | [[Learned Bridges]] |
+| Check a complete published release | [[Release Check]] |
 
 ### Go deeper
 
@@ -37,7 +54,7 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Markdown-Dateien auf deinem Rechner. Verbundene Assistenten können diesen Kontext in späteren Sitzungen abrufen; unterstützte Integrationen helfen außerdem beim Speichern und Erinnern während der Arbeit.
 
-**Version 1.0 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.1.0 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Hier anfangen
 
@@ -50,9 +67,26 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Erinnerungen durchsuchen und pflegen | [[Vault Map]] |
 | Verstehen, was lokal bleibt | [[Privacy]] |
 | Aktualisieren oder Registrierungen entfernen | [[Updating]] |
-| Aktivität in Claude Code sehen | [[Statusline]] |
+| Aktivität in Claude Code und Codex sehen | [[Statusline]] |
 | Projektanleitungen pflegen lassen | [[Product Docs]] |
 | Community-Rezepte nutzen | [[Bastra Commons]] |
+| Einrichtung und Konfiguration prüfen | [[Doctor]] |
+| Ungespeicherten lokalen Kontext prüfen | [[Local Drafts]] |
+| Weitergereichte Vorschläge steuern | [[Pending Relay]] |
+| Grenzen der Geheimnisschwärzung verstehen | [[Secret Redaction]] |
+| Ein lokales Textmodell wählen | [[Model Recommendations]] |
+| Gemessene lokale Modelle vergleichen | [[Local Model Comparison]] |
+| Code-Abhängigkeiten erkunden (experimentell) | [[Code Awareness]] |
+| Abrufaktivität und Kosten lesen | [[Telemetry]] |
+| Optionale Trainingsaufzeichnung verstehen | [[Training Capture]] |
+| Codex-Speicherhinweise einrichten | [[Codex Save Notices]] |
+| Vermerkte Abruflücken offline prüfen | [[Reviewed Miss Harvester]] |
+| Rückgängig machbare Shell-Aktionen einschalten | [[Archiving and Git Snapshots]] |
+| Kopien eines Vaults vergleichen | [[Vault Reconciliation]] |
+| Hintergrundarbeit auf Akku verringern | [[Battery Saver]] |
+| Aussagen gegen ihre Quellen prüfen | [[Derived Claims]] |
+| Gelernte Wortverbindungen verstehen | [[Learned Bridges]] |
+| Einen vollständig veröffentlichten Release prüfen | [[Release Check]] |
 
 ### Mehr erfahren
 
