@@ -4,11 +4,14 @@
 
 ## English
 
+
+Version 1.1.1 fixes successor ranking, reflex word forms, concurrent saves and locks, code-graph refresh costs, Linux watches, statusline updates and hint-block boundaries. Node 22–26 are supported. Proactive tasks remain an [[opt-in preview|Proactive Tasks]], off by default until v1.2.0.
+
 **Less repeating yourself. One shared memory for your AI tools.**
 
 Bastra Recall keeps preferences, decisions and lessons in readable Markdown files on your computer. Connected assistants can retrieve that context in later sessions; supported integrations also help them save and recall during normal work.
 
-**Version 1.1.0 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.1.1 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Start here
 
@@ -22,6 +25,7 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Understand what stays local | [[Privacy]] |
 | Update or remove registrations | [[Updating]] |
 | See activity in Claude Code and Codex | [[Statusline]] |
+| Read about the disabled task preview | [[Proactive Tasks]] |
 | Maintain user guides for your projects | [[Product Docs]] |
 | Use community recipes | [[Bastra Commons]] |
 | Check setup and configuration | [[Doctor]] |
@@ -49,11 +53,13 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 ## Deutsch
 
+Version 1.1.1 korrigiert Nachfolger-Ranking, Wortformen im Reflex, gleichzeitiges Speichern und Sperren, Code-Graph-Kosten, Linux-Watches, Statusline und Hinweisblock-Grenzen. Node 22–26 werden unterstützt. Proaktive Aufgaben bleiben eine [[Opt-in-Vorschau|Proactive Tasks]], bis v1.2.0 standardmäßig aus.
+
 **Weniger wiederholen. Ein gemeinsames Gedächtnis für deine KI-Tools.**
 
 Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Markdown-Dateien auf deinem Rechner. Verbundene Assistenten können diesen Kontext in späteren Sitzungen abrufen; unterstützte Integrationen helfen außerdem beim Speichern und Erinnern während der Arbeit.
 
-**Version 1.1.0 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.1.1 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Hier anfangen
 
@@ -67,6 +73,7 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Verstehen, was lokal bleibt | [[Privacy]] |
 | Aktualisieren oder Registrierungen entfernen | [[Updating]] |
 | Aktivität in Claude Code und Codex sehen | [[Statusline]] |
+| Die ausgeschaltete Aufgaben-Vorschau kennenlernen | [[Proactive Tasks]] |
 | Projektanleitungen pflegen lassen | [[Product Docs]] |
 | Community-Rezepte nutzen | [[Bastra Commons]] |
 | Einrichtung und Konfiguration prüfen | [[Doctor]] |

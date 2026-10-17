@@ -4,6 +4,9 @@
 
 ## English
 
+
+Since 1.1.1, automatic triggers skip extraction when the graph already covers the source tree. Renames, replaced paths and size changes with preserved modification times invalidate the graph. Changes during a build retain one follow-up. Older manifests rebuild once after the upgrade. Linux watches skip ignored trees (including virtual environments, Rust targets, vendor and coverage); removing watches frees capacity again after a watch-limit failure.
+
 ### Code awareness — what depends on the file you are editing
 
 > **Experimental.** Code awareness uses Graphify to build a code map of a
@@ -59,6 +62,8 @@ The refresh log records the pause. Function anchors accept `file.ts#name` and
 `file.ts#name()` equally; Windows-style CRLF diffs are read normally.
 
 ## Deutsch
+
+Seit 1.1.1 überspringen automatische Trigger die Extraktion, wenn der Graph den Quellbaum bereits abdeckt. Umbenannte oder ersetzte Pfade sowie Größenänderungen bei unveränderter Änderungszeit machen ihn ungültig. Änderungen während eines Builds behalten einen Folgelauf. Alte Manifeste werden nach dem Upgrade einmal neu gebaut. Linux-Watches überspringen ignorierte Bäume (einschließlich virtueller Umgebungen, Rust-Targets, vendor und coverage); entfernte Watches geben nach einem Watch-Limit-Fehler wieder Kapazität frei.
 
 ### Code-Awareness — was von der Datei abhängt, die du gerade bearbeitest
 

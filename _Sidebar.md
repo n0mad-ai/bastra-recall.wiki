@@ -1,8 +1,9 @@
 # Navigation
 
-## English
+## English — 1.1.1
 
 - [[Home]]
+- [[Proactive Tasks]]
 - [[System Requirements]]
 - [[Claude Desktop]]
 - [Codex + ChatGPT Desktop](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md)
@@ -34,9 +35,10 @@
 - [[Learned Bridges]]
 - [[Release Check]]
 
-## Deutsch
+## Deutsch — 1.1.1
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
+- [Aufgaben: Opt-in-Vorschau](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
 - [Systemvoraussetzungen](https://github.com/n0mad-ai/bastra-recall/wiki/System-Requirements)
 - [Claude Desktop](https://github.com/n0mad-ai/bastra-recall/wiki/Claude-Desktop)
 - [Codex + ChatGPT Desktop](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md)

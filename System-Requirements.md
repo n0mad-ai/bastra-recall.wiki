@@ -12,7 +12,7 @@ Start with the [guided installer](https://github.com/n0mad-ai/bastra-recall#inst
 | Linux — x86_64 and arm64 | Daemon, CLI, MCP and hooks through npm. No macOS LaunchAgent, `.mcpb` extension installation, `open_document` or Homebrew install path |
 | Windows | Not covered or tested; no compiled hook client |
 
-npm installations require **Node 22+**; source builds require **Node 22.18+**. On supported platforms, the MCP forwarder starts the shared daemon when needed. On macOS, `bastra autostart on` optionally keeps it running; it is not required for normal MCP use.
+npm installations require **Node 22–26**; source builds require **Node 22.18+ within that supported range**. On supported platforms, the MCP forwarder starts the shared daemon when needed. On macOS, `bastra autostart on` optionally keeps it running; it is not required for normal MCP use.
 
 ### Choose a search mode
 
@@ -46,7 +46,7 @@ Beginne mit dem [geführten Installer](https://github.com/n0mad-ai/bastra-recall
 | Linux — x86_64 und arm64 | Daemon, CLI, MCP und Hooks über npm. Kein macOS-LaunchAgent, keine `.mcpb`-Extension-Installation, kein `open_document` oder Homebrew-Installationsweg |
 | Windows | Nicht abgedeckt oder getestet; kein kompilierter Hook-Client |
 
-npm-Installationen benötigen **Node 22+**; Quellcode-Builds **Node 22.18+**. Auf unterstützten Plattformen startet der MCP-Forwarder den gemeinsamen Daemon bei Bedarf. Auf macOS hält `bastra autostart on` ihn optional dauerhaft bereit; für normale MCP-Nutzung ist das nicht erforderlich.
+npm-Installationen benötigen **Node 22–26**; Quellcode-Builds **Node 22.18+ innerhalb dieses unterstützten Bereichs**. Auf unterstützten Plattformen startet der MCP-Forwarder den gemeinsamen Daemon bei Bedarf. Auf macOS hält `bastra autostart on` ihn optional dauerhaft bereit; für normale MCP-Nutzung ist das nicht erforderlich.
 
 ### Suchmodus wählen
 

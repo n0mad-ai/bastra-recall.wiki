@@ -2,6 +2,8 @@
 
 ## English
 
+Since 1.1.1, a retrieved replacement inherits its predecessor’s relevance and ranks immediately ahead of it, including replacement chains and batch recall. The predecessor keeps its score: a targeted search for an old value still shows the old evidence. Direct and hop lanes remain separate.
+
 Bastra Recall searches for memories that may help with the current task. It first returns short candidates; the assistant loads the full text of the ones it needs. A search result is a starting point for checking relevance, not proof that the memory answers the question.
 
 ### From question to context
@@ -33,6 +35,8 @@ Lean results avoid loading every full note into the conversation. This reduces t
 The service caches queries and can fall back to keyword search when semantic search is unavailable. Runtime measurements depend on the vault, query, model and warm-up state. For exact ranking, cache and lifecycle behavior, use the maintained [architecture reference](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/architecture.md#search-and-recall) and [tool definitions](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts).
 
 ## Deutsch
+
+Seit 1.1.1 übernimmt ein gefundener Nachfolger die Relevanz seines Vorgängers und steht direkt davor, auch bei Ablösungsketten und Batch-Recall. Der Vorgänger behält seinen Score: Eine gezielte Suche nach einem alten Wert zeigt weiterhin den alten Beleg. Direkte Treffer und Hop-Treffer bleiben getrennt.
 
 Bastra Recall sucht nach Erinnerungen, die bei der aktuellen Aufgabe helfen könnten. Zuerst liefert es kurze Kandidaten; der Assistent lädt den vollständigen Text der benötigten Einträge. Ein Suchtreffer ist ein Ausgangspunkt zur Relevanzprüfung, kein Beweis dafür, dass die Erinnerung die Frage beantwortet.
 

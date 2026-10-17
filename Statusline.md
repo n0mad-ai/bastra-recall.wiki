@@ -7,6 +7,8 @@
 
 ## 🇬🇧 English
 
+Since 1.1.1, installation and updates preserve a user-selected `refreshInterval` (default: one second). Each tick reads Git status and ahead/behind counts together, with a fallback for Git before 2.17. Resumed Claude sessions resolve terminal width, tty and feed PID independently per parent process.
+
 bastra-recall surfaces its activity in **two** live channels (and optional separate terminal panels) inside Claude Code:
 
 1. the **statusline segment** — the persistent powerline at the very bottom.
@@ -120,7 +122,7 @@ Set these in the MCP server's `env` block in `~/.claude.json` (the forwarder rea
 
 ### Notes & limits
 
-- The statusline refreshes at most ~1×/s plus on events, with a hardcoded ~300 ms debounce — enough for the done-banner, **not** for animating a sub-second recall. The live, changing phrases therefore appear in the **progress line**, not the statusline; the statusline's job is the persistent per-turn summary.
+- At the default one-second interval, the statusline refreshes at most ~1×/s plus on events, with a hardcoded ~300 ms debounce — enough for the done-banner, **not** for animating a sub-second recall. The live, changing phrases therefore appear in the **progress line**, not the statusline; the statusline's job is the persistent per-turn summary.
 - `hits`/`ms` are entangled only at render time: `hits` show only with a recall, `ms` whenever any tool ran — so a `load_memory`-only turn reads `2 calls · 12ms` with no misleading `0 hits`.
 
 ---
@@ -243,7 +245,7 @@ This wrapper receives Claude's JSON on stdin, writes only the small session
 metadata snapshot under `~/.bastra/panels/claude/`, and delegates to the original
 renderer so the existing footer stays intact. Without `--renderer` it only publishes the snapshot and prints nothing, for
 setups where the panel replaces the footer. It is configured as Claude's
-`statusLine.command`, with `refreshInterval: 1`; back up settings before changing
+`statusLine.command`, with your chosen `refreshInterval` (default `1`); back up settings before changing
 that command. Claude reloads it automatically. Replacing that command later
 also removes the feed, which the panel reports as stale instead of keeping old values.
 
@@ -301,6 +303,8 @@ Close the preview tab or press Ctrl-C there to stop it.
 ---
 
 ## 🇩🇪 Deutsch
+
+Seit 1.1.1 behalten Installation und Updates ein selbst gewähltes `refreshInterval` (Standard: eine Sekunde). Jeder Tick liest Git-Status und voraus/zurück gemeinsam, mit einem Fallback für Git vor 2.17. Fortgesetzte Claude-Sitzungen bestimmen Terminalbreite, tty und Feed-PID unabhängig je Elternprozess neu.
 
 bastra-recall zeigt seine Aktivität in **zwei** Live-Kanälen (und optionalen separaten Terminal-Panels) innerhalb von Claude Code:
 
@@ -415,7 +419,7 @@ Im `env`-Block des MCP-Servers in `~/.claude.json` setzen (der Forwarder liest s
 
 ### Hinweise & Grenzen
 
-- Die Statusline rendert höchstens ~1×/s plus bei Events, mit einem hartcodierten ~300 ms-Debounce — genug für den Done-Banner, **nicht** für eine Animation eines Sub-Sekunden-Recalls. Die lebendigen, wechselnden Phrasen erscheinen deshalb in der **Progress-Zeile**, nicht in der Statusline; die Statusline liefert die persistente Pro-Turn-Zusammenfassung.
+- Mit dem Standardintervall von einer Sekunde rendert die Statusline höchstens ~1×/s plus bei Events, mit einem hartcodierten ~300 ms-Debounce — genug für den Done-Banner, **nicht** für eine Animation eines Sub-Sekunden-Recalls. Die lebendigen, wechselnden Phrasen erscheinen deshalb in der **Progress-Zeile**, nicht in der Statusline; die Statusline liefert die persistente Pro-Turn-Zusammenfassung.
 - `hits`/`ms` sind nur beim Rendern entkoppelt: `hits` erscheinen nur mit einem recall, `ms` sobald irgendein Tool lief — ein reiner `load_memory`-Turn liest sich also `2 calls · 12ms` ohne irreführende `0 hits`.
 
 ---
@@ -550,7 +554,7 @@ Snapshot der Sitzungsmetadaten unter `~/.bastra/panels/claude/` und ruft den
 ursprünglichen Renderer auf, damit die bestehende Fußzeile erhalten bleibt.
 Ohne `--renderer` schreibt er nur den Snapshot und gibt nichts aus, für Setups,
 in denen das Panel die Fußzeile ersetzt. Trage ihn als Claudes
-`statusLine.command` mit `refreshInterval: 1` ein; sichere die Einstellungen,
+`statusLine.command` mit deinem gewählten `refreshInterval` (Standard `1`) ein; sichere die Einstellungen,
 bevor du diesen Befehl änderst. Claude lädt ihn automatisch neu. Ersetzt du den
 Befehl später, entfällt auch der Feed; das Panel meldet ihn als veraltet, statt
 alte Werte weiterzuzeigen.

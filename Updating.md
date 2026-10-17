@@ -7,6 +7,8 @@
 
 ## 🇬🇧 English
 
+For 1.1.1, ensure the daemon is restarted after the upgrade (`bastra update` re-registers clients and restarts it). Older code-graph manifests rebuild once. Your statusline refresh interval is preserved. Proactive tasks are off by default until v1.2.0; see [[Proactive Tasks]] before opting in.
+
 ### TL;DR
 
 ```bash
@@ -21,7 +23,7 @@ Running `bastra` with **no arguments** prints a one-shot status panel:
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  1.1.0  ✓ up to date
+  version  1.1.1  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories
@@ -91,6 +93,8 @@ Re-run `bastra install claude-code` / `bastra install codex` if the new save-not
 
 ## 🇩🇪 Deutsch
 
+Bei 1.1.1 muss nach dem Upgrade der Daemon neu gestartet sein (`bastra update` registriert Clients neu und startet ihn neu). Alte Code-Graph-Manifeste werden einmal neu gebaut. Dein Statusline-Intervall bleibt erhalten. Proaktive Aufgaben sind bis v1.2.0 standardmäßig aus; vor dem Opt-in siehe [[Proactive Tasks]].
+
 ### TL;DR
 
 ```bash
@@ -105,7 +109,7 @@ bastra config set update.mode auto  # freihändige Updates am Session-Start akti
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  1.1.0  ✓ up to date
+  version  1.1.1  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories

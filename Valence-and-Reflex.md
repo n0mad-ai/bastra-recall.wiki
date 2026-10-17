@@ -35,7 +35,7 @@ Routine saves carry neither field — the assistant never invents them. On overw
 
 `recall_mode: reflex` marks a memory as self-firing. On **every non-trivial prompt**, the prompt hook posts the text to `POST /hook/reflex`; the daemon hard-matches it against the `recall_when` phrases of reflex memories:
 
-- **Deterministic token-AND** — every content token of a phrase (≥3 chars, function words stripped) must appear in the prompt. No fuzzy, no prefix, no scores.
+- **Deterministic token-AND** — every content token of a phrase (≥3 chars, function words stripped) must appear in the prompt as an exact token or a supported word form from a closed affix family. No fuzzy scoring or arbitrary prefixes; `delete`/`delegate` and `backup`/`backdoor` remain distinct. The same conservative word-form matching applies to `acted_on`.
 - **Single-word triggers only for identifiers** — a phrase reduced to one token fires only if it looks like an identifier (`npm-shrinkwrap`, `es2022`), never for a plain word like "deployment" — that would be a scatter trigger.
 - **Strictly budgeted** — max 2 injections per prompt (`BASTRA_REFLEX_MAX_PER_TURN`, clamp 1–5), max once per memory per 4 h session window. Reflex hits bypass the empty-streak backoff (user-wired = never noise) and render as a dedicated `trigger="reflex"` hint block.
 - **Execution-traced** — every firing is a `hook_reflex` telemetry event (matched phrase, pool size, served ids).
@@ -96,7 +96,7 @@ Routine-Saves tragen keines der Felder — der Assistent erfindet sie nie. Bei O
 
 `recall_mode: reflex` markiert ein Memory als selbst-feuernd. Bei **jedem non-trivialen Prompt** schickt der Prompt-Hook den Text an `POST /hook/reflex`; der Daemon matcht ihn hart gegen die `recall_when`-Phrasen der Reflex-Memories:
 
-- **Deterministisches Token-AND** — jedes Inhaltstoken einer Phrase (≥3 Zeichen, Funktionswörter gefiltert) muss im Prompt vorkommen. Kein Fuzzy, kein Prefix, keine Scores.
+- **Deterministisches Token-AND** — jedes Inhaltstoken einer Phrase (≥3 Zeichen, Funktionswörter gefiltert) muss im Prompt als exaktes Token oder unterstützte Wortform aus einer festen Affixfamilie vorkommen. Keine Fuzzy-Scores oder beliebigen Präfixe; `delete`/`delegate` und `backup`/`backdoor` bleiben getrennt. Dieselbe konservative Wortformerkennung gilt für `acted_on`.
 - **Ein-Wort-Trigger nur für Identifier** — eine auf ein Token reduzierte Phrase feuert nur, wenn sie wie ein Identifier aussieht (`npm-shrinkwrap`, `es2022`), nie für ein Alltagswort wie „deployment" — das wäre ein Streutrigger.
 - **Streng budgetiert** — max. 2 Injektionen pro Prompt (`BASTRA_REFLEX_MAX_PER_TURN`, Clamp 1–5), max. 1× pro Memory pro 4-h-Session-Fenster. Reflex-Hits umgehen den Empty-Streak-Backoff (vom User verdrahtet = nie Noise) und erscheinen als eigener `trigger="reflex"`-Hinweisblock.
 - **Execution-traced** — jede Feuerung ist ein `hook_reflex`-Telemetrie-Event (gematchte Phrase, Pool-Größe, servierte ids).
