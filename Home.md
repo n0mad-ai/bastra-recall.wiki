@@ -5,13 +5,13 @@
 ## English
 
 
-Version 1.1.1 fixes successor ranking, reflex word forms, concurrent saves and locks, code-graph refresh costs, Linux watches, statusline updates and hint-block boundaries. Node 22–26 are supported. Proactive tasks remain an [[opt-in preview|Proactive Tasks]], off by default until v1.2.0.
+Version 1.1.8 adds the vault-backed rulebook, bounded convention checks on supported hook hosts, remote MCP with OAuth, Windows setup improvements and English status panels. Reliability targets remain unmeasured; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 are supported. Proactive tasks remain an [[opt-in preview|Proactive Tasks]], off by default until v1.2.0.
 
 **Less repeating yourself. One shared memory for your AI tools.**
 
 Bastra Recall keeps preferences, decisions and lessons in readable Markdown files on your computer. Connected assistants can retrieve that context in later sessions; supported integrations also help them save and recall during normal work.
 
-**Version 1.1.1 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.1.8 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Start here
 
@@ -53,13 +53,13 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 ## Deutsch
 
-Version 1.1.1 korrigiert Nachfolger-Ranking, Wortformen im Reflex, gleichzeitiges Speichern und Sperren, Code-Graph-Kosten, Linux-Watches, Statusline und Hinweisblock-Grenzen. Node 22–26 werden unterstützt. Proaktive Aufgaben bleiben eine [[Opt-in-Vorschau|Proactive Tasks]], bis v1.2.0 standardmäßig aus.
+Version 1.1.8 ergänzt das Regelbuch aus dem Vault, begrenzte Konventionsprüfungen auf unterstützten Hook-Hosts, Remote-MCP mit OAuth, verbesserte Windows-Einrichtung und englische Status-Panels. Zuverlässigkeitsziele sind weiterhin ungemessen; siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 werden unterstützt. Proaktive Aufgaben bleiben eine [[Opt-in-Vorschau|Proactive Tasks]], bis v1.2.0 standardmäßig aus.
 
 **Weniger wiederholen. Ein gemeinsames Gedächtnis für deine KI-Tools.**
 
 Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Markdown-Dateien auf deinem Rechner. Verbundene Assistenten können diesen Kontext in späteren Sitzungen abrufen; unterstützte Integrationen helfen außerdem beim Speichern und Erinnern während der Arbeit.
 
-**Version 1.1.1 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.1.8 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Hier anfangen
 

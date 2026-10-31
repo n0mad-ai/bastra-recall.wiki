@@ -10,7 +10,7 @@ Start with the [guided installer](https://github.com/n0mad-ai/bastra-recall#inst
 |---|---|
 | macOS — Apple Silicon and Intel | Supported: Homebrew or npm, optional LaunchAgent, Claude Desktop extension and compiled hook client |
 | Linux — x86_64 and arm64 | Daemon, CLI, MCP and hooks through npm. No macOS LaunchAgent, `.mcpb` extension installation, `open_document` or Homebrew install path |
-| Windows | Not covered or tested; no compiled hook client |
+| Windows | npm daemon, CLI and MCP paths with opt-in Task Scheduler autostart; hook-stub build/registration prepared, native Windows hook execution remains unverified |
 
 npm installations require **Node 22–26**; source builds require **Node 22.18+ within that supported range**. On supported platforms, the MCP forwarder starts the shared daemon when needed. On macOS, `bastra autostart on` optionally keeps it running; it is not required for normal MCP use.
 
@@ -44,7 +44,7 @@ Beginne mit dem [geführten Installer](https://github.com/n0mad-ai/bastra-recall
 |---|---|
 | macOS — Apple Silicon und Intel | Unterstützt: Homebrew oder npm, optionaler LaunchAgent, Claude-Desktop-Extension und kompilierter Hook-Client |
 | Linux — x86_64 und arm64 | Daemon, CLI, MCP und Hooks über npm. Kein macOS-LaunchAgent, keine `.mcpb`-Extension-Installation, kein `open_document` oder Homebrew-Installationsweg |
-| Windows | Nicht abgedeckt oder getestet; kein kompilierter Hook-Client |
+| Windows | Daemon, CLI und MCP über npm mit optionalem Task-Scheduler-Autostart; Hook-Stub-Build/Registrierung vorbereitet, native Windows-Hook-Ausführung weiterhin ungeprüft |
 
 npm-Installationen benötigen **Node 22–26**; Quellcode-Builds **Node 22.18+ innerhalb dieses unterstützten Bereichs**. Auf unterstützten Plattformen startet der MCP-Forwarder den gemeinsamen Daemon bei Bedarf. Auf macOS hält `bastra autostart on` ihn optional dauerhaft bereit; für normale MCP-Nutzung ist das nicht erforderlich.
 
