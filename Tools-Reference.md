@@ -81,6 +81,12 @@ Returns `{ id, file_path, created, updated }`.
 - `review_draft` takes `id` and `decision: "confirm" | "reject"`. Confirmation records a verdict only; it saves nothing and never starts promotion. Rejection closes the draft with a fingerprint against identical recapture. Search-only tool surfaces omit it. See [[Local Drafts]].
 - Successful write tools can show a save notice; refusals stay silent. Re-register clients after updating, review Codex hooks, and use `BASTRA_SAVE_NOTICE=0` to disable. See [[Codex Save Notices]].
 
+### Additional 1.1.8 capabilities
+
+- `list_rules` (read-only, on search, write and full surfaces) returns the rulebook catalog in pages: IDs, titles, delivery tier, scope, descriptions, revisions, `catalog_hash`, `total`, `next_cursor` and `end`. Follow `next_cursor` until `end=true`, then load the bodies you need with `load_memory`. See [[Rulebook]].
+- `rulebook_check` records the assistant's self-report for the current round: `applicable: [ids]`, optional `not_applicable: [{id, reason}]` and an optional `task` stage (`translate-only`, `draft-for-review`, `approved-copy`, `none`). It is available on every surface. It is not proof of compliance or user approval. See [[Rulebook]].
+- `validate_artifact` (write and full surfaces) checks copy-ready text for a size-limited channel, for example `{ "text": "…", "channel": "discord-dm", "normalize": "none" }`. It splits only at paragraph, line, sentence or word boundaries and never shortens or rewrites the text. See the [usage guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
+
 ## 🇩🇪 Deutsch
 
 Dies ist eine Kurzreferenz zur Version 1.1.0. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
@@ -159,3 +165,9 @@ Liefert `{ id, file_path, created, updated }`.
 - `find_code` findet Symbole; `find_affected_files` liefert Import-/Aufrufabhängigkeiten für ein aktiviertes Repository. Das sind zu prüfende Kandidaten, kein Beweis vollständiger Auswirkungen. Siehe [[Code Awareness]].
 - `review_draft` nimmt `id` und `decision: "confirm" | "reject"`. Bestätigung vermerkt nur ein Urteil; sie speichert nichts und startet nie Beförderung. Ablehnung schließt den Entwurf mit einem Fingerabdruck gegen identische erneute Erfassung. Reine Such-Tool-Oberflächen enthalten es nicht. Siehe [[Local Drafts]].
 - Erfolgreiche Schreibwerkzeuge können einen Speicherhinweis zeigen; Verweigerungen bleiben still. Nach dem Update Clients neu registrieren, Codex-Hooks prüfen und mit `BASTRA_SAVE_NOTICE=0` deaktivieren. Siehe [[Codex Save Notices]].
+
+### Weitere Funktionen aus 1.1.8
+
+- `list_rules` (nur lesend, auf Such-, Schreib- und Voll-Oberfläche) liefert den Regelbuch-Katalog in Seiten: IDs, Titel, Zustellart, Scope, Beschreibungen, Revisionen, `catalog_hash`, `total`, `next_cursor` und `end`. Folge `next_cursor` bis `end=true` und lade benötigte Texte mit `load_memory`. Siehe [[Rulebook]].
+- `rulebook_check` vermerkt die Selbstauskunft des Assistenten für die aktuelle Runde: `applicable: [ids]`, optional `not_applicable: [{id, reason}]` und optional eine `task`-Stufe (`translate-only`, `draft-for-review`, `approved-copy`, `none`). Es steht auf jeder Oberfläche bereit. Es beweist weder Regelbefolgung noch eine Freigabe durch dich. Siehe [[Rulebook]].
+- `validate_artifact` (Schreib- und Voll-Oberfläche) prüft kopierfertigen Text für einen Kanal mit Zeichengrenze, zum Beispiel `{ "text": "…", "channel": "discord-dm", "normalize": "none" }`. Es teilt nur an Absatz-, Zeilen-, Satz- oder Wortgrenzen und kürzt oder ändert den Text nie. Siehe [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).

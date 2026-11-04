@@ -5,7 +5,7 @@
 ## English
 
 
-Version 1.1.8 adds the vault-backed rulebook, bounded convention checks on supported hook hosts, remote MCP with OAuth, Windows setup improvements and English status panels. Reliability targets remain unmeasured; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 are supported. Proactive tasks remain an [[opt-in preview|Proactive Tasks]], off by default until v1.2.0.
+Version 1.1.8 adds the vault-backed [[rulebook|Rulebook]], bounded convention checks on supported hook hosts, remote MCP with OAuth, Windows setup improvements and English status panels. Reliability targets remain unmeasured; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 are supported. Proactive tasks remain an [[opt-in preview|Proactive Tasks]], off by default until v1.2.0.
 
 **Less repeating yourself. One shared memory for your AI tools.**
 
@@ -20,11 +20,13 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Check your computer and search options | [[System Requirements]] |
 | Connect Claude Desktop | [[Claude Desktop]] |
 | Connect Codex or ChatGPT Desktop | [Codex guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md) |
+| Use Recall from ChatGPT web or the iPhone app | [Remote access guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) |
 | Bring in existing memories | [[Importing Memories]] |
 | Browse, search and care for memories | [[Vault Map]] |
 | Understand what stays local | [[Privacy]] |
 | Update or remove registrations | [[Updating]] |
 | See activity in Claude Code and Codex | [[Statusline]] |
+| Make sure your saved rules reach the assistant | [[Rulebook]] |
 | Read about the disabled task preview | [[Proactive Tasks]] |
 | Maintain user guides for your projects | [[Product Docs]] |
 | Use community recipes | [[Bastra Commons]] |
@@ -53,7 +55,7 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 ## Deutsch
 
-Version 1.1.8 ergänzt das Regelbuch aus dem Vault, begrenzte Konventionsprüfungen auf unterstützten Hook-Hosts, Remote-MCP mit OAuth, verbesserte Windows-Einrichtung und englische Status-Panels. Zuverlässigkeitsziele sind weiterhin ungemessen; siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 werden unterstützt. Proaktive Aufgaben bleiben eine [[Opt-in-Vorschau|Proactive Tasks]], bis v1.2.0 standardmäßig aus.
+Version 1.1.8 ergänzt das [[Regelbuch|Rulebook]] aus dem Vault, begrenzte Konventionsprüfungen auf unterstützten Hook-Hosts, Remote-MCP mit OAuth, verbesserte Windows-Einrichtung und englische Status-Panels. Zuverlässigkeitsziele sind weiterhin ungemessen; siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 werden unterstützt. Proaktive Aufgaben bleiben eine [[Opt-in-Vorschau|Proactive Tasks]], bis v1.2.0 standardmäßig aus.
 
 **Weniger wiederholen. Ein gemeinsames Gedächtnis für deine KI-Tools.**
 
@@ -68,11 +70,13 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Rechner und Suchoptionen prüfen | [[System Requirements]] |
 | Claude Desktop verbinden | [[Claude Desktop]] |
 | Codex oder ChatGPT Desktop verbinden | [Codex-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md) |
+| Recall aus ChatGPT im Web oder in der iPhone-App nutzen | [Fernzugriff-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) (Englisch) |
 | Vorhandene Erinnerungen übernehmen | [[Importing Memories]] |
 | Erinnerungen durchsuchen und pflegen | [[Vault Map]] |
 | Verstehen, was lokal bleibt | [[Privacy]] |
 | Aktualisieren oder Registrierungen entfernen | [[Updating]] |
 | Aktivität in Claude Code und Codex sehen | [[Statusline]] |
+| Dafür sorgen, dass gespeicherte Regeln beim Assistenten ankommen | [[Rulebook]] |
 | Die ausgeschaltete Aufgaben-Vorschau kennenlernen | [[Proactive Tasks]] |
 | Projektanleitungen pflegen lassen | [[Product Docs]] |
 | Community-Rezepte nutzen | [[Bastra Commons]] |

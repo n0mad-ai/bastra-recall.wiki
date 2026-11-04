@@ -14,6 +14,12 @@ Doctor also reports narrowed MCP entries (`BASTRA_TOOL_SURFACE=search` removes w
 
 Since 1.1.0 a missing save-notice matcher alone keeps otherwise healthy Claude Code or Codex recall hooks active. Re-run `bastra install claude-code` or `bastra install codex`; in Codex review/trust the write-tool hook in `/hooks`. Missing required recall hooks or malformed settings still need repair. [[Codex Save Notices]] explains rendering limits; `BASTRA_SAVE_NOTICE=0` disables notices.
 
+### Replay your own prompts (1.1.8)
+
+`bastra doctor --replay [--days N]` shows how recall behaves on your vault with your real prompts. It reads your Claude Code transcripts of the last 14 days (or N days) and sends each of your messages through the running daemon again, the same way the prompt hook does. This runs in shadow mode: nothing is written to the vault, the statusline does not change, and `bastra logs --stats` does not count it. Its own log goes to `replay-YYYY-MM-DD.jsonl` next to the normal logs.
+
+The report shows how many prompts got a hint, which notes appear most often, how often the assistant then loaded a shown note, and how fast hints arrived. `--json` prints the same report as JSON. To compare two settings, start a second daemon on another port, point the replay at it with `BASTRA_DAEMON_URL` and use `--compare <report.json>`. Without transcripts in the window the report says "not evaluable". Timings vary between runs. A daemon older than 1.1.8 is refused rather than driven live. Details: [usage guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
+
 ### Daemon configuration and storage
 
 The **daemon origin** section reports how the daemon started and warns if its `config_fingerprint` differs from configured behaviour settings. It compares `daemon.env` pins and, on macOS, managed LaunchAgent environment; paths, secrets and client-only settings are excluded. This warning does not change the exit code. Forwarder-spawned daemons drop client-only keys and apply the stored daemon settings. A registered macOS managed service gets up to ten seconds before a local fallback spawn; Linux managed setup remains outside this change.
@@ -33,6 +39,12 @@ Doctor meldet auch eingeschränkte MCP-Einträge (`BASTRA_TOOL_SURFACE=search` e
 ### Fehlende Speicherhinweise
 
 Seit 1.1.0 lässt ein allein fehlender Speicherhinweis-Matcher ansonsten gesunde Recall-Hooks von Claude Code oder Codex aktiv. Führe `bastra install claude-code` oder `bastra install codex` erneut aus; prüfe und bestätige in Codex den Schreib-Tool-Hook in `/hooks`. Fehlende erforderliche Recall-Hooks oder beschädigte Einstellungen brauchen weiterhin Reparatur. [[Codex Save Notices]] erklärt Darstellungsgrenzen; `BASTRA_SAVE_NOTICE=0` deaktiviert Hinweise.
+
+### Eigene Prompts nachspielen (1.1.8)
+
+`bastra doctor --replay [--days N]` zeigt, wie Recall auf deinem Vault mit deinen echten Prompts arbeitet. Der Befehl liest deine Claude-Code-Verläufe der letzten 14 Tage (oder N Tage) und schickt jede deiner Nachrichten noch einmal durch den laufenden Dienst, so wie es der Prompt-Hook tut. Das läuft im Schattenbetrieb: Nichts wird im Vault gespeichert, die Statusline ändert sich nicht und `bastra logs --stats` zählt den Lauf nicht mit. Sein eigenes Log liegt in `replay-JJJJ-MM-TT.jsonl` neben den normalen Logs.
+
+Der Bericht zeigt, wie viele Prompts einen Hinweis bekamen, welche Notizen am häufigsten auftauchen, wie oft der Assistent eine gezeigte Notiz danach geladen hat und wie schnell die Hinweise kamen. `--json` gibt denselben Bericht als JSON aus. Zum Vergleich zweier Einstellungen startest du einen zweiten Dienst auf einem anderen Port, richtest den Lauf mit `BASTRA_DAEMON_URL` darauf aus und nutzt `--compare <bericht.json>`. Ohne Verläufe im Zeitraum meldet der Bericht „not evaluable“. Zeiten schwanken von Lauf zu Lauf. Gegen einen Dienst älter als 1.1.8 bricht der Befehl ab, statt echte Hinweise auszulösen. Details: [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
 
 ### Daemon-Konfiguration und Speicher
 

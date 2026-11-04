@@ -1,0 +1,107 @@
+# Rulebook / Regelbuch
+
+[English](#english) · [Deutsch](#deutsch)
+
+## English
+
+New in 1.1.8. The rulebook makes sure the rules you saved in your vault actually reach the assistant, in full, and that the assistant checks them before it changes things. Technical details: [rulebook design notes](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/rulebook.md).
+
+### What counts as a rule
+
+A rule is an ordinary memory with two optional fields:
+
+- `rulebook: always` — the complete text is delivered at every session start.
+- `rulebook: on-demand` — only a short description is delivered; the assistant loads the full text with `load_memory` when the rule applies.
+- `applies_when` — one sentence, in any language, saying when the rule applies. The assistant decides from this description. Bastra uses no keyword lists or search scores to decide which rules are in the rulebook.
+
+Memories you asked to save yourself (`write_origin: user-directed`) get a sensible default without any file change: active conventions become `always`; preferences, working agreements and reflex memories become `on-demand`. Older memories that might be rules but were never confirmed are only counted, never added automatically. `bastra doctor` shows both numbers.
+
+### When the rules arrive
+
+On supported hook hosts (Claude Code and Codex) the rulebook is delivered at session start, resume, clear, compact and fork, and again after 25 tool calls without a new prompt. Always rules are never cut off. Their fixed budget is 8,000 characters. A rule that does not fit is named as overflow, and doctor suggests shortening it or switching it to on-demand.
+
+The complete catalog is always reachable with `list_rules`. It returns pages with a total count, a catalog ID and `end=true` on the last page.
+
+### The check before changes
+
+In each new round the assistant reports which rules apply with `rulebook_check` (for example `applicable: ["rule-id"]`, or `applicable: []` when none applies). This is an honest self-report, not proof.
+
+- Reading is never blocked.
+- Before the first action that may change something, a missing check is refused at most **twice per round**. After that the action runs and is logged as unchecked.
+- Before the answer, Claude Code and the tested Codex CLI versions can pause the answer **once per round** if the check is missing.
+- If Bastra itself is slow or down, nothing is blocked (fail-open). The next prompt reports the unchecked steps.
+- No question is put to you. Autonomous runs keep working without you.
+
+Clients without hooks (for example Claude Desktop) can read the catalog but get advisory guidance only.
+
+For messages you will copy somewhere else, the assistant can also report the task stage (`translate-only`, `draft-for-review`, `approved-copy` or `none`). This is the assistant's own report. It is not your approval, and Bastra never sends anything itself. Length checks for size-limited channels use `validate_artifact`; see [[Tools Reference]].
+
+### "Like last time"
+
+References such as "like last time" or "as we did before" make the assistant search memory first. If no matching rule exists, it says so. Repeated corrections can trigger a reminder to save a rule. The curator can suggest reflex mode for frustration memories you saved yourself; this needs your confirmation.
+
+### After updating to 1.1.8
+
+Rerun `bastra install claude-code` or `bastra install codex` so the new hooks are registered. In Codex, review and trust the new hooks in `/hooks`. See [[Updating]].
+
+### See what happened
+
+`bastra logs --conventions` (last seven days, or `--since 1d`) reads your local logs offline: which rules were shown and loaded, refusals, timeouts and validator receipts. `bastra doctor` shows the rule counts and any overflow. See [[Doctor]] and [[Telemetry]].
+
+### Limits
+
+- The assistant decides whether a rule applies, and it can be wrong. Bastra checks that a decision was made, not that the answer follows the rule. Only rules with a validator (such as a length limit) are checked mechanically.
+- Agents can edit existing rules directly, including weakening them. Review rule changes in your vault.
+- The reliability target is not measured yet.
+
+## Deutsch
+
+Neu in 1.1.8. Das Regelbuch sorgt dafür, dass die Regeln aus deinem Vault den Assistenten wirklich vollständig erreichen und dass er sie prüft, bevor er etwas verändert. Technische Details: [Entwurfsnotizen zum Regelbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/rulebook.md).
+
+### Was als Regel zählt
+
+Eine Regel ist eine normale Erinnerung mit zwei optionalen Feldern:
+
+- `rulebook: always` – der vollständige Text kommt bei jedem Sitzungsstart an.
+- `rulebook: on-demand` – nur eine kurze Beschreibung kommt an; der Assistent lädt den vollständigen Text mit `load_memory`, wenn die Regel passt.
+- `applies_when` – ein Satz in beliebiger Sprache, wann die Regel gilt. Der Assistent entscheidet anhand dieser Beschreibung. Bastra nutzt keine Wortlisten und keine Suchwerte, um festzulegen, welche Regeln ins Regelbuch gehören.
+
+Erinnerungen, die du selbst speichern lassen hast (`write_origin: user-directed`), bekommen ohne Dateiänderung einen sinnvollen Standard: Aktive Konventionen werden `always`; Vorlieben, Arbeitsabsprachen und Reflex-Erinnerungen werden `on-demand`. Ältere Erinnerungen, die Regeln sein könnten, aber nie bestätigt wurden, werden nur gezählt und nie automatisch aufgenommen. `bastra doctor` zeigt beide Zahlen.
+
+### Wann die Regeln ankommen
+
+Auf unterstützten Hook-Hosts (Claude Code und Codex) kommt das Regelbuch bei Sitzungsstart, Fortsetzen, Clear, Kompaktierung und Fork an, und erneut nach 25 Toolaufrufen ohne neuen Prompt. Always-Regeln werden nie abgeschnitten. Ihr festes Budget ist 8.000 Zeichen. Eine Regel, die nicht passt, wird als Überlauf genannt; Doctor empfiehlt dann Kürzen oder die Zustellart on-demand.
+
+Der vollständige Katalog ist immer über `list_rules` erreichbar. Er kommt in Seiten mit Gesamtzahl, Katalogkennung und `end=true` auf der letzten Seite.
+
+### Die Prüfung vor Änderungen
+
+In jeder neuen Runde meldet der Assistent mit `rulebook_check`, welche Regeln passen (zum Beispiel `applicable: ["regel-id"]` oder `applicable: []`, wenn keine passt). Das ist eine ehrliche Selbstauskunft, kein Beweis.
+
+- Lesen wird nie gesperrt.
+- Vor der ersten Aktion, die etwas verändern kann, wird eine fehlende Prüfung höchstens **zweimal pro Runde** abgelehnt. Danach läuft die Aktion weiter und wird als ungeprüft erfasst.
+- Vor der Antwort können Claude Code und die geprüften Codex-CLI-Versionen die Antwort **einmal pro Runde** anhalten, wenn die Prüfung fehlt.
+- Ist Bastra selbst langsam oder nicht erreichbar, wird nichts gesperrt. Der nächste Prompt meldet die ungeprüften Schritte.
+- Du wirst nichts gefragt. Autonome Läufe arbeiten ohne dich weiter.
+
+Clients ohne Hooks (zum Beispiel Claude Desktop) können den Katalog lesen, erhalten aber nur Empfehlungen.
+
+Bei Nachrichten, die du woanders einfügst, kann der Assistent zusätzlich die Aufgabenstufe melden (`translate-only`, `draft-for-review`, `approved-copy` oder `none`). Das ist die eigene Auskunft des Assistenten. Sie ist nicht deine Freigabe, und Bastra versendet selbst nie etwas. Längenprüfungen für Kanäle mit Zeichengrenze laufen über `validate_artifact`; siehe [[Tools Reference]].
+
+### „Wie letztes Mal“
+
+Verweise wie „wie letztes Mal“ oder „wie wir es schon gemacht haben“ lassen den Assistenten zuerst im Gedächtnis suchen. Gibt es keine passende Regel, sagt er das. Wiederholte Korrekturen können eine Erinnerung zum Speichern einer Regel auslösen. Der Kurator kann für selbst gespeicherte Frust-Erinnerungen den Reflex-Modus vorschlagen; das braucht deine Bestätigung.
+
+### Nach dem Update auf 1.1.8
+
+Führe `bastra install claude-code` oder `bastra install codex` erneut aus, damit die neuen Hooks registriert werden. Prüfe und bestätige in Codex die neuen Hooks unter `/hooks`. Siehe [[Updating]].
+
+### Nachsehen, was passiert ist
+
+`bastra logs --conventions` (letzte sieben Tage, oder `--since 1d`) liest deine lokalen Logs offline: welche Regeln gezeigt und geladen wurden, Ablehnungen, Zeitüberschreitungen und Prüfbelege. `bastra doctor` zeigt die Regelzahlen und jeden Überlauf. Siehe [[Doctor]] und [[Telemetry]].
+
+### Grenzen
+
+- Der Assistent entscheidet, ob eine Regel passt, und kann sich irren. Bastra prüft, dass eine Entscheidung getroffen wurde, nicht, dass die Antwort der Regel folgt. Nur Regeln mit Validator (etwa eine Längengrenze) werden mechanisch geprüft.
+- Agenten können bestehende Regeln direkt ändern, auch abschwächen. Prüfe Regeländerungen in deinem Vault.
+- Das Zuverlässigkeitsziel ist noch nicht gemessen.

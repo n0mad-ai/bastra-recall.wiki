@@ -1,17 +1,19 @@
 # Navigation
 
-## English — 1.1.1
+## English — 1.1.8
 
 - [[Home]]
 - [[Proactive Tasks]]
 - [[System Requirements]]
 - [[Claude Desktop]]
 - [Codex + ChatGPT Desktop](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md)
+- [Remote access (ChatGPT web + app)](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md)
 - [[Importing Memories]]
 - [[Vault Map]]
 - [[Privacy]]
 - [[Updating]]
 - [[Statusline]]
+- [[Rulebook]]
 - [[Product Docs]]
 - [[Bastra Commons]]
 - [[How Recall Works]]
@@ -35,18 +37,20 @@
 - [[Learned Bridges]]
 - [[Release Check]]
 
-## Deutsch — 1.1.1
+## Deutsch — 1.1.8
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
 - [Aufgaben: Opt-in-Vorschau](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
 - [Systemvoraussetzungen](https://github.com/n0mad-ai/bastra-recall/wiki/System-Requirements)
 - [Claude Desktop](https://github.com/n0mad-ai/bastra-recall/wiki/Claude-Desktop)
 - [Codex + ChatGPT Desktop](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md)
+- [Fernzugriff (ChatGPT Web + App)](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md)
 - [Erinnerungen importieren](https://github.com/n0mad-ai/bastra-recall/wiki/Importing-Memories)
 - [Vault-Karte](https://github.com/n0mad-ai/bastra-recall/wiki/Vault-Map)
 - [Datenschutz](https://github.com/n0mad-ai/bastra-recall/wiki/Privacy)
 - [Aktualisieren](https://github.com/n0mad-ai/bastra-recall/wiki/Updating)
 - [Statusleiste und Panels](https://github.com/n0mad-ai/bastra-recall/wiki/Statusline)
+- [Regelbuch](https://github.com/n0mad-ai/bastra-recall/wiki/Rulebook)
 - [Produktanleitungen](https://github.com/n0mad-ai/bastra-recall/wiki/Product-Docs)
 - [Bastra Commons](https://github.com/n0mad-ai/bastra-recall/wiki/Bastra-Commons)
 - [So funktioniert Recall](https://github.com/n0mad-ai/bastra-recall/wiki/How-Recall-Works)
