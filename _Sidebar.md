@@ -12,6 +12,7 @@
 - [[Vault Map]]
 - [[Privacy]]
 - [[Updating]]
+- [[Proxy Authentication]]
 - [[Statusline]]
 - [[Rulebook]]
 - [[Product Docs]]
@@ -49,6 +50,7 @@
 - [Vault-Karte](https://github.com/n0mad-ai/bastra-recall/wiki/Vault-Map)
 - [Datenschutz](https://github.com/n0mad-ai/bastra-recall/wiki/Privacy)
 - [Aktualisieren](https://github.com/n0mad-ai/bastra-recall/wiki/Updating)
+- [Proxy-Anmeldung](https://github.com/n0mad-ai/bastra-recall/wiki/Proxy-Authentication)
 - [Statusleiste und Panels](https://github.com/n0mad-ai/bastra-recall/wiki/Statusline)
 - [Regelbuch](https://github.com/n0mad-ai/bastra-recall/wiki/Rulebook)
 - [Produktanleitungen](https://github.com/n0mad-ai/bastra-recall/wiki/Product-Docs)

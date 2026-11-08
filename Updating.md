@@ -85,6 +85,10 @@ bastra update --staged   # swap files only, no restart (what auto-mode uses)
 
 ---
 
+### Assistant-link launcher migration on main
+
+The next code after 1.1.8 migrates an already managed macOS assistant-link launcher at its first new daemon start, including upgrades performed by an older updater. Staged updates wait for that restart. It preserves the system socket job, hosts and browser settings and changes no vault files. Interrupted migration resumes on a later start. The original launcher/runtime state is retained in `~/.bastra/assistant-address/protocol-1-backup.json`; old pinned code stays available. For a deliberate downgrade, restore the old installation first, then the backup's `launcher` text to `launch.sh`. This backup does not undo later setup, removal, hosts or browser changes. Diagnose with `bastra address status`; explicit repair uses `bastra address setup --yes`. See the [usage guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
+
 ### After updating to 1.1.0
 
 Re-run `bastra install claude-code` / `bastra install codex` if the new save-notice matcher is missing; [[Doctor]] distinguishes this from broken recall hooks. Trust the Codex write-tool hook in `/hooks`. [[Model Recommendations]] describes the local text-model question: `switch`, `later` (seven days) or `dismiss`, never an automatic switch, even in auto-update mode. Settings that exist but cannot be read are preserved; writing commands stop instead of replacing them.
@@ -168,6 +172,10 @@ bastra update            # Update + neu registrieren + Neustart
 bastra update --dry-run  # zeigt, was passieren würde, ändert nichts
 bastra update --staged   # nur Dateien tauschen, kein Neustart (was Auto-Mode nutzt)
 ```
+
+### Launcher-Migration des Assistenten-Links auf main
+
+Der nächste Code nach 1.1.8 migriert einen bereits verwalteten macOS-Assistenten-Launcher beim ersten Start des neuen Daemons, auch nach einem Update durch einen älteren Updater. Gestufte Updates warten auf diesen Neustart. Systemdienst, Hosts und Browser-Einstellungen bleiben erhalten; Vault-Dateien ändern sich nicht. Abgebrochene Migrationen werden beim späteren Start fortgesetzt. Alter Launcher und Laufzeitstand bleiben in `~/.bastra/assistant-address/protocol-1-backup.json` erhalten, ebenso der alte gepinnte Code. Für eine bewusste Rückkehr zuerst die alte Installation wiederherstellen, danach den `launcher`-Text der Sicherung nach `launch.sh` schreiben. Die Sicherung nimmt keine späteren Einrichtungs-, Entfernungs-, Hosts- oder Browser-Änderungen zurück. `bastra address status` dient zur Diagnose; `bastra address setup --yes` repariert auf ausdrücklichen Aufruf. Siehe [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
 
 ### Nach dem Update auf 1.1.0
 

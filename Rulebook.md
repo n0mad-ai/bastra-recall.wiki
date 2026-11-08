@@ -24,6 +24,8 @@ The complete catalog is always reachable with `list_rules`. It returns pages wit
 
 ### The check before changes
 
+On `main` (not yet a new release), repeated procedure guidance and active-convention explanations are shorter when unchanged. The first delivery, rule or language changes, and reset/clear/compact restore the full guidance. Each round still carries its current check, exceptions, rule IDs/revisions and validator parameters. A successful HTTP response confirms delivery to the hook client; it does not prove native-host inclusion or compliance. Repetition of the central MCP server instructions by Codex's host projection remains an open host issue.
+
 In each new round the assistant reports which rules apply with `rulebook_check` (for example `applicable: ["rule-id"]`, or `applicable: []` when none applies). This is an honest self-report, not proof.
 
 - Reading is never blocked.
@@ -75,6 +77,8 @@ Auf unterstützten Hook-Hosts (Claude Code und Codex) kommt das Regelbuch bei Si
 Der vollständige Katalog ist immer über `list_rules` erreichbar. Er kommt in Seiten mit Gesamtzahl, Katalogkennung und `end=true` auf der letzten Seite.
 
 ### Die Prüfung vor Änderungen
+
+Auf `main` (noch kein neuer Release) werden unveränderte Verfahrenshinweise und Erläuterungen aktiver Konventionen kürzer. Beim ersten Mal, nach Regel- oder Sprachänderungen und nach Reset/Clear/Compact kommt wieder die Vollfassung. Jede Runde enthält weiter ihre aktuelle Prüfpflicht, Ausnahmen, Regel-IDs/Revisionen und Validatorparameter. Eine erfolgreiche HTTP-Antwort bestätigt die Zustellung zum Hook-Client, nicht die Übernahme oder Befolgung durch den nativen Host. Die Wiederholung der zentralen MCP-Serveranweisung durch die Codex-Hostprojektion bleibt ein offenes Hostproblem.
 
 In jeder neuen Runde meldet der Assistent mit `rulebook_check`, welche Regeln passen (zum Beispiel `applicable: ["regel-id"]` oder `applicable: []`, wenn keine passt). Das ist eine ehrliche Selbstauskunft, kein Beweis.
 
