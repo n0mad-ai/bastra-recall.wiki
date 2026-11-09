@@ -28,6 +28,8 @@ On `main` (not yet a new release), repeated procedure guidance and active-conven
 
 In each new round the assistant reports which rules apply with `rulebook_check` (for example `applicable: ["rule-id"]`, or `applicable: []` when none applies). This is an honest self-report, not proof.
 
+On `main`, structural task notifications and agent messages preserve the current round, its check and loaded-rule evidence. Actual owner prompts still start a round. An opaque Codex `functions.exec` transcript does not attest that a nested save/edit ran; suppressing save suggestions for that path still needs trustworthy execution evidence. These adapter checks do not certify every native host version.
+
 - Reading is never blocked.
 - Before the first action that may change something, a missing check is refused at most **twice per round**. After that the action runs and is logged as unchecked.
 - Before the answer, Claude Code and the tested Codex CLI versions can pause the answer **once per round** if the check is missing.
@@ -81,6 +83,8 @@ Der vollständige Katalog ist immer über `list_rules` erreichbar. Er kommt in S
 Auf `main` (noch kein neuer Release) werden unveränderte Verfahrenshinweise und Erläuterungen aktiver Konventionen kürzer. Beim ersten Mal, nach Regel- oder Sprachänderungen und nach Reset/Clear/Compact kommt wieder die Vollfassung. Jede Runde enthält weiter ihre aktuelle Prüfpflicht, Ausnahmen, Regel-IDs/Revisionen und Validatorparameter. Eine erfolgreiche HTTP-Antwort bestätigt die Zustellung zum Hook-Client, nicht die Übernahme oder Befolgung durch den nativen Host. Die Wiederholung der zentralen MCP-Serveranweisung durch die Codex-Hostprojektion bleibt ein offenes Hostproblem.
 
 In jeder neuen Runde meldet der Assistent mit `rulebook_check`, welche Regeln passen (zum Beispiel `applicable: ["regel-id"]` oder `applicable: []`, wenn keine passt). Das ist eine ehrliche Selbstauskunft, kein Beweis.
+
+Auf `main` erhalten strukturelle Task-Benachrichtigungen und Agentennachrichten die aktuelle Runde samt Prüfung und Ladebelegen. Echte Nutzerprompts beginnen weiterhin eine Runde. Ein opakes Codex-Transkript von `functions.exec` belegt keinen darin ausgeführten Save/Edit-Aufruf; das Unterdrücken von Speicherhinweisen braucht dort noch verlässliche Ausführungsbelege. Diese Adapterprüfungen zertifizieren nicht jede native Host-Version.
 
 - Lesen wird nie gesperrt.
 - Vor der ersten Aktion, die etwas verändern kann, wird eine fehlende Prüfung höchstens **zweimal pro Runde** abgelehnt. Danach läuft die Aktion weiter und wird als ungeprüft erfasst.
