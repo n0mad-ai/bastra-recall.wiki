@@ -49,7 +49,7 @@ presentation path. Verdict capture and explicit answers can still update draft
 metadata. `drafts purge` clears these records together with the other stores.
 
 Review verdicts, the shown-vault marker and the answer use optional fields in
-the existing draft file, without a schema migration. Local evaluation receipts
+the existing draft record. On current main it is stored in the local app database; see [[Local App Database]] for migration and retained originals. Local evaluation receipts
 are refreshed once to attach candidate metadata; cached local model verdicts
 remain reusable. Review metadata does not invalidate promotion decisions.
 Shown/confirmed/rejected telemetry contains draft IDs and counts, never quotes.
@@ -76,6 +76,8 @@ drafts; an empty relay is accepted. Failed draft deletion leaves the relay uncha
 have permissions 0600. It does not clear the harvest queue, optional training
 capture or promoted notes; stop capture before clearing to prevent new entries.
 See [privacy and retention](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/PRIVACY.md#switching-off-and-clearing-drafts).
+
+Migration-time `.pre-db` originals and database backups remain separate from the live draft records and are retained for rollback. Purging current drafts does not erase those recovery artifacts.
 
 ## Deutsch
 
@@ -127,7 +129,7 @@ weiter Entwurfsmetadaten aktualisieren. `drafts purge` leert diese Datensätze
 mit den anderen Ablagen.
 
 Lokale Urteile, der Vorlagevermerk je Vault und die Antwort nutzen Zusatzfelder
-in der vorhandenen Entwurfsdatei, ohne Schema-Migration. Lokale Prüfmerker werden
+im vorhandenen Entwurfsdatensatz. Auf dem aktuellen main liegt er in der lokalen App-Datenbank; Umzug und erhaltene Originale erklärt [[Local App Database]]. Lokale Prüfmerker werden
 einmal erneuert, um Kandidatenmetadaten anzuhängen; zwischengespeicherte lokale
 Modellurteile bleiben verwendbar. Review-Metadaten machen Übernahmeentscheidungen
 nicht ungültig. Telemetrie für gezeigt/bestätigt/abgelehnt enthält Entwurfs-IDs
@@ -159,3 +161,5 @@ Ein fehlender Relay wird in der Ausgabe als nicht vorhanden gekennzeichnet. Verb
 Rechte 0600. Harvest-Queue, optionale Trainingsdaten und beförderte Notizen
 bleiben erhalten; vor dem Leeren die Erfassung abschalten, damit keine neuen
 Einträge entstehen. Siehe [Datenschutz und Aufbewahrung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/PRIVACY.md#abschalten-und-entwürfe-entfernen).
+
+Originale vom Umzug (`.pre-db`) und Datenbanksicherungen bleiben getrennt von den aktuellen Entwurfsdatensätzen für den Rückweg erhalten. Leeren der aktuellen Entwürfe entfernt diese Wiederherstellungsdateien nicht.

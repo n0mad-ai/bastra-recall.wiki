@@ -32,6 +32,8 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Maintain user guides for your projects | [[Product Docs]] |
 | Use community recipes | [[Bastra Commons]] |
 | Check setup and configuration | [[Doctor]] |
+| Configure the current main source | [[Settings]] |
+| Understand local state and rollback | [[Local App Database]] |
 | Review unsaved local context | [[Local Drafts]] |
 | Control pending suggestions | [[Pending Relay]] |
 | Understand credential redaction limits | [[Secret Redaction]] |
@@ -68,6 +70,8 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 
 | Du möchtest… | Anleitung |
 |---|---|
+| Aktuellen main-Quellcode einstellen | [[Einstellungen|Settings]] |
+| Lokalen Zustand und Rückweg verstehen | [[Lokale App-Datenbank|Local App Database]] |
 | Rechner und Suchoptionen prüfen | [[System Requirements]] |
 | Claude Desktop verbinden | [[Claude Desktop]] |
 | Codex oder ChatGPT Desktop verbinden | [Codex-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md) |

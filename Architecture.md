@@ -24,6 +24,8 @@ The local browser map, [[Telemetry]], optional [[Code Awareness]], [[Local Draft
 
 For contributor-level modules, MCP-versus-REST differences, HTTP authentication, custom endpoints and budgets, use the maintained [architecture reference](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/architecture.md#english) and [usage guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#rest-api-for-non-mcp-clients). Do not expose the daemon remotely without reviewing those authentication instructions.
 
+Current main adds the [[Local App Database]] for local application state and a shared [[Settings]] registry/page. Memories remain Markdown. The published version is unchanged; the database guide explains adoption, retained originals and downgrade. Hook session bookkeeping, load timestamps and the Bash failure throttle also use the database; warm hook reads remain in memory.
+
 ## Deutsch
 
 Bastra Recall verwendet einen gemeinsamen Daemon für verbundene Clients. Er lädt lesbare Markdown-Erinnerungen, beobachtet Änderungen und beantwortet Stichwortsuche; optionale Embeddings ergänzen semantische Treffer. Ein schlanker MCP-Forwarder verbindet jeden unterstützten Client mit dem Daemon; kurzlebige Hooks fordern Kontext beim Sitzungsstart und rund um Aktionen an. Der lokale HTTP-Standardport ist **6723**. Eigene REST-Integration ist verfügbar, die fertige ChatGPT-Custom-GPT-Actions-Integration bleibt geplant. Siehe [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen).
@@ -47,3 +49,5 @@ Prüfe Ursprung und Konfiguration des laufenden Daemons mit [[Doctor]]. Seit 1.0
 Lokale Browser-Map, [[Telemetry]], optionale [[Code Awareness]], [[Local Drafts]] und [[Pending Relay]] verwenden denselben Dienst. Lokale Speicherung macht einen Cloud-Assistenten nicht offline; abgerufener Kontext und geprüfte Zitate erreichen den Client. [[Privacy]] beschreibt Netzwerkzugriffe, Steuerung und Aufbewahrung.
 
 Module für Mitwirkende, MCP-/REST-Unterschiede, HTTP-Authentifizierung, eigene Endpunkte und Budgets stehen in der gepflegten [Architekturreferenz](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/architecture.md#deutsch) und dem [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#rest-api-für-nicht-mcp-clients). Stelle den Daemon nicht entfernt bereit, ohne diese Authentifizierungsanleitung zu prüfen.
+
+Der aktuelle main ergänzt die [[lokale App-Datenbank|Local App Database]] für lokalen App-Zustand und ein gemeinsames [[Einstellungsregister mit Oberfläche|Settings]]. Erinnerungen bleiben Markdown. Die veröffentlichte Versionsnummer bleibt unverändert; der Datenbankleitfaden erklärt Umzug, Originaldateien und Rückkehr. Auch Hook-Sitzungszustand, Load-Zeitstempel und Bash-Fehlerdrossel liegen in der Datenbank; warme Hook-Lesezugriffe bleiben im Speicher.

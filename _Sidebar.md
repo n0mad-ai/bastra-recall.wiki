@@ -22,6 +22,8 @@
 - [[Tools Reference]]
 - [[Architecture]]
 - [[Doctor]]
+- [[Settings]]
+- [[Local App Database]]
 - [[Local Drafts]]
 - [[Pending Relay]]
 - [[Secret Redaction]]
@@ -60,6 +62,8 @@
 - [Werkzeugreferenz](https://github.com/n0mad-ai/bastra-recall/wiki/Tools-Reference)
 - [Architektur](https://github.com/n0mad-ai/bastra-recall/wiki/Architecture)
 - [Einrichtung prüfen](https://github.com/n0mad-ai/bastra-recall/wiki/Doctor)
+- [Einstellungen](https://github.com/n0mad-ai/bastra-recall/wiki/Settings)
+- [Lokale App-Datenbank](https://github.com/n0mad-ai/bastra-recall/wiki/Local-App-Database)
 - [Lokale Entwürfe](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Drafts)
 - [Weitergereichte Vorschläge](https://github.com/n0mad-ai/bastra-recall/wiki/Pending-Relay)
 - [Geheimnisse schwärzen](https://github.com/n0mad-ai/bastra-recall/wiki/Secret-Redaction)

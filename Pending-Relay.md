@@ -18,6 +18,8 @@ The Stop hook books a session; after 30 quiet minutes the daemon reads its trans
 
 Since 1.1.0 recognizable credentials are redacted before relay storage/delivery and legacy rows on ordinary writes; files use 0600. Vault duplicate comparisons still see original quotes. Busy hook reads skip immediately; Stop writes defer contention to daemon background work. Existing unreadable or non-array relay files are preserved with a text-free warning; only a missing file starts an empty relay. Redaction is heuristic; see [[Secret Redaction]] and [[Privacy]]. The quote reaches the assistant and its cloud provider when applicable.
 
+On current main, relay records use the [[Local App Database]]. Migration-time `.pre-db` originals and database backups are retained for rollback; clearing live relay records does not erase those recovery artifacts.
+
 ## Deutsch
 
 Der Pending-Relay reicht ungespeicherte Vorschläge an eine spätere Sitzung weiter; er speichert nie eine Vault-Notiz. Claude Code kann einen Stop-Vorschlag im selben Turn erhalten (`<save-eval-now>`), einmal pro Heuristik und Sitzung; Codex, fehlende Sitzungs-IDs und `BASTRA_STOP_SAME_TURN=0` bleiben beim Relay-Weg.
@@ -33,3 +35,5 @@ Der Stop-Hook merkt eine Sitzung vor; nach 30 ruhigen Minuten liest der Daemon i
 - `bastra drafts purge` leert Entwürfe, Vektoren, Entscheidungsbelege und Relay auch bei abgeschalteter Lieferung. Es validiert den Relay vor dem Löschen der Entwürfe, erhält unlesbare/ungültige Dateien und meldet Fehler. Eine leere Datei ist erlaubt; fehlgeschlagenes Entwurflöschen lässt den Relay unverändert. Harvest-Queue, optionale Trainingsaufzeichnung und beförderte Notizen bleiben bestehen. Capture zuerst stoppen, um neue Einträge zu verhindern.
 
 Seit 1.1.0 werden erkennbare Zugangsdaten vor Relay-Speicherung/Lieferung und bei gewöhnlichen Schreibvorgängen in alten Zeilen geschwärzt; Dateien haben 0600. Vault-Dublettenvergleiche sehen weiterhin Originalzitate. Beschäftigte Hook-Lesungen überspringen sofort; Stop-Schreibvorgänge überlassen Lock-Konflikte dem Daemon-Hintergrund. Vorhandene unlesbare Relay-Dateien oder Nicht-Array-Inhalte bleiben mit einer textfreien Warnung erhalten; nur eine fehlende Datei startet einen leeren Relay. Schwärzung ist heuristisch; siehe [[Secret Redaction]] und [[Privacy]]. Das Zitat erreicht den Assistenten und gegebenenfalls dessen Cloud-Anbieter.
+
+Auf dem aktuellen main liegen Relay-Datensätze in der [[lokalen App-Datenbank|Local App Database]]. Originale vom Umzug (`.pre-db`) und Datenbanksicherungen bleiben für den Rückweg erhalten; Leeren aktueller Relay-Datensätze entfernt diese Wiederherstellungsdateien nicht.
