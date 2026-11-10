@@ -40,6 +40,12 @@ Clients without hooks (for example Claude Desktop) can read the catalog but get 
 
 For messages you will copy somewhere else, the assistant can also report the task stage (`translate-only`, `draft-for-review`, `approved-copy` or `none`). This is the assistant's own report. It is not your approval, and Bastra never sends anything itself. Length checks for size-limited channels use `validate_artifact`; see [[Tools Reference]].
 
+### Writing lasting rules
+
+On `main`, saving or editing a rule or pending rule proposal returns a `rule_text_review` request. The assistant reviews the complete resulting title, summary, body and applicability: lasting guidance belongs in the rule, temporary progress belongs in a work-state note or issue, and addenda should be integrated. Incident dates, quoted examples and explicit time limits you decided remain valid. Ordinary notes receive no rule review.
+
+The server does not scan or classify wording. `status: not-assessed` means review is requested, not that an error was found. This advice does not rewrite, reject or activate anything, and a successful write should not be repeated just to acknowledge it.
+
 ### "Like last time"
 
 References such as "like last time" or "as we did before" make the assistant search memory first. If no matching rule exists, it says so. Repeated corrections can trigger a reminder to save a rule. The curator can suggest reflex mode for frustration memories you saved yourself; this needs your confirmation.
@@ -95,6 +101,12 @@ Auf `main` erhalten strukturelle Task-Benachrichtigungen und Agentennachrichten 
 Clients ohne Hooks (zum Beispiel Claude Desktop) können den Katalog lesen, erhalten aber nur Empfehlungen.
 
 Bei Nachrichten, die du woanders einfügst, kann der Assistent zusätzlich die Aufgabenstufe melden (`translate-only`, `draft-for-review`, `approved-copy` oder `none`). Das ist die eigene Auskunft des Assistenten. Sie ist nicht deine Freigabe, und Bastra versendet selbst nie etwas. Längenprüfungen für Kanäle mit Zeichengrenze laufen über `validate_artifact`; siehe [[Tools Reference]].
+
+### Dauerhafte Regeln schreiben
+
+Auf `main` liefert das Speichern oder Ändern einer Regel oder eines Regelvorschlags die Prüfbitte `rule_text_review`. Der Assistent prüft den vollständigen resultierenden Titel, die Zusammenfassung, den Body und die Anwendungsbeschreibung: Dauerhafte Vorgaben gehören in die Regel, Zwischenstände in eine Arbeitsstand-Notiz oder ein Issue; Nachträge sollen eingearbeitet werden. Vorfalldaten, zitierte Beispiele und von dir ausdrücklich beschlossene Zeitgrenzen bleiben erlaubt. Gewöhnliche Notizen erhalten keinen Regelhinweis.
+
+Der Server durchsucht oder klassifiziert keinen Wortlaut. `status: not-assessed` bedeutet eine Prüfbitte, keinen erkannten Fehler. Dieser Hinweis schreibt nichts um, lehnt nichts ab und aktiviert keine Regel. Ein erfolgreicher Schreibaufruf wird nicht allein zur Bestätigung wiederholt.
 
 ### „Wie letztes Mal“
 
