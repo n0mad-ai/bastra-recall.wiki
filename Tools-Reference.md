@@ -87,6 +87,10 @@ Returns `{ id, file_path, created, updated }`.
 - `rulebook_check` records the assistant's self-report for the current round: `applicable: [ids]`, optional `not_applicable: [{id, reason}]` and an optional `task` stage (`translate-only`, `draft-for-review`, `approved-copy`, `none`). It is available on every surface. It is not proof of compliance or user approval. See [[Rulebook]].
 - `validate_artifact` (write and full surfaces) checks copy-ready text for a size-limited channel, for example `{ "text": "…", "channel": "discord-dm", "normalize": "none" }`. It splits only at paragraph, line, sentence or word boundaries and never shortens or rewrites the text. See the [usage guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
 
+### Save proposal decisions on current main
+
+`review_save_suggestion` suppresses an exact displayed Stop save proposal in its project after explicit user rejection. It requires `id`, `decision:"reject"`, `write_origin:"user-directed"` and `evidence`; `decision:"reset"` restores eligibility. The tool is available on the write and full surfaces. [[Pending Relay]] documents MCP, HTTP, CLI, identity and privacy limits.
+
 ## 🇩🇪 Deutsch
 
 Dies ist eine Kurzreferenz zur Version 1.1.0. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
@@ -171,3 +175,7 @@ Liefert `{ id, file_path, created, updated }`.
 - `list_rules` (nur lesend, auf Such-, Schreib- und Voll-Oberfläche) liefert den Regelbuch-Katalog in Seiten: IDs, Titel, Zustellart, Scope, Beschreibungen, Revisionen, `catalog_hash`, `total`, `next_cursor` und `end`. Folge `next_cursor` bis `end=true` und lade benötigte Texte mit `load_memory`. Siehe [[Rulebook]].
 - `rulebook_check` vermerkt die Selbstauskunft des Assistenten für die aktuelle Runde: `applicable: [ids]`, optional `not_applicable: [{id, reason}]` und optional eine `task`-Stufe (`translate-only`, `draft-for-review`, `approved-copy`, `none`). Es steht auf jeder Oberfläche bereit. Es beweist weder Regelbefolgung noch eine Freigabe durch dich. Siehe [[Rulebook]].
 - `validate_artifact` (Schreib- und Voll-Oberfläche) prüft kopierfertigen Text für einen Kanal mit Zeichengrenze, zum Beispiel `{ "text": "…", "channel": "discord-dm", "normalize": "none" }`. Es teilt nur an Absatz-, Zeilen-, Satz- oder Wortgrenzen und kürzt oder ändert den Text nie. Siehe [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
+
+### Speichervorschlagsentscheidungen auf aktuellem main
+
+`review_save_suggestion` blendet nach ausdrücklicher Nutzerablehnung genau den gezeigten Stop-Speichervorschlag in seinem Projekt aus. Erforderlich sind `id`, `decision:"reject"`, `write_origin:"user-directed"` und `evidence`; `decision:"reset"` erlaubt die erneute Lieferung. Das Werkzeug ist auf den Oberflächen write und full verfügbar. [[Pending Relay]] beschreibt MCP, HTTP, CLI, Identität und Datenschutzgrenzen.

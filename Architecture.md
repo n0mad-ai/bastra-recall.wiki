@@ -26,6 +26,10 @@ For contributor-level modules, MCP-versus-REST differences, HTTP authentication,
 
 Current main adds the [[Local App Database]] for local application state and a shared [[Settings]] registry/page. Memories remain Markdown. The published version is unchanged; the database guide explains adoption, retained originals and downgrade. Hook session bookkeeping, load timestamps and the Bash failure throttle also use the database; warm hook reads remain in memory.
 
+### Generated REST contract
+
+`npm run openapi:check` rejects unsupported route guards instead of silently dropping them, including string bracket access such as `u["pathname"]`. Ordinary `u.pathname` dot access with whitespace is supported. Template-literal bracket access and parenthesized receivers are outside the agreed check scope. The exact OAuth `register`/`authorize`/`token` endpoints, OAuth well-known metadata (including the MCP protected-resource suffix), and `/api/v1/mcp` are explicitly excluded because they have separate protocol contracts. Other routes with these prefixes are still checked. See the [generator guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/openapi-generation.md) for regeneration and contract limits.
+
 ## Deutsch
 
 Bastra Recall verwendet einen gemeinsamen Daemon für verbundene Clients. Er lädt lesbare Markdown-Erinnerungen, beobachtet Änderungen und beantwortet Stichwortsuche; optionale Embeddings ergänzen semantische Treffer. Ein schlanker MCP-Forwarder verbindet jeden unterstützten Client mit dem Daemon; kurzlebige Hooks fordern Kontext beim Sitzungsstart und rund um Aktionen an. Der lokale HTTP-Standardport ist **6723**. Eigene REST-Integration ist verfügbar, die fertige ChatGPT-Custom-GPT-Actions-Integration bleibt geplant. Siehe [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen).
@@ -51,3 +55,7 @@ Lokale Browser-Map, [[Telemetry]], optionale [[Code Awareness]], [[Local Drafts]
 Module für Mitwirkende, MCP-/REST-Unterschiede, HTTP-Authentifizierung, eigene Endpunkte und Budgets stehen in der gepflegten [Architekturreferenz](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/architecture.md#deutsch) und dem [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#rest-api-für-nicht-mcp-clients). Stelle den Daemon nicht entfernt bereit, ohne diese Authentifizierungsanleitung zu prüfen.
 
 Der aktuelle main ergänzt die [[lokale App-Datenbank|Local App Database]] für lokalen App-Zustand und ein gemeinsames [[Einstellungsregister mit Oberfläche|Settings]]. Erinnerungen bleiben Markdown. Die veröffentlichte Versionsnummer bleibt unverändert; der Datenbankleitfaden erklärt Umzug, Originaldateien und Rückkehr. Auch Hook-Sitzungszustand, Load-Zeitstempel und Bash-Fehlerdrossel liegen in der Datenbank; warme Hook-Lesezugriffe bleiben im Speicher.
+
+### Erzeugter REST-Vertrag
+
+`npm run openapi:check` weist nicht unterstützte Routenbedingungen zurück, statt sie still auszulassen. Dazu gehört String-Klammerzugriff wie `u["pathname"]`. Normaler `u.pathname`-Punktzugriff mit Leerraum wird unterstützt. Template-Literal-Klammerzugriff und eingeklammerte Empfänger liegen außerhalb des vereinbarten Prüfumfangs. Genau die OAuth-Endpunkte `register`/`authorize`/`token`, OAuth-Well-known-Metadaten (einschließlich des MCP-Suffixes für geschützte Ressourcen) und `/api/v1/mcp` sind ausdrücklich ausgenommen, weil sie eigene Protokollverträge haben. Andere Routen mit diesen Präfixen werden weiterhin geprüft. Der [Generatorleitfaden](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/openapi-generation.md) beschreibt Neuerzeugung und Vertragsgrenzen.

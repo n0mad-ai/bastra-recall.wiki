@@ -10,6 +10,14 @@ The pending relay carries unsaved suggestions into a later session; it never sav
 
 The Stop hook books a session; after 30 quiet minutes the daemon reads its transcript and offers up to three unsaved user quotes. Claude Code's SessionEnd can make a finished session eligible at the next pass. Codex keeps the idle rule. Injected harness turns are excluded, and vault duplicates are checked. Unreadable transcripts are logged as skipped, not empty successful sessions. `bastra logs --stats` reports harvest counts and the observable later-save rate. See [[Local Drafts]] for the separate local capture/review path.
 
+### Explicit rejection of a save proposal
+
+Stop save proposals carry a stable `proposal_id` based on the complete proposal evidence and project. Only when the user explicitly rejects that proposal does the agent call `review_save_suggestion({id, decision:"reject", write_origin:"user-directed", evidence:"<explicit user rejection>"})`. The HTTP equivalent is `POST /api/v1/review_save_suggestion` with the same JSON and the normal project/authentication headers. CLI: `bastra suggestions reject <proposal_id> user-directed "<explicit user rejection>"`.
+
+This suppresses only that exact proposal in that project, including a later re-enqueue and a proposal already waiting in the relay. Other proposals retain their strength. Silence, not saving, or the agent deciding a hint is unhelpful never count as rejection. No user-text rejection detector or category weighting is added; binding rules remain unaffected. The agent attests the user's instruction; this does not independently authenticate it. Proposals without a confidently identified project have no project dismissal control.
+
+After the user asks to restore the proposal, call the same tool with `decision:"reset"` and `write_origin:"user-directed"`, or run `bastra suggestions reset <proposal_id> user-directed`. Reset permits future delivery; it does not replay consumed relay entries or reset the existing once-per-session delivery limit. Decision state stores only the project, proposal hash and suppression flag in the local app database; the rejection quote and full proposal evidence are not retained there. These decisions are separate from local draft rejection and `bastra drafts purge`.
+
 ### Controls and privacy
 
 - `BASTRA_PENDING_RELAY=0` stops all shared relay writers and delivery without reading or deleting retained rows.
@@ -27,6 +35,14 @@ Der Pending-Relay reicht ungespeicherte Vorschläge an eine spätere Sitzung wei
 **Recency** wird einmal beim nächsten SessionStart geliefert und verfällt nach sieben Tagen. **Trends** können für ihre konfigurierte Zahl an Sitzungsstarts erscheinen und gehen danach in Ruhestand. Taxonomie-Drift kehrt zurück, wenn ein neuer Cluster entsteht oder ein Cluster seit dem Ruhestand doppelt so groß geworden ist, nicht bei jeder Zähländerung. Ruhende Einträge belegen keinen Platz im Trends-Cap.
 
 Der Stop-Hook merkt eine Sitzung vor; nach 30 ruhigen Minuten liest der Daemon ihr Transkript und bietet bis zu drei ungespeicherte Nutzerzitate an. Claude Codes SessionEnd kann eine abgeschlossene Sitzung beim nächsten Durchlauf qualifizieren. Codex bleibt bei der Leerlaufregel. Eingeschleuste Harness-Turns werden ausgeschlossen, Vault-Dubletten geprüft. Unlesbare Transkripte gelten im Log als übersprungen, nicht als erfolgreich gelesene leere Sitzungen. `bastra logs --stats` zeigt Harvest-Zahlen und die beobachtbare spätere Speicherrate. [[Local Drafts]] erklärt den separaten lokalen Capture-/Prüfweg.
+
+### Ausdrückliche Ablehnung eines Speichervorschlags
+
+Stop-Speichervorschläge tragen eine stabile `proposal_id` aus vollständigem Vorschlagsbeleg und Projekt. Erst wenn der Nutzer genau diesen Vorschlag ausdrücklich ablehnt, ruft der Agent `review_save_suggestion({id, decision:"reject", write_origin:"user-directed", evidence:"<ausdrückliche Ablehnung des Nutzers>"})` auf. HTTP: `POST /api/v1/review_save_suggestion` mit demselben JSON und den üblichen Projekt-/Authentifizierungsheadern. CLI: `bastra suggestions reject <proposal_id> user-directed "<ausdrückliche Ablehnung des Nutzers>"`.
+
+Nur genau dieser Vorschlag wird in diesem Projekt ausgeblendet, auch beim erneuten Einstellen oder wenn er bereits im Relay wartet. Andere Hinweise behalten ihre Stärke. Schweigen, Nicht-Speichern oder die Einschätzung des Agenten zählen nie als Ablehnung. Es kommen weder Wortlauterkennung für Ablehnungen noch Kategoriegewichte hinzu; verbindliche Regeln bleiben unberührt. Der Agent bezeugt die Nutzeranweisung; sie wird dadurch nicht unabhängig authentifiziert. Ohne zuverlässig erkanntes Projekt gibt es keine projektbezogene Ablehnungssteuerung.
+
+Auf Wunsch des Nutzers stellt dasselbe Werkzeug mit `decision:"reset"` und `write_origin:"user-directed"` den Vorschlag wieder frei; alternativ `bastra suggestions reset <proposal_id> user-directed`. Das erlaubt künftige Zustellung, spielt aber keine verbrauchten Relay-Einträge erneut ab und setzt die bestehende Zustellgrenze pro Sitzung nicht zurück. In der lokalen App-Datenbank stehen nur Projekt, Vorschlagshash und Ausblendestatus; Ablehnungszitat und vollständiger Vorschlagsbeleg werden dort nicht gespeichert. Diese Entscheidungen sind von der Ablehnung lokaler Entwürfe und `bastra drafts purge` getrennt.
 
 ### Steuerung und Datenschutz
 
