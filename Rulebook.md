@@ -16,6 +16,12 @@ A rule is an ordinary memory with two optional fields:
 
 Memories you asked to save yourself (`write_origin: user-directed`) get a sensible default without any file change: active conventions become `always`; preferences, working agreements and reflex memories become `on-demand`. Older memories that might be rules but were never confirmed are only counted, never added automatically. `bastra doctor` shows both numbers.
 
+### Accepting or rejecting proposals
+
+Rule proposals are confirmed in chat on your explicit instruction. The assistant first loads the complete proposal and its revision, then uses `edit_memory` with `expected_revision` and `rulebook_decision` (`decision: accept` or `reject`, `write_origin: user-directed`). The answer states whether the rule is active. Rejecting a proposal preserves an existing bound rule. The origin field attests your instruction; it is not independent human authentication, and agents must never self-confirm.
+
+From the relevant project directory, `bastra rules proposals` displays full proposals and revisions. `bastra rules confirm|reject <id> <revision> user-directed` applies the same decision. MCP uses `list_rules({proposals:true})`, `load_memory` and `edit_memory`; HTTP uses their existing `/api/v1/` endpoints with normal authentication. Stale revisions are refused. No web confirmation page is required. Historical archive proposals use `archive_memory` separately on your instruction.
+
 ### When the rules arrive
 
 On supported hook hosts (Claude Code and Codex) the rulebook is delivered at session start, resume, clear, compact and fork, and again after 25 tool calls without a new prompt. Always rules are never cut off. Their fixed budget is 8,000 characters. A rule that does not fit is named as overflow, and doctor suggests shortening it or switching it to on-demand.
@@ -77,6 +83,12 @@ Eine Regel ist eine normale Erinnerung mit zwei optionalen Feldern:
 - `applies_when` – ein Satz in beliebiger Sprache, wann die Regel gilt. Der Assistent entscheidet anhand dieser Beschreibung. Bastra nutzt keine Wortlisten und keine Suchwerte, um festzulegen, welche Regeln ins Regelbuch gehören.
 
 Erinnerungen, die du selbst speichern lassen hast (`write_origin: user-directed`), bekommen ohne Dateiänderung einen sinnvollen Standard: Aktive Konventionen werden `always`; Vorlieben, Arbeitsabsprachen und Reflex-Erinnerungen werden `on-demand`. Ältere Erinnerungen, die Regeln sein könnten, aber nie bestätigt wurden, werden nur gezählt und nie automatisch aufgenommen. `bastra doctor` zeigt beide Zahlen.
+
+### Vorschläge annehmen oder ablehnen
+
+Regelvorschläge werden auf deine ausdrückliche Anweisung im Chat bestätigt. Der Assistent lädt zuerst den vollständigen Vorschlag samt Revision und verwendet dann `edit_memory` mit `expected_revision` und `rulebook_decision` (`decision: accept` oder `reject`, `write_origin: user-directed`). Die Antwort nennt, ob die Regel gilt. Ablehnung erhält eine bereits geltende Regel. Das Herkunftsfeld attestiert deinen Auftrag; es ist keine unabhängige Nutzerprüfung. Agenten dürfen sich nicht selbst bestätigen.
+
+Im passenden Projektverzeichnis zeigt `bastra rules proposals` vollständige Vorschläge und Revisionen. `bastra rules confirm|reject <id> <revision> user-directed` setzt dieselbe Entscheidung um. MCP verwendet `list_rules({proposals:true})`, `load_memory` und `edit_memory`; HTTP nutzt ihre bestehenden `/api/v1/`-Endpunkte mit üblicher Authentifizierung. Veraltete Revisionen werden verweigert. Eine Web-Bestätigungsseite ist nicht erforderlich. Historische Archivvorschläge nutzen getrennt `archive_memory` auf deinen Auftrag.
 
 ### Wann die Regeln ankommen
 
