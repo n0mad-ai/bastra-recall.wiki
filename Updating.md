@@ -89,6 +89,12 @@ bastra update --staged   # swap files only, no restart (what auto-mode uses)
 
 The next code after 1.1.8 migrates an already managed macOS assistant-link launcher at its first new daemon start, including upgrades performed by an older updater. Staged updates wait for that restart. It preserves the system socket job, hosts and browser settings and changes no vault files. Interrupted migration resumes on a later start. The original launcher/runtime state is retained in `~/.bastra/assistant-address/protocol-1-backup.json`; old pinned code stays available. For a deliberate downgrade, restore the old installation first, then the backup's `launcher` text to `launch.sh`. This backup does not undo later setup, removal, hosts or browser changes. Diagnose with `bastra address status`; explicit repair uses `bastra address setup --yes`. See the [usage guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
 
+### Assistant link: bounded socket helpers
+
+New confirmed macOS address setups use one persistent `Wait=true` job per loopback family. Each launcher replaces itself with Node; launchd admits at most one process per job before any launcher runs. The pair has two managed helper processes, with eight active connections per family; extra connections receive 503 and `Retry-After`. The fixture tests cover real inherited listeners, parallel requests, overload, retirement and the two-job rollback. They do not certify native launchd activation.
+
+Existing root `Wait=false` installations remain compatible and can still start shells outside the Node-slot limit. A daemon/runtime update alone does not change that system configuration. After reviewing the system change, use `bastra address setup <name> --yes` to migrate. `bastra address status` reports `processBound` only when both job files and loaded jobs are confirmed; `processBoundUpgrade` names the migration command otherwise. Before downgrading after this migration, remove both jobs with the current version, then install and configure the earlier version, which does not know the IPv6 companion.
+
 ### After updating to 1.1.0
 
 Re-run `bastra install claude-code` / `bastra install codex` if the new save-notice matcher is missing; [[Doctor]] distinguishes this from broken recall hooks. Trust the Codex write-tool hook in `/hooks`. [[Model Recommendations]] describes the local text-model question: `switch`, `later` (seven days) or `dismiss`, never an automatic switch, even in auto-update mode. Settings that exist but cannot be read are preserved; writing commands stop instead of replacing them.
@@ -176,6 +182,12 @@ bastra update --staged   # nur Dateien tauschen, kein Neustart (was Auto-Mode nu
 ### Launcher-Migration des Assistenten-Links auf main
 
 Der nächste Code nach 1.1.8 migriert einen bereits verwalteten macOS-Assistenten-Launcher beim ersten Start des neuen Daemons, auch nach einem Update durch einen älteren Updater. Gestufte Updates warten auf diesen Neustart. Systemdienst, Hosts und Browser-Einstellungen bleiben erhalten; Vault-Dateien ändern sich nicht. Abgebrochene Migrationen werden beim späteren Start fortgesetzt. Alter Launcher und Laufzeitstand bleiben in `~/.bastra/assistant-address/protocol-1-backup.json` erhalten, ebenso der alte gepinnte Code. Für eine bewusste Rückkehr zuerst die alte Installation wiederherstellen, danach den `launcher`-Text der Sicherung nach `launch.sh` schreiben. Die Sicherung nimmt keine späteren Einrichtungs-, Entfernungs-, Hosts- oder Browser-Änderungen zurück. `bastra address status` dient zur Diagnose; `bastra address setup --yes` repariert auf ausdrücklichen Aufruf. Siehe [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
+
+### Assistenten-Link: begrenzte Socket-Helfer
+
+Neue bestätigte Mac-Adresseinrichtungen verwenden je Loopback-Familie einen dauerhaften `Wait=true`-Job. Der Launcher ersetzt sich durch Node; launchd lässt je Job höchstens einen Prozess zu, bevor der Launcher läuft. Das Paar hat zwei verwaltete Helferprozesse und je Familie acht aktive Verbindungen; weitere erhalten 503 und `Retry-After`. Die Fixtures prüfen echte geerbte Listener, parallele Anfragen, Überlastung, Retirement und die gemeinsame Rücknahme beider Jobs. Sie zertifizieren keine native launchd-Aktivierung.
+
+Bestehende Root-`Wait=false`-Einrichtungen bleiben kompatibel und können weiterhin Shells außerhalb der Node-Platzgrenze starten. Ein Daemon-/Laufzeitupdate ändert diese Systemkonfiguration nicht. Nach Prüfung der Systemänderung migriert `bastra address setup <name> --yes` die Einrichtung. `bastra address status` meldet `processBound` nur bei bestätigten Dateien und geladenen Jobs beider Familien; andernfalls nennt `processBoundUpgrade` den Migrationsbefehl. Nach dieser Migration vor einem Downgrade beide Jobs mit der aktuellen Version entfernen und dann die frühere Version installieren/einrichten; sie kennt den IPv6-Begleiter nicht.
 
 ### Nach dem Update auf 1.1.0
 
