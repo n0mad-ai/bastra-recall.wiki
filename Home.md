@@ -27,7 +27,7 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Understand what stays local | [[Privacy]] |
 | Update or remove registrations | [[Updating]] |
 | See activity in Claude Code and Codex | [[Statusline]] |
-| Make sure your saved rules reach the assistant | [[Rulebook]] |
+| Receive saved rules, confirm chat proposals and review lasting guidance | [[Rulebook]] |
 | Manage tasks, recurrence, validity and local notifications (opt-in) | [[Proactive Tasks]] |
 | Integrate a local task app | [[Local Task App API]] |
 | Maintain user guides for your projects | [[Product Docs]] |
@@ -83,7 +83,7 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Verstehen, was lokal bleibt | [[Privacy]] |
 | Aktualisieren oder Registrierungen entfernen | [[Updating]] |
 | Aktivität in Claude Code und Codex sehen | [[Statusline]] |
-| Dafür sorgen, dass gespeicherte Regeln beim Assistenten ankommen | [[Rulebook]] |
+| Gespeicherte Regeln empfangen, Chat-Vorschläge bestätigen und dauerhafte Vorgaben prüfen | [[Rulebook]] |
 | Aufgaben, Serien, Ablauf und lokale Mitteilungen nutzen (Opt-in) | [[Proactive Tasks]] |
 | Eine lokale Aufgaben-App anbinden | [[Lokale Aufgaben-App-Schnittstelle|Local Task App API]] |
 | Projektanleitungen pflegen lassen | [[Product Docs]] |

@@ -64,6 +64,8 @@ Rerun `bastra install claude-code` or `bastra install codex` so the new hooks ar
 
 `bastra logs --conventions` (last seven days, or `--since 1d`) reads your local logs offline: which rules were shown and loaded, refusals, timeouts and validator receipts. `bastra doctor` shows the rule counts and any overflow. See [[Doctor]] and [[Telemetry]].
 
+The [synthetic E2E probe](https://github.com/n0mad-ai/bastra-recall/tree/main/tools/probes/convention-e2e) records a small controlled bridge observation: five Codex outputs met pre-registered fixture criteria, while five unauthenticated Claude attempts remained blocked. Both first and eventual correctness are 5/10, with zero repair generations needed. Controller-supplied loads and context do not establish autonomous rule use or native hook inclusion; requested models are distinct from unknown confirmed backend versions. The reliability target remains unmeasured.
+
 ### Limits
 
 - The assistant decides whether a rule applies, and it can be wrong. Bastra checks that a decision was made, not that the answer follows the rule. Only rules with a validator (such as a length limit) are checked mechanically.
@@ -131,6 +133,8 @@ Führe `bastra install claude-code` oder `bastra install codex` erneut aus, dami
 ### Nachsehen, was passiert ist
 
 `bastra logs --conventions` (letzte sieben Tage, oder `--since 1d`) liest deine lokalen Logs offline: welche Regeln gezeigt und geladen wurden, Ablehnungen, Zeitüberschreitungen und Prüfbelege. `bastra doctor` zeigt die Regelzahlen und jeden Überlauf. Siehe [[Doctor]] und [[Telemetry]].
+
+Die [synthetische E2E-Probe](https://github.com/n0mad-ai/bastra-recall/tree/main/tools/probes/convention-e2e) erfasst eine kleine kontrollierte Beobachtung: Fünf Codex-Ausgaben erfüllten vorab festgelegte Fixture-Kriterien; fünf Claude-Versuche ohne isolierte Authentisierung blieben blockiert. Erste und abschließende Korrektheit betragen jeweils 5/10; Reparaturgenerationen waren nicht nötig. Vom Controller geladene Regeln und Kontext belegen keine autonome Regelnutzung oder native Hook-Übernahme. Angeforderte Modelle sind von unbekannten bestätigten Backend-Versionen getrennt. Das Zuverlässigkeitsziel bleibt ungemessen.
 
 ### Grenzen
 
