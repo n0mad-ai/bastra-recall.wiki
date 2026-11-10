@@ -34,7 +34,7 @@ On `main` (not yet a new release), repeated procedure guidance and active-conven
 
 In each new round the assistant reports which rules apply with `rulebook_check` (for example `applicable: ["rule-id"]`, or `applicable: []` when none applies). This is an honest self-report, not proof.
 
-On `main`, structural task notifications and agent messages preserve the current round, its check and loaded-rule evidence. Actual owner prompts still start a round. An opaque Codex `functions.exec` transcript does not attest that a nested save/edit ran; suppressing save suggestions for that path still needs trustworthy execution evidence. These adapter checks do not certify every native host version.
+On `main`, structural task notifications and agent messages preserve the current round, its check and loaded-rule evidence. Actual owner prompts still start a round. Nested saves in opaque Codex `functions.exec` now count only through successful daemon handler receipts bound to session, actor, context and round. Without transport attribution, the agent supplies `session_id` and its worker `agent_id` (main omits the latter) as with rule loads. Native timestamps must establish that the save completed after the event; missing or equal times keep the reminder open. Failed writes, holds, unrelated actors and new contexts cannot clear it. JavaScript source and aggregate output are never execution evidence. These adapter checks do not certify every native host version.
 
 - Reading is never blocked.
 - Before the first action that may change something, a missing check is refused at most **twice per round**. After that the action runs and is logged as unchecked.
@@ -102,7 +102,7 @@ Auf `main` (noch kein neuer Release) werden unveränderte Verfahrenshinweise und
 
 In jeder neuen Runde meldet der Assistent mit `rulebook_check`, welche Regeln passen (zum Beispiel `applicable: ["regel-id"]` oder `applicable: []`, wenn keine passt). Das ist eine ehrliche Selbstauskunft, kein Beweis.
 
-Auf `main` erhalten strukturelle Task-Benachrichtigungen und Agentennachrichten die aktuelle Runde samt Prüfung und Ladebelegen. Echte Nutzerprompts beginnen weiterhin eine Runde. Ein opakes Codex-Transkript von `functions.exec` belegt keinen darin ausgeführten Save/Edit-Aufruf; das Unterdrücken von Speicherhinweisen braucht dort noch verlässliche Ausführungsbelege. Diese Adapterprüfungen zertifizieren nicht jede native Host-Version.
+Auf `main` erhalten strukturelle Task-Benachrichtigungen und Agentennachrichten die aktuelle Runde samt Prüfung und Ladebelegen. Echte Nutzerprompts beginnen weiterhin eine Runde. Verschachtelte Saves in opakem Codex-`functions.exec` zählen jetzt nur über erfolgreiche Handlerbelege, gebunden an Sitzung, Akteur, Kontext und Runde. Ohne Transportzuordnung meldet der Agent wie beim Laden `session_id` und seine Worker-`agent_id` (Main lässt letztere weg). Native Zeitstempel müssen die Speicherung nach dem Ereignis belegen; fehlende oder gleiche Zeiten lassen den Hinweis offen. Fehlgeschlagene Writes, Holds, fremde Akteure und neue Kontexte zählen nicht. JavaScript-Quelltext und Sammelausgaben sind keine Ausführungsbelege. Diese Adapterprüfungen zertifizieren nicht jede native Host-Version.
 
 - Lesen wird nie gesperrt.
 - Vor der ersten Aktion, die etwas verändern kann, wird eine fehlende Prüfung höchstens **zweimal pro Runde** abgelehnt. Danach läuft die Aktion weiter und wird als ungeprüft erfasst.
