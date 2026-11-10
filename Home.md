@@ -22,6 +22,7 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Connect Codex or ChatGPT Desktop | [Codex guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md) |
 | Use Recall from ChatGPT web or the iPhone app | [Remote access guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) |
 | Check authentication behind a local proxy | [[Proxy Authentication]] |
+| Understand the macOS account boundary | [[Local Account Boundary]] |
 | Bring in existing memories | [[Importing Memories]] |
 | Browse, search and care for memories | [[Vault Map]] |
 | Understand what stays local | [[Privacy]] |
@@ -78,6 +79,7 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Codex oder ChatGPT Desktop verbinden | [Codex-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md) |
 | Recall aus ChatGPT im Web oder in der iPhone-App nutzen | [Fernzugriff-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) (Englisch) |
 | Anmeldung hinter einem lokalen Proxy prüfen | [[Proxy Authentication]] |
+| Die macOS-Kontogrenze verstehen | [[Local Account Boundary]] |
 | Vorhandene Erinnerungen übernehmen | [[Importing Memories]] |
 | Erinnerungen durchsuchen und pflegen | [[Vault Map]] |
 | Verstehen, was lokal bleibt | [[Privacy]] |

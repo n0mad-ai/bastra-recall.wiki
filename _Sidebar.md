@@ -14,6 +14,7 @@
 - [[Privacy]]
 - [[Updating]]
 - [[Proxy Authentication]]
+- [[Local Account Boundary]]
 - [[Statusline]]
 - [[Rulebook]]
 - [[Product Docs]]
@@ -55,6 +56,7 @@
 - [Datenschutz](https://github.com/n0mad-ai/bastra-recall/wiki/Privacy)
 - [Aktualisieren](https://github.com/n0mad-ai/bastra-recall/wiki/Updating)
 - [Proxy-Anmeldung](https://github.com/n0mad-ai/bastra-recall/wiki/Proxy-Authentication)
+- [Lokale Kontogrenze](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Account-Boundary#deutsch)
 - [Statusleiste und Panels](https://github.com/n0mad-ai/bastra-recall/wiki/Statusline)
 - [Regelbuch](https://github.com/n0mad-ai/bastra-recall/wiki/Rulebook)
 - [Produktanleitungen](https://github.com/n0mad-ai/bastra-recall/wiki/Product-Docs)
