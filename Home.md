@@ -4,7 +4,7 @@
 
 ## English
 
-Prepared main for v1.2.0 also supports due-task messages in your last human-used Claude Code chat after explicit account-wide receiving consent. [[Setup and limits|Active-Chat-Notifications]].
+Prepared main for v1.2.0 supports due-task messages in the chat you last used: Claude Code after receiving consent, or a Codex CLI terminal started with `bastra codex` on macOS/Linux. Both share the same activity window and delivery claim. [[Setup and limits|Active-Chat-Notifications]].
 
 
 Version 1.1.8 adds the vault-backed [[rulebook|Rulebook]], bounded convention checks on supported hook hosts, remote MCP with OAuth, Windows setup improvements and English status panels. Reliability targets remain unmeasured; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 are supported. Published v1.1.8 keeps the [[opt-in task preview|Proactive Tasks]]. Prepared main for v1.2.0 enables tasks by default for new and existing installations, preserving explicit opt-outs.
@@ -33,7 +33,7 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | See activity in Claude Code and Codex | [[Statusline]] |
 | Receive saved rules, confirm chat proposals and review lasting guidance | [[Rulebook]] |
 | Manage tasks and execution authorized in chat | [[Proactive Tasks]] |
-| Receive due tasks in the active Claude Code chat | [[Active Chat Notifications]] |
+| Receive due tasks in the active Claude Code or attached Codex CLI chat | [[Active Chat Notifications]] |
 | Watch local project, worktree, task-phase and metadata state | [[Local Task State Adapters]] |
 | Integrate a local task app | [[Local Task App API]] |
 | Maintain user guides for your projects | [[Product Docs]] |
@@ -65,7 +65,7 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 ## Deutsch
 
-Vorbereitetes main für v1.2.0 unterstützt nach ausdrücklicher Zustimmung zum kontoweiten Empfang auch Aufgabenmeldungen im zuletzt selbst benutzten Claude-Code-Chat. [Einrichtung und Grenzen](Active-Chat-Notifications#deutsch).
+Vorbereitetes main für v1.2.0 unterstützt Aufgabenmeldungen im zuletzt selbst benutzten Chat: Claude Code nach Empfangszustimmung oder ein mit `bastra codex` gestartetes Codex-CLI-Terminal auf macOS/Linux. Beide teilen dieselbe Aktivitätsgrenze und einen Zustellversuch. [Einrichtung und Grenzen](Active-Chat-Notifications#deutsch).
 
 Version 1.1.8 ergänzt das [[Regelbuch|Rulebook]] aus dem Vault, begrenzte Konventionsprüfungen auf unterstützten Hook-Hosts, Remote-MCP mit OAuth, verbesserte Windows-Einrichtung und englische Status-Panels. Zuverlässigkeitsziele sind weiterhin ungemessen; siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 werden unterstützt. Die veröffentlichte v1.1.8 bleibt bei der [[Opt-in-Aufgabenvorschau|Proactive Tasks]]. Auf dem vorbereiteten main für v1.2.0 sind Aufgaben bei neuen und bestehenden Installationen standardmäßig an; ausdrückliche Abschaltungen bleiben erhalten.
 
@@ -95,7 +95,7 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Aktivität in Claude Code und Codex sehen | [[Statusline]] |
 | Gespeicherte Regeln empfangen, Chat-Vorschläge bestätigen und dauerhafte Vorgaben prüfen | [[Rulebook]] |
 | Aufgaben und im Chat beauftragte Ausführung nutzen | [[Proactive Tasks]] |
-| Fällige Aufgaben im aktiven Claude-Code-Chat empfangen | [Einrichtung und Grenzen](Active-Chat-Notifications#deutsch) |
+| Fällige Aufgaben im aktiven Claude-Code- oder angebundenen Codex-CLI-Chat empfangen | [Einrichtung und Grenzen](Active-Chat-Notifications#deutsch) |
 | Lokale Projekt-, Worktree-, Aufgabenphasen- und Metadatenzustände beobachten | [[Local Task State Adapters]] |
 | Eine lokale Aufgaben-App anbinden | [[Lokale Aufgaben-App-Schnittstelle|Local Task App API]] |
 | Projektanleitungen pflegen lassen | [[Product Docs]] |
