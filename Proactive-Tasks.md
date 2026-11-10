@@ -22,7 +22,13 @@ Due cards are briefly mentioned at response start. “Done”, “tomorrow again
 
 Task management and executing an action have separate authority. Agents can edit, reschedule, complete, cancel, archive and delete tasks of every level. Missing or unenrolled task areas map to the agent’s enrolled area; projects belong in scope.name. Actual local file replacement still requires the existing exact signed Owner approvals, protected configuration and live lease. Creating an execute task does not execute it or grant those approvals.
 
-Bastra keeps explicit tasks beyond one chat. A due card asks for evaluation; it does not prove a measurement passed. Delivery is only a presentation attempt. Explicit owner acknowledgement means seen; completion and an action receipt are separate records. Conversation cards arrive at the next contact while the daemon runs. Optional macOS notifications also surface due work without a contact; they do not launch an agent.
+Bastra keeps explicit tasks beyond one chat. A due card asks for evaluation; it does not prove a measurement passed. Delivery is only a presentation attempt. Explicit owner acknowledgement means seen; completion and an action receipt are separate records. Conversation cards arrive at the next contact while the daemon runs; an explicitly configured Claude Code chat can also be woken as described below. macOS notifications remain an additional channel.
+
+### Due task in the active Claude Code chat
+
+Prepared main can also wake the registered Claude Code chat in which you last sent a genuine human message, within `tasks.chatActiveMinutes` (default 30). Agent and reminder messages do not count as activity; an older Claude chat is never a fallback for a newer unsupported chat. The existing macOS notification remains additional, once per occurrence, and the task stays on the board. A processing receipt prevents the same chat announcement from being repeated at the next contact; an uncertain socket delivery is not retried blindly.
+
+Interactive `bastra install` with Claude Code or `bastra tasks setup-hooks` asks once for explicit consent to `crossSessionInbound: accept`. This permits incoming session messages from all programs under the Mac account, not only Recall. A No is saved; no automated installer flag means Yes. Existing hold/refuse or managed settings are preserved. [Setup, receiving conditions and limits](Active-Chat-Notifications#english).
 
 ### Automatic agent access
 
@@ -198,7 +204,7 @@ Reminder comparison now belongs to a private local key for this task store. Neit
 
 With tasks enabled, `tasks.notifications` defaults to true in Settings. Set it false to disable native notifications without cancelling tasks. macOS is supported; other platforms keep next-contact delivery. Status reports actual support and whether the native daemon host is running. Notification Center may suppress presentation according to the user’s OS settings.
 
-A durable occurrence receipt records a native claim and OS submission separately from acknowledgement. A conversation presentation prevents a later native duplicate. A submitted native notification suppresses duplicate passive conversation delivery; explicit due/board inspection still shows unread work and `already_notified`. A definite OS failure may retry after the task’s retry interval. A timeout or crash with an uncertain submission keeps its claim to avoid a possible duplicate; it does not claim human reading. The board remains available for inspection.
+A durable occurrence receipt records a native claim and OS submission separately from acknowledgement. A chat presentation does not suppress the additional native notification. A submitted native notification suppresses duplicate passive conversation delivery; explicit due/board inspection still shows unread work and `already_notified`. A definite OS failure may retry after the task’s retry interval. A timeout or crash with an uncertain submission keeps its claim to avoid a possible duplicate; it does not claim human reading. The board remains available for inspection.
 
 Task snapshot v4 migrates v1–v3 on read without changing task IDs, revisions or history. Existing cold archive bytes and integrity hashes remain unchanged; their snapshots decode through the same migration. Back up local app state before upgrading; restore/recovery remains explicit. Active tasks can be deleted with `bastra tasks delete ID --agent` or `task_delete` using `expected_revision`; in-flight or unknown execution must be reconciled first. Cold tasks use the same operation with explicit `archive_id` and the revision from `task_list {archive_id}`; CLI: `bastra tasks delete ID --archive ARCHIVE_ID --agent`. Deletion is logical: the original hash-verified private export remains a backup, while the selected task disappears from archive browsing and cannot be restored or recreated through an old idempotency key. Other tasks in the same bundle, spent approvals and fences remain intact. Repeating the same deletion is safe. A restored active copy must be deleted before its archived copies.
 
@@ -217,6 +223,13 @@ The [local task app API](https://github.com/n0mad-ai/bastra-recall/blob/main/doc
 ---
 
 ## Deutsch
+
+### Fällige Aufgabe im aktiven Claude-Code-Chat
+
+Vorbereitetes main kann auch den registrierten Claude-Code-Chat wecken, in dem du zuletzt selbst geschrieben hast, innerhalb von `tasks.chatActiveMinutes` (Standard 30). Agenten- und Erinnerungsnachrichten zählen nicht als Aktivität; ein älterer Claude-Chat ist niemals Ersatz für einen neueren nicht unterstützten Chat. Die bestehende Mac-Mitteilung bleibt zusätzlich einmal je Vorkommen, die Aufgabe bleibt auf dem Brett. Ein Verarbeitungsbeleg verhindert eine erneute Meldung derselben Chat-Nachricht beim nächsten Kontakt; ein unklarer Socket-Versand wird nicht blind wiederholt.
+
+Interaktiv fragt `bastra install` mit Claude Code oder `bastra tasks setup-hooks` einmal nach ausdrücklicher Zustimmung zu `crossSessionInbound: accept`. Das erlaubt eingehende Sitzungsnachrichten von allen Programmen unter dem Mac-Konto, nicht nur Recall. Ein Nein wird gespeichert; kein automatischer Installationsschalter bedeutet Ja. Vorhandenes hold/refuse und verwaltete Einstellungen bleiben erhalten. [Einrichtung, Empfangsbedingungen und Grenzen](Active-Chat-Notifications#deutsch).
+
 
 ### Standardmäßig an (v1.2.0)
 
@@ -238,7 +251,7 @@ Fällige Karten spricht er am Antwortanfang kurz an. „Erledigt“, „morgen n
 
 Aufgabenverwaltung und tatsächliche Ausführung haben getrennte Rechte. Agenten können Aufgaben aller Stufen bearbeiten, umplanen, erledigen, abbrechen, archivieren und löschen. Fehlende oder nicht eingeschriebene Aufgabenbereiche werden dem eingeschriebenen Agentenbereich zugeordnet; Projekte stehen in scope.name. Tatsächliches Ersetzen einer lokalen Datei braucht weiter exakt signierte Owner-Freigaben, geschützte Konfiguration und eine lebende Lease. Eine Execute-Aufgabe anzulegen führt sie nicht aus und erteilt keine solche Freigabe.
 
-Bastra merkt sich Aufgaben außerhalb einer Chatsitzung. Der Daemon prüft Fälligkeit automatisch; Karten erscheinen bei einem passenden nächsten Kontakt. Optionale Mac-Mitteilungen melden Fälliges auch ohne Kontakt; ein Agent wird dadurch nicht gestartet. Zustellung ist nur ein Anzeigeversuch. Erst Quittieren bedeutet „gesehen“, Erledigen bedeutet „abgeschlossen“.
+Bastra merkt sich Aufgaben außerhalb einer Chatsitzung. Der Daemon prüft Fälligkeit automatisch; Karten erscheinen bei einem passenden nächsten Kontakt. Ein ausdrücklich eingerichteter Claude-Code-Chat kann zusätzlich wie oben beschrieben geweckt werden. Mac-Mitteilungen bleiben ein zusätzlicher Kanal. Zustellung ist nur ein Anzeigeversuch. Erst Quittieren bedeutet „gesehen“, Erledigen bedeutet „abgeschlossen“.
 
 ### Automatischer Agent-Zugang
 
@@ -424,7 +437,7 @@ Der Dublettenvergleich ist jetzt an einen privaten lokalen Schlüssel dieses Auf
 
 Bei eingeschalteten Aufgaben ist `tasks.notifications` in den Einstellungen standardmäßig true. Mit false lassen sich native Mitteilungen ausschalten, ohne Aufgaben abzusagen. macOS ist unterstützt; andere Plattformen bleiben bei Zustellung zum nächsten Kontakt. Der Status nennt Unterstützung und Aktivität des nativen Daemon-Hosts. Die Mitteilungszentrale kann die Anzeige gemäß den OS-Einstellungen unterdrücken.
 
-Eine dauerhafte Terminquittung trennt native Zustellreservierung und OS-Übergabe vom Gelesenstatus. Eine Dialoganzeige verhindert eine spätere native Doppelmeldung. Eine übergebene native Mitteilung unterdrückt doppelte passive Dialogzustellung; ausdrücklicher Abruf und Brett zeigen weiter ungelesene Arbeit und `already_notified`. Ein eindeutiger OS-Fehler kann nach dem Wiederholungsintervall erneut versucht werden. Bei Timeout oder Absturz mit unklarem Übergabeergebnis bleibt die Reservierung erhalten, um eine mögliche Doppelmeldung zu vermeiden; menschliches Lesen wird nicht behauptet. Das Brett bleibt zur Prüfung verfügbar.
+Eine dauerhafte Terminquittung trennt native Zustellreservierung und OS-Übergabe vom Gelesenstatus. Eine Chat-Anzeige unterdrückt die zusätzliche native Mitteilung nicht. Eine übergebene native Mitteilung unterdrückt doppelte passive Dialogzustellung; ausdrücklicher Abruf und Brett zeigen weiter ungelesene Arbeit und `already_notified`. Ein eindeutiger OS-Fehler kann nach dem Wiederholungsintervall erneut versucht werden. Bei Timeout oder Absturz mit unklarem Übergabeergebnis bleibt die Reservierung erhalten, um eine mögliche Doppelmeldung zu vermeiden; menschliches Lesen wird nicht behauptet. Das Brett bleibt zur Prüfung verfügbar.
 
 Aufgaben-Schnappschüsse v4 migrieren v1–v3 beim Lesen ohne Änderung von Aufgaben-IDs, Revisionen oder Verlauf. Bytes und Integritätshashes vorhandener Kaltarchive bleiben unverändert; ihre Schnappschüsse werden über denselben Decoder gelesen. Vor dem Upgrade lokalen App-Zustand sichern; Wiederherstellung bleibt ausdrücklich. Aktive Aufgaben lassen sich mit `bastra tasks delete ID --agent` oder `task_delete` mit `expected_revision` löschen; laufende oder unklare Ausführung muss vorher abgeglichen werden. Kalt archivierte Aufgaben verwenden denselben Aufruf mit ausdrücklicher `archive_id` und der Revision aus `task_list {archive_id}`; CLI: `bastra tasks delete ID --archive ARCHIV_ID --agent`. Das Löschen ist logisch: Der ursprüngliche hashgeprüfte private Export bleibt als Sicherung erhalten. Die gewählte Aufgabe verschwindet aus der Archivansicht und lässt sich weder wiederherstellen noch mit dem alten Idempotenzschlüssel neu anlegen. Andere Aufgaben im Bündel, verbrauchte Freigaben und Ausführungszähler bleiben erhalten. Derselbe Löschaufruf kann sicher wiederholt werden. Eine bereits wiederhergestellte aktive Kopie muss vor ihren Archivkopien gelöscht werden.
 

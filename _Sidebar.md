@@ -4,6 +4,7 @@
 
 - [[Home]]
 - [[Proactive Tasks]]
+- [[Active Chat Notifications]]
 - [[Local Task State Adapters]]
 - [[Local Task App API]]
 - [[System Requirements]]
@@ -48,6 +49,7 @@
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
 - [Aufgaben: Serien, Archivlöschung und Mitteilungen](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
+- [Meldung im aktiven Chat: Einrichtung](https://github.com/n0mad-ai/bastra-recall/wiki/Active-Chat-Notifications#deutsch)
 - [Lokale Aufgaben-Zustandsadapter](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-State-Adapters#deutsch)
 - [Lokale Aufgaben-App-Schnittstelle](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-App-API)
 - [Systemvoraussetzungen](https://github.com/n0mad-ai/bastra-recall/wiki/System-Requirements)
