@@ -5,7 +5,7 @@
 ## English
 
 
-Version 1.1.8 adds the vault-backed [[rulebook|Rulebook]], bounded convention checks on supported hook hosts, remote MCP with OAuth, Windows setup improvements and English status panels. Reliability targets remain unmeasured; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 are supported. Proactive tasks remain an [[opt-in preview|Proactive Tasks]], off by default until v1.2.0.
+Version 1.1.8 adds the vault-backed [[rulebook|Rulebook]], bounded convention checks on supported hook hosts, remote MCP with OAuth, Windows setup improvements and English status panels. Reliability targets remain unmeasured; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 are supported. Published v1.1.8 keeps the [[opt-in task preview|Proactive Tasks]]. Prepared main for v1.2.0 enables tasks by default for new and existing installations, preserving explicit opt-outs.
 
 **Less repeating yourself. One shared memory for your AI tools.**
 
@@ -29,7 +29,7 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Update or remove registrations | [[Updating]] |
 | See activity in Claude Code and Codex | [[Statusline]] |
 | Receive saved rules, confirm chat proposals and review lasting guidance | [[Rulebook]] |
-| Manage tasks, recurrence, archive deletion and local notifications (opt-in) | [[Proactive Tasks]] |
+| Manage tasks, recurrence, archive deletion and local notifications | [[Proactive Tasks]] |
 | Integrate a local task app | [[Local Task App API]] |
 | Maintain user guides for your projects | [[Product Docs]] |
 | Use community recipes | [[Bastra Commons]] |
@@ -60,7 +60,7 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 ## Deutsch
 
-Version 1.1.8 ergänzt das [[Regelbuch|Rulebook]] aus dem Vault, begrenzte Konventionsprüfungen auf unterstützten Hook-Hosts, Remote-MCP mit OAuth, verbesserte Windows-Einrichtung und englische Status-Panels. Zuverlässigkeitsziele sind weiterhin ungemessen; siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 werden unterstützt. Proaktive Aufgaben bleiben eine [[Opt-in-Vorschau|Proactive Tasks]], bis v1.2.0 standardmäßig aus.
+Version 1.1.8 ergänzt das [[Regelbuch|Rulebook]] aus dem Vault, begrenzte Konventionsprüfungen auf unterstützten Hook-Hosts, Remote-MCP mit OAuth, verbesserte Windows-Einrichtung und englische Status-Panels. Zuverlässigkeitsziele sind weiterhin ungemessen; siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 werden unterstützt. Die veröffentlichte v1.1.8 bleibt bei der [[Opt-in-Aufgabenvorschau|Proactive Tasks]]. Auf dem vorbereiteten main für v1.2.0 sind Aufgaben bei neuen und bestehenden Installationen standardmäßig an; ausdrückliche Abschaltungen bleiben erhalten.
 
 **Weniger wiederholen. Ein gemeinsames Gedächtnis für deine KI-Tools.**
 
@@ -86,7 +86,7 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Aktualisieren oder Registrierungen entfernen | [[Updating]] |
 | Aktivität in Claude Code und Codex sehen | [[Statusline]] |
 | Gespeicherte Regeln empfangen, Chat-Vorschläge bestätigen und dauerhafte Vorgaben prüfen | [[Rulebook]] |
-| Aufgaben, Serien, Archivlöschung und lokale Mitteilungen nutzen (Opt-in) | [[Proactive Tasks]] |
+| Aufgaben, Serien, Archivlöschung und lokale Mitteilungen nutzen | [[Proactive Tasks]] |
 | Eine lokale Aufgaben-App anbinden | [[Lokale Aufgaben-App-Schnittstelle|Local Task App API]] |
 | Projektanleitungen pflegen lassen | [[Product Docs]] |
 | Community-Rezepte nutzen | [[Bastra Commons]] |
