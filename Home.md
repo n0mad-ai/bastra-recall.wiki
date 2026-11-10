@@ -23,6 +23,7 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Use Recall from ChatGPT web or the iPhone app | [Remote access guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) |
 | Check authentication behind a local proxy | [[Proxy Authentication]] |
 | Understand the macOS account boundary | [[Local Account Boundary]] |
+| Understand approval-key limits and the native implementation stop | [[Owner Approval Key Isolation]] |
 | Bring in existing memories | [[Importing Memories]] |
 | Browse, search and care for memories | [[Vault Map]] |
 | Understand what stays local | [[Privacy]] |
@@ -30,6 +31,7 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | See activity in Claude Code and Codex | [[Statusline]] |
 | Receive saved rules, confirm chat proposals and review lasting guidance | [[Rulebook]] |
 | Manage tasks, recurrence, archive deletion and local notifications | [[Proactive Tasks]] |
+| Watch local project, worktree, task-phase and metadata state | [[Local Task State Adapters]] |
 | Integrate a local task app | [[Local Task App API]] |
 | Maintain user guides for your projects | [[Product Docs]] |
 | Use community recipes | [[Bastra Commons]] |
@@ -80,6 +82,7 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Recall aus ChatGPT im Web oder in der iPhone-App nutzen | [Fernzugriff-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) (Englisch) |
 | Anmeldung hinter einem lokalen Proxy prüfen | [[Proxy Authentication]] |
 | Die macOS-Kontogrenze verstehen | [[Local Account Boundary]] |
+| Grenzen der Freigabeschlüssel und den nativen Umsetzungsstopp verstehen | [[Owner Approval Key Isolation]] |
 | Vorhandene Erinnerungen übernehmen | [[Importing Memories]] |
 | Erinnerungen durchsuchen und pflegen | [[Vault Map]] |
 | Verstehen, was lokal bleibt | [[Privacy]] |
@@ -87,6 +90,7 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Aktivität in Claude Code und Codex sehen | [[Statusline]] |
 | Gespeicherte Regeln empfangen, Chat-Vorschläge bestätigen und dauerhafte Vorgaben prüfen | [[Rulebook]] |
 | Aufgaben, Serien, Archivlöschung und lokale Mitteilungen nutzen | [[Proactive Tasks]] |
+| Lokale Projekt-, Worktree-, Aufgabenphasen- und Metadatenzustände beobachten | [[Local Task State Adapters]] |
 | Eine lokale Aufgaben-App anbinden | [[Lokale Aufgaben-App-Schnittstelle|Local Task App API]] |
 | Projektanleitungen pflegen lassen | [[Product Docs]] |
 | Community-Rezepte nutzen | [[Bastra Commons]] |

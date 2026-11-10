@@ -439,3 +439,12 @@ Für eine einmalige Aufgabe mit nichtleerer registrierter `evidence` lässt sich
 ### Lokale App-Anbindung
 
 Die [lokale Aufgaben-App-Schnittstelle](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/Local%20Task%20App%20API.md#deutsch) beschreibt SSE-Strom, ausdrückliche Lesebestätigung, Abruf von Ausführungsergebnissen und zugeordnete Ausführerberichte. Der erzeugte [OpenAPI-Vertrag](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/openapi.yaml) legt lokale Routen fest. Jede erneute Verbindung gleicht aktuellen dauerhaften Zustand ab; der Strom ist kein historisches Replay-Journal. Fernzugriff, Gerätekopplung, Handy-Push, Provider-Aktionen und Agentenstarter sind nicht enthalten. Allgemeine Frische außerhalb der Aufgaben bleibt außerhalb dieses Aufgabenvertrags.
+
+
+See [[Owner Approval Key Isolation]] for the current file-key limits, Apple mechanisms, transport threat model and native implementation stop. OS-owned key isolation is not implemented.
+
+Siehe [[Owner Approval Key Isolation]] für Grenzen der Dateischlüssel, Apple-Verfahren, Transport-Bedrohungsmodell und nativen Umsetzungsstopp. OS-seitige Schlüsselisolation ist nicht umgesetzt.
+
+Local source coverage and registration: [[Local Task State Adapters]].
+
+Abdeckung und Registrierung lokaler Quellen: [[Local Task State Adapters]].

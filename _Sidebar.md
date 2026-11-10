@@ -4,6 +4,7 @@
 
 - [[Home]]
 - [[Proactive Tasks]]
+- [[Local Task State Adapters]]
 - [[Local Task App API]]
 - [[System Requirements]]
 - [[Claude Desktop]]
@@ -15,6 +16,7 @@
 - [[Updating]]
 - [[Proxy Authentication]]
 - [[Local Account Boundary]]
+- [[Owner Approval Key Isolation]]
 - [[Statusline]]
 - [[Rulebook]]
 - [[Product Docs]]
@@ -46,6 +48,7 @@
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
 - [Aufgaben: Serien, Archivlöschung und Mitteilungen](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
+- [Lokale Aufgaben-Zustandsadapter](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-State-Adapters#deutsch)
 - [Lokale Aufgaben-App-Schnittstelle](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-App-API)
 - [Systemvoraussetzungen](https://github.com/n0mad-ai/bastra-recall/wiki/System-Requirements)
 - [Claude Desktop](https://github.com/n0mad-ai/bastra-recall/wiki/Claude-Desktop)
@@ -57,6 +60,7 @@
 - [Aktualisieren](https://github.com/n0mad-ai/bastra-recall/wiki/Updating)
 - [Proxy-Anmeldung](https://github.com/n0mad-ai/bastra-recall/wiki/Proxy-Authentication)
 - [Lokale Kontogrenze](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Account-Boundary#deutsch)
+- [Freigabeschlüssel: Grenzen und Umsetzungsstopp](https://github.com/n0mad-ai/bastra-recall/wiki/Owner-Approval-Key-Isolation#deutsch)
 - [Statusleiste und Panels](https://github.com/n0mad-ai/bastra-recall/wiki/Statusline)
 - [Regelbuch](https://github.com/n0mad-ai/bastra-recall/wiki/Rulebook)
 - [Produktanleitungen](https://github.com/n0mad-ai/bastra-recall/wiki/Product-Docs)
