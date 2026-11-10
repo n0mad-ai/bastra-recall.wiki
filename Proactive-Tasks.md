@@ -126,7 +126,7 @@ bastra tasks targets list --agent
 bastra tasks execution-enable --agent
 ```
 
-The target registry limits the adapter to the chosen existing file. The real resolved narrow work root is shown. Task/vault/control/profile locations, all .git state, .husky, .github/workflows, .envrc and .npmrc remain blocked. No key enrollment or boundary assertion is required for the chat-authorized execution path.
+The target registry limits the adapter to the chosen existing file. The real resolved narrow work root is shown. Task/vault/control/profile locations, all .git state, .husky, .github/workflows, .envrc and .npmrc remain blocked. No key enrollment or boundary assertion is required for the chat-authorized execution path. The retired `tasks keys`, `tasks approve` and `tasks deny` commands only point to chat authorization and exit without reading credentials or writing data.
 
 ```sh
 bastra tasks targets update demo --root /WORK/ARTIFACTS --path other.txt --domain personal --agent
@@ -217,6 +217,8 @@ The [local task app API](https://github.com/n0mad-ai/bastra-recall/blob/main/doc
 ---
 
 ## Deutsch
+
+Die stillgelegten Befehle `tasks keys`, `tasks approve` und `tasks deny` weisen nur auf die Chat-Freigabe hin und enden, ohne Zugangsdaten zu lesen oder Daten zu schreiben.
 
 ### Fällige Aufgabe im aktiven Claude-Code-Chat
 
