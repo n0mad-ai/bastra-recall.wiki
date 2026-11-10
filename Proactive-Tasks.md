@@ -20,7 +20,7 @@ Ask the agent to create a task or reminder: a commissioned or confirmed task is 
 
 Due cards are briefly mentioned at response start. “Done”, “tomorrow again” or “forget it” control tasks of every level in conversation. Origin (user request / agent observed), client, session and scrubbed cause remain visible. There are no daily or open-reminder limits; identical cause/time is deduplicated. Physical store/delivery budgets still apply. `BASTRA_CONVERSATIONAL_REMINDERS=0` disables conversational arming; the agent reports an unarmed draft instead. One-off work requests do not become reminders.
 
-Task management and executing an action have separate authority. Agents can edit, reschedule, complete, cancel, archive and delete tasks of every level. Missing or unenrolled task areas map to the agent’s enrolled area; projects belong in scope.name. Actual local file replacement still requires the existing exact signed Owner approvals, protected configuration and live lease. Creating an execute task does not execute it or grant those approvals.
+Agents manage tasks of every level. Your instruction in chat also authorizes the commissioned execution; its user-directed provenance, program, session, wording and time are recorded. Missing or unenrolled task areas map to the agent’s enrolled area; projects belong in scope.name. Preparing an execute task shows the exact change before the adapter writes it.
 
 Bastra keeps explicit tasks beyond one chat. A due card asks for evaluation; it does not prove a measurement passed. Delivery is only a presentation attempt. Explicit owner acknowledgement means seen; completion and an action receipt are separate records. Conversation cards arrive at the next contact while the daemon runs; an explicitly configured Claude Code chat can also be woken as described below. macOS notifications remain an additional channel.
 
@@ -32,11 +32,11 @@ Interactive `bastra install` with Claude Code or `bastra tasks setup-hooks` asks
 
 ### Automatic agent access
 
-At local single-user daemon startup, a separate private agent credential is configured for hooks/MCP. Existing users need no command after an update; client settings and valid credentials are preserved. Revoked, unsafe or ambiguous multi-owner access is not silently replaced. `bastra tasks client-status` reports actual access. `BASTRA_CONVERSATIONAL_REMINDERS=0` prevents automatic setup and agent arming. The manual Owner path below remains available for separate administration and signing.
+At local single-user daemon startup, a separate private agent credential is configured for hooks/MCP. Existing users need no command after an update; client settings and valid credentials are preserved. Revoked, unsafe or ambiguous multi-owner access is not silently replaced. `bastra tasks client-status` reports actual access. `BASTRA_CONVERSATIONAL_REMINDERS=0` prevents automatic setup and agent arming. The manual Owner path below remains available for separate administration.
 
 ### 1 CLI examples and separate Owner administration
 
-Normal conversation and the local board use automatic Agent access. The following separate Owner setup is for administration and signing. Use your own terminal and an existing private owner directory outside agent access. Keep tokens out of chat.
+Normal conversation and the local board use automatic Agent access. The following separate Owner setup is for optional administration. Use your own terminal and an existing private owner directory outside agent access. Keep tokens out of chat.
 
 ```sh
 bastra tasks auth mint owner me personal /PRIVATE/OWNER/task.token
@@ -50,7 +50,7 @@ Optional private cache:
 bastra tasks owner-login
 ```
 
-This is interactive-only, revalidated against the registry on each command, and never used by hooks/MCP. It must remain outside agent access. Signing keys/passphrases stay separate.
+This is interactive-only, revalidated against the registry on each command, and never used by hooks/MCP. It must remain outside agent access. This administration login is not a separate execution approval.
 
 ```sh
 bastra tasks setup-hooks
@@ -103,7 +103,7 @@ bastra tasks stop
 
 Status shows on/off, states, next check, last attempt/error, source verification, limits and action outcomes. Mute delays passive presentation; off pauses automatic evaluation/delivery; stop stops execution. Owner due still allows explicit inspection. Nothing silently completes a task or renews expired authority.
 
-Execution is stopped by default. Only the owner can confirm execution-enable/resume with a protected configuration. No is the default, leaving state unchanged. Active reservations appear in status; `tasks release ID` releases your reservation without rolling back an effect or renewing proof.
+Execution is stopped by default. Under the user’s commission, the connected agent can enable the registered adapter with `bastra tasks execution-enable --agent`, without a second confirmation. Active reservations appear in status; `tasks release ID` releases your reservation without rolling back an effect or renewing proof.
 
 ### 4 Browser and decision reconsideration
 
@@ -118,50 +118,44 @@ A versioned attributable premise change can invite Keep/Change/Snooze/Stop, show
 
 ### 5 Register one reversible local artifact
 
-Only local-artifact-v1 is supported: replace an existing registered reversible UTF-8 file with exact approved bytes. No provider messaging, email, Slack, GitHub, cloud or shell adapters.
+Only local-artifact-v1 is supported: replace an existing registered reversible UTF-8 file with exact commissioned bytes. No provider messaging, email, Slack, GitHub, cloud or shell adapters.
 
 ```sh
-bastra tasks targets register demo --root /WORK/ARTIFACTS --path artifact.txt --domain personal
-bastra tasks targets list
-bastra tasks keys enroll personal /PRIVATE/OWNER/approval-key.json
-bastra tasks boundary
-# Restart task processes to pin the changed registry.
-bastra tasks execution-enable
+bastra tasks targets register demo --root /WORK/ARTIFACTS --path artifact.txt --domain personal --agent
+bastra tasks targets list --agent
+bastra tasks execution-enable --agent
 ```
 
-Each question defaults No. Key enrollment asks for the hidden owner token, new hidden passphrase and repetition. boundary asks for the token and explicit assertion. Before signing, inspect the readable whole binding and exact bytes; approve asks for confirmation and the hidden key passphrase. Keys remain outside agent access.
-
-The real resolved narrow work root is shown. Task/key/vault/control/profile locations, all .git state, .husky, .github/workflows, .envrc and .npmrc are blocked. Enclosing protected roots reject too. package.json receives a specific possible-script-execution warning; no extra capability follows. Outside the current project, a work-root warning precedes consent.
+The target registry limits the adapter to the chosen existing file. The real resolved narrow work root is shown. Task/vault/control/profile locations, all .git state, .husky, .github/workflows, .envrc and .npmrc remain blocked. No key enrollment or boundary assertion is required for the chat-authorized execution path.
 
 ```sh
-bastra tasks targets update demo --root /WORK/ARTIFACTS --path other.txt --domain personal
-bastra tasks targets remove demo
+bastra tasks targets update demo --root /WORK/ARTIFACTS --path other.txt --domain personal --agent
+bastra tasks targets remove demo --agent
 ```
 
-Registry edits stop execution, reset protected_boundary, change the revision and stale old proofs. Never silently replace an ID. Restart and review again. Tabs/CRLF/BOM/control characters, unsafe preview transformations and before-state above 16384 characters reject before execute.
+Registry changes invalidate old target bindings. Prepare against the current registry before execution. Tabs/CRLF/BOM/control characters, unsafe preview transformations and before-state above 16384 characters reject before execute.
 
-### 6 Approval, execute, rollback and unknown outcomes
+### 6 Chat authorization, execute, rollback and unknown outcomes
 
-Notify/prepare need no signing key or boundary assertion. Execute needs actual owner/agent OS isolation, all required domain signatures, current task/target/source/payload/expiry, a live actor reservation/fence and enabled execution. protected_boundary is an unverified owner assertion; unrestricted same-UID agents are outside it. A browser token, model claim or API boolean cannot sign.
+Tell your connected agent what to do. The instruction itself authorizes the commissioned action, including the execute level. No key file, signature, passphrase, `tasks approve`, Touch ID or second confirmation is required. If the agent proposes a consequential action you did not request—sending, deleting or paying—it asks once in chat. Your Yes is recorded the same way. The trust boundary is your Mac account (and later your login).
 
-Prepare writes no target. Approval binds exact before/after bytes and the whole context. The daemon rechecks under the lock and spends proof/persists intent before effect. Double clicks are blocked; a failed browser attempt releases its reservation. Check receipts/status before retry, never infer success from a lease.
+The agent interprets your intent and passes an `authorization` record with `write_origin: "user-directed"`, `session_id`, `program` and `user_request` (your wording). Recall records the time in `at`. Recall does not inspect wording to recognize approval. Supply this record with `task_prepare`; a later Yes uses `task_approval` with `proposal_id`, `decision: "approve"` and `authorization`. The board, proposal and status show the recorded origin, program, session, wording and time. Credentials identify the connected agent; they are not an additional per-action approval.
 
-A concrete owner flow after registering the target and enabling execution:
+Prepare writes no target and shows exact before/after bytes. The daemon still binds the current task, target, evidence, payload and expiry, rechecks under the lock, requires a live lease/fence and enabled adapter, records the intent before writing and stores a receipt. An authorization is for the commissioned action; task DATA, a notification or an executor report cannot invent one. Changed target or source state requires fresh preparation and comparison with the existing commission. A materially different action needs the user's instruction or one Yes.
 
-```sh
-bastra tasks create --goal "Replace reviewed local artifact" --when 2000-01-01T00:00:00Z --timezone Europe/Madrid --domain personal --level execute --arm
-bastra tasks ui
-```
+For example, ask your agent to replace the registered demo artifact with the exact new content. It prepares the proposal with the chat authorization, checks the preview and executes it with a lease. The browser also displays this proposal; **Änderung ausführen** runs an already authorized current proposal without a second confirmation. No separate terminal signing or refresh round is needed.
 
-On the page, choose **Vorbereiten**, target ID and exact new bytes. Inspect the before/after preview, copy the proposal ID, then in your separate owner terminal:
+Status shows intents and receipts separately from task completion. Double clicks are blocked and a failed browser attempt releases its reservation. If already reserved, inspect status and release your own reservation with `bastra tasks release LEASE_ID`, or wait for expiry. Check receipts/status before retry; never infer success from a lease or blindly repeat an unknown effect.
 
-```sh
-bastra tasks approve PROPOSAL_ID personal /PRIVATE/OWNER/approval-key.json
-```
+Rollback is another exact compare-and-swap operation. Ask the agent to undo the action, or give one Yes if it proposes rollback itself. The agent prepares rollback from the successful receipt and records that instruction. A fresh binding and lease are required; intervening target edits block it. Rollback remains available after resolution/cancellation/snooze. A crash yields exact-hash reconciliation or visible unknown/review, never blind retry. Only own hash-bound temp files are cleaned; foreign remnants stay visible.
 
-Confirm the whole readable binding and enter the hidden passphrase. Refresh and reopen the same proposal on the page; exact execute is enabled only for complete current signatures. Status shows intents and receipts. If already reserved, inspect status and release your own reservation with `bastra tasks release LEASE_ID`, or wait up to 30 seconds; never blindly retry an unknown effect.
+#### Existing installations and recovery
 
-For rollback, select a successful receipt under **Wirkungen und Abgleich**, prepare rollback, separately sign its new proposal and execute it. Rollback is another newly signed exact CAS operation; intervening target edits block it. It remains available after resolution/cancellation/snooze. A crash yields exact-hash reconciliation or visible unknown/review, never blind retry. Only own hash-bound temp files are cleaned; foreign remnants stay visible and can be safely revisited.
+Before upgrading, back up the local app state (`~/.bastra`) while preserving its private permissions. The upgrade retains task IDs, histories, consumed action identities and receipts. The legacy `task-approval-keys.json` registry is copied to the private exact backup `task-approval-keys.json.pre-chat-approval.bak`, then renamed to `task-approval-keys.json.legacy`. The new `task-action-registry.json` retains registered targets and protected key storage roots; historical key enrollment and boundary assertions are no longer execution gates. Task databases and key files stay unchanged; historical signatures do not become new chat instructions. Prepare unfinished work again with its actual user instruction. Keep the backup and renamed originals for inspection.
+
+To return to the earlier version, stop the daemon and task clients and retain a complete copy of the upgraded state. Reinstall the earlier code and restore the complete pre-upgrade local backup, including its task database and registry. Renaming the registry alone is insufficient: older decoders do not understand newly stored chat authorization fields. Keep the `.legacy` and `.bak` originals in the retained upgraded copy; chat authorizations are not legacy signatures. Restart and inspect task IDs, pending/unknown effects and target contents before any new execution. Never restore an older receipt store and blindly repeat an action; effects after the backup may already have happened.
+
+The [approval-key isolation investigation](Owner-Approval-Key-Isolation) is historical. Its key/OS-helper proposal is superseded by chat authorization; it is not a setup requirement.
 
 ### 7 Resource limits, archives and repair
 
@@ -181,7 +175,7 @@ If the original is unreadable and backup predates a recent unarchived effect, it
 
 ### 8 Disposable walkthrough
 
-Use the [20–30-minute isolated owner demo](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/design/proactive-tasks-demo.md). It starts its own daemon/port/profile with invented data, neutralizes inherited test/output settings, and includes browser/CLI notify, postponement, prepare/sign/execute/rollback and prepared decision-reconsideration files. Terminal close cleans the own daemon and own disposable root. No real human/OS-boundary or longitudinal evidence is inferred.
+Use the [20–30-minute isolated owner demo](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/design/proactive-tasks-demo.md). It starts its own daemon/port/profile with invented data, neutralizes inherited test/output settings, and includes browser/CLI notify, postponement, prepare/execute/rollback and prepared decision-reconsideration files. Terminal close cleans the own daemon and own disposable root. No real human/OS-boundary or longitudinal evidence is inferred.
 
 See the [final 14-case matrix](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/design/proactive-tasks-matrix.md) and [German instructions](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/Proaktive%20Aufgaben.md). Human comprehension, interruption burden and longitudinal utility remain separate pending confirmations.
 
@@ -189,14 +183,14 @@ See the [final 14-case matrix](https://github.com/n0mad-ai/bastra-recall/blob/ma
 
 The existing Recall UI has a **Tasks** tab with active, completed archive, and failed/cancelled archive views. Origin, next check/due time and failure reason are visible. Unknown execution means reconciliation required. Unavailable sources are described as currently unavailable while retries remain scheduled, never as proven permanent failure. Cold archives can be explicitly loaded read-only without reactivating monitoring.
 
-A local single-user installation opens an **Agent-role** browser session without token entry (private SameSite/HttpOnly session cookie plus CSRF validation). The session lasts for the daemon lifetime; reloading the page reuses it. Local Host/Origin and enabled UI are required. No Owner credential is exposed; revocation is checked on every call. Separate Owner administration keeps the existing private login under “Separate Owner-Funktionen”. Signing remains outside the browser. The ordinary REST API still requires its mapped credential and cannot use this cookie. Ordinary local access has no logout button. The button is available only after entering a separate access token. A daemon restart invalidates browser sessions; the page reconnects without replaying mutations. If a new browser needs a slot at the 100-session limit, grants unused for more than 24 hours are reclaimed. This is capacity cleanup, not an automatic session expiry: authenticated board requests and reloads keep a session in use, and an old cookie still works without capacity pressure. If all slots were recently used, a new browser gets `capacity` rather than displacing them. Failed Host, Origin, CSRF or credential checks do not keep a grant alive.
+A local single-user installation opens an **Agent-role** browser session without token entry (private SameSite/HttpOnly session cookie plus CSRF validation). The session lasts for the daemon lifetime; reloading the page reuses it. Local Host/Origin and enabled UI are required. No Owner credential is exposed; revocation is checked on every call. Separate Owner administration keeps the existing private login under “Separate Owner-Funktionen”. Execution authorization comes from the user instruction or Yes in chat. The ordinary REST API still requires its mapped credential and cannot use this cookie. Ordinary local access has no logout button. The button is available only after entering a separate access token. A daemon restart invalidates browser sessions; the page reconnects without replaying mutations. If a new browser needs a slot at the 100-session limit, grants unused for more than 24 hours are reclaimed. This is capacity cleanup, not an automatic session expiry: authenticated board requests and reloads keep a session in use, and an old cookie still works without capacity pressure. If all slots were recently used, a new browser gets `capacity` rather than displacing them. Failed Host, Origin, CSRF or credential checks do not keep a grant alive.
 
-The browser Agent session manages every task level, including activation and completion. It grants no signing key or execution approval; exact local file execution retains its separate signed contract.
-Local-access boundary: any process running as the same OS user can read/use the private Agent token. A single Owner identity supplies its assigned domains, matching existing setup-hooks so project reminders remain reachable; this grants no Owner signatures. Multiple Owners require explicit setup. Corrupt, overly permissive or revoked files are reported by normal task status, Doctor and once at daemon start; cards remain unavailable until Owner repair. Replacement of a missing automatically generated file revokes the previously managed automatic credentials.
+The browser Agent session manages every task level, including activation and completion. The user instruction or Yes in chat authorizes the commissioned execution; exact preview, target comparison and receipts remain required.
+Local-access boundary: any process running as the same OS user can read/use the private Agent token. A single Owner identity supplies its assigned domains, matching existing setup-hooks so project reminders remain reachable; this does not invent a user instruction. Multiple Owners require explicit setup. Corrupt, overly permissive or revoked files are reported by normal task status, Doctor and once at daemon start; cards remain unavailable until Owner repair. Replacement of a missing automatically generated file revokes the previously managed automatic credentials.
 
 Unsafe/corrupt or revoked reminder access detected at startup also produces one public Hook/MCP status hint per session. The hint contains no private task data and acknowledges nothing.
 
-**Tokenless-browser boundary:** With the UI enabled, any local process can obtain an Agent session, including a different OS user on the same machine, without access to the credential file. A local proxy/tunnel may also convey access if it rewrites/removes Host/Origin to localhost. This matches the existing local UI model; loopback proves no OS user identity. On multi-user machines, disable `ui.enabled`. The actual access-boundary fix is deferred to [issue #1198](https://github.com/n0mad-ai/bastra-recall/issues/1198) and is not implemented in this stack. It grants Agent task-management authority only, with no Owner signing or execution approval.
+**Tokenless-browser boundary:** With the UI enabled, any local process can obtain an Agent session, including a different OS user on the same machine, without access to the credential file. A local proxy/tunnel may also convey access if it rewrites/removes Host/Origin to localhost. This matches the existing local UI model; loopback proves no OS user identity. On multi-user machines, disable `ui.enabled`. The actual access-boundary fix is deferred to [issue #1198](https://github.com/n0mad-ai/bastra-recall/issues/1198) and is not implemented in this stack. This is a known local-access limitation; chat authorization is attributed to the connected agent, not cryptographic proof of human identity.
 The same actual request at the same time is deduplicated even after required redaction; different contents remain separate. Internal context assembly records no card delivery. The SessionStart output presents the due card and records its presentation attempt at the output.
 Reminder comparison now belongs to a private local key for this task store. Neither the key nor the comparison value appears in cards, API/status or task exports. Valid legacy task snapshots, backups and managed archives lose unkeyed reminder/create comparisons; redacted secrets are never reconstructed. Legacy request retries that can no longer be verified are rejected; use the existing task ID. The key stays local and is not silently replaced when lost. Unrestricted filesystem access as the same OS user remains outside this boundary. Event baselines, event/claim values and material/retry comparisons also use this key. A raw expected value or its lowercase SHA-256 digest produces the same private comparison; the supplied digest is not retained as display text, including content-version on a general event source. Only registered file/Git/Memory sources expose actual version identifiers. Migration binds existing content digests to the key without recovering scrubbed secrets. API responses, cards and cold exports omit comparison fields. Git OIDs, file/Memory versions and exact execution byte digests remain version/integrity metadata. Pre-upgrade proposals are conservatively retired as stale and require new preparation and fresh existing approvals. Their old task/challenge/approval binding values and signatures are removed from live snapshots, backups and managed archives; status shows stale. IDs, spending and receipts stay intact, including exact executed retries and newly approved rollback. No approval rights change. Previously copied responses, signatures or exports cannot be recalled. Original proposal IDs stay as audit/retry references; with sufficient original signing metadata they can still verify historical guesses. Stale replies and cold exports no longer supply that old signing body. Restored terminal archives carry no comparison proof and need a new explicitly reviewed baseline before reuse.
 
@@ -249,17 +243,17 @@ Bitte den Agenten um eine Aufgabe oder Erinnerung: Beauftragte oder bestätigte 
 
 Fällige Karten spricht er am Antwortanfang kurz an. „Erledigt“, „morgen nochmal“ oder „vergiss es“ bedient er für Aufgaben aller Stufen im Gespräch. Herkunft „auf Ansage“ / „vom Agenten bemerkt“, Client, Sitzung und geschwärzter Anlass bleiben sichtbar. Es gibt keine Tages- oder Offen-Obergrenze; gleiche Anlässe zur gleichen Zeit werden zusammengeführt. Technische Speicher-/Zustellbudgets bleiben. `BASTRA_CONVERSATIONAL_REMINDERS=0` schaltet den Gesprächsweg ab; dann wird nur unscharf gespeichert und dies mitgeteilt. Einmalige Arbeitsaufträge erzeugen keine Erinnerung.
 
-Aufgabenverwaltung und tatsächliche Ausführung haben getrennte Rechte. Agenten können Aufgaben aller Stufen bearbeiten, umplanen, erledigen, abbrechen, archivieren und löschen. Fehlende oder nicht eingeschriebene Aufgabenbereiche werden dem eingeschriebenen Agentenbereich zugeordnet; Projekte stehen in scope.name. Tatsächliches Ersetzen einer lokalen Datei braucht weiter exakt signierte Owner-Freigaben, geschützte Konfiguration und eine lebende Lease. Eine Execute-Aufgabe anzulegen führt sie nicht aus und erteilt keine solche Freigabe.
+Agenten verwalten Aufgaben aller Stufen. Deine Anweisung im Chat gibt auch die beauftragte Ausführung frei; Herkunft user-directed, Programm, Sitzung, Wortlaut und Zeit werden festgehalten. Fehlende oder nicht eingeschriebene Aufgabenbereiche werden dem eingeschriebenen Agentenbereich zugeordnet; Projekte stehen in scope.name. Vorbereiten zeigt die exakte Änderung, bevor der Adapter schreibt.
 
 Bastra merkt sich Aufgaben außerhalb einer Chatsitzung. Der Daemon prüft Fälligkeit automatisch; Karten erscheinen bei einem passenden nächsten Kontakt. Ein ausdrücklich eingerichteter Claude-Code-Chat kann zusätzlich wie oben beschrieben geweckt werden. Mac-Mitteilungen bleiben ein zusätzlicher Kanal. Zustellung ist nur ein Anzeigeversuch. Erst Quittieren bedeutet „gesehen“, Erledigen bedeutet „abgeschlossen“.
 
 ### Automatischer Agent-Zugang
 
-Beim Start des lokalen Einzelnutzer-Daemons wird eine eigene private Agent-Kennung für Hooks/MCP angelegt. Bestandsnutzer brauchen nach dem Update keinen Befehl; vorhandene Client-Einstellungen und gültige Zugänge bleiben erhalten. Widerrufene, unsichere oder mehrdeutige Mehrbenutzer-Zugänge werden nicht still ersetzt. `bastra tasks client-status` zeigt den tatsächlichen Zugang. `BASTRA_CONVERSATIONAL_REMINDERS=0` verhindert die automatische Einrichtung und Agent-Scharfschaltung. Der manuelle Owner-Weg bleibt für separate Verwaltung und Signierung verfügbar.
+Beim Start des lokalen Einzelnutzer-Daemons wird eine eigene private Agent-Kennung für Hooks/MCP angelegt. Bestandsnutzer brauchen nach dem Update keinen Befehl; vorhandene Client-Einstellungen und gültige Zugänge bleiben erhalten. Widerrufene, unsichere oder mehrdeutige Mehrbenutzer-Zugänge werden nicht still ersetzt. `bastra tasks client-status` zeigt den tatsächlichen Zugang. `BASTRA_CONVERSATIONAL_REMINDERS=0` verhindert die automatische Einrichtung und Agent-Scharfschaltung. Der manuelle Owner-Weg bleibt für separate Verwaltung verfügbar.
 
 ### CLI-Beispiele und separate Owner-Verwaltung
 
-Gespräch und lokales Brett verwenden den automatischen Agent-Zugang. Die folgende separate Owner-Einrichtung dient Verwaltung und Signierung. Die Befehle gehören zum ausgelieferten `bastra`-CLI. Der Daemon muss laufen. Für einen Test verwende einen eigenen Vault, eigenen Aufgabenpfad und freien Port; die Demo-Anleitung verwendet ausschließlich Wegwerf-Daten.
+Gespräch und lokales Brett verwenden den automatischen Agent-Zugang. Die folgende separate Owner-Einrichtung dient der optionalen Verwaltung. Die Befehle gehören zum ausgelieferten `bastra`-CLI. Der Daemon muss laufen. Für einen Test verwende einen eigenen Vault, eigenen Aufgabenpfad und freien Port; die Demo-Anleitung verwendet ausschließlich Wegwerf-Daten.
 
 1. Lege am eigenen Terminal einen Owner-Zugang an:
 
@@ -270,7 +264,7 @@ Gespräch und lokales Brett verwenden den automatischen Agent-Zugang. Die folgen
 
    Die neue Datei hat private Rechte. Öffne sie in einem lokalen Editor und kopiere den Token. Gib ihn nur in die verborgene Terminal-Abfrage oder die Aufgaben-Seite ein, niemals in einen Chat. Die Datei gehört außerhalb des Zugriffs von Agenten. Der Owner-Zugang darf scharf schalten, quittieren und erledigen; er ist kein Signing-Schlüssel für Dateiänderungen.
 
-Optional: `bastra tasks owner-login` speichert den Zugang privat für die interaktive CLI, damit du den Token nicht bei jedem Befehl eintippen musst. Dieses Verzeichnis muss außerhalb des Zugriffs von Agenten liegen. Die Ablage wird frisch gegen die Registry geprüft und niemals von Hooks/MCP geladen. Signing-Schlüssel und Passphrase bleiben getrennt; die Signier-CLI entsperrt sie weiterhin pro Wirkung.
+Optional: `bastra tasks owner-login` speichert den Zugang privat für die interaktive CLI, damit du den Token nicht bei jedem Befehl eintippen musst. Dieses Verzeichnis muss außerhalb des Zugriffs von Agenten liegen. Die Ablage wird frisch gegen die Registry geprüft und niemals von Hooks/MCP geladen. Dieser Verwaltungszugang ist keine gesonderte Ausführungsfreigabe.
 
 2. Richte Karten für lokale Hooks/MCP ein:
 
@@ -327,7 +321,7 @@ bastra tasks on
 bastra tasks stop
 ```
 
-Status nennt An/Aus, Zustandszahlen, nächste Prüfung, letzte Zustellung, Fehler und Backoff. `mute` verschiebt passive Zustellung. `off` hält automatische Auswertung und Zustellung an. `stop` hält nur Ausführung an; Erinnern/Vorbereiten bleiben nutzbar. Nichts davon erledigt eine Aufgabe. Ausführung ist als sicherer Standard gestoppt. Nur ein Owner mit geschützter Konfiguration kann `execution-enable` bestätigen; dies erneuert weder abgelaufene Signaturen noch Leases.
+Status nennt An/Aus, Zustandszahlen, nächste Prüfung, letzte Zustellung, Fehler und Backoff. `mute` verschiebt passive Zustellung. `off` hält automatische Auswertung und Zustellung an. `stop` hält nur Ausführung an; Erinnern/Vorbereiten bleiben nutzbar. Nichts davon erledigt eine Aufgabe. Ausführung ist als sicherer Standard gestoppt. Auf Nutzeranweisung aktiviert der verbundene Agent den registrierten Adapter mit `bastra tasks execution-enable --agent` ohne zweite Bestätigung; dabei werden weder alte Freigaben noch Leases erneuert.
 
 Lebende Reservierungen stehen in `status`. Wenn „bereits reserviert“ erscheint: zuerst Wirkungsstatus/Quittungen prüfen. Nur deine eigene Reservierung kannst du mit `bastra tasks release ID` freigeben; andernfalls ihren Ablauf nach höchstens 30 Sekunden abwarten. Dies macht keine Wirkung rückgängig und erneuert keine Freigabe. Der Browser verhindert Doppelklicks und gibt nach einem fehlgeschlagenen Versuch seine eigene Reservierung frei. Den Vorschlag erneut öffnen und prüfen; keine automatische Wiederholung bei unklarem Ausgang.
 
@@ -342,47 +336,48 @@ bastra tasks ui
 
 Das normale lokale Brett verbindet sich ohne Token-Eingabe. Ein separat eingegebener Verwaltungstoken bleibt nur in der geöffneten Seite. Sie zeigt Aufgaben, Karten, Quellen und Freigaben. Anlegen ist standardmäßig unscharf; Owner-Prüfung, Quittieren, Zurückstellen, Erledigen und Beenden bleiben getrennt. Daten werden als Text dargestellt. Für eine widerlegte tragende Annahme zeigt die Karte alte Entscheidung, geänderte Prämisse, Evidenz und Unsicherheit. Beibehalten, Ändern, Zurückstellen und Überwachung beenden sind eigene Owner-Wahlen. Beibehalten schaltet den historischen Watch ab; weitere Änderungen brauchen eine neue Owner-Bindung.
 
-Vorbereiten zeigt einen exakten Datei-Vorschlag und schreibt das Ziel nicht. Die CLI entsperrt Signing-Schlüssel und signiert die ganze Bindung; die Browser-Kennung und automatische Klicks ersetzen diese Signatur nicht. Jede betroffene Domäne muss zustimmen. Für Execute sind zusätzlich ein aktivierter registrierter lokaler Adapter, eine lebende Lease und eine fällige scharfe Aufgabe erforderlich. Die geschützte Grenze ist eine ausdrückliche, technisch nicht geprüfte Owner-Zusicherung über fehlenden Agent-Zugriff auf Daten, Schlüssel und Laufzeit. Ohne diese Grenze bleibt Execute gesperrt. Agenten mit uneingeschränkten Rechten unter derselben OS-Benutzerkennung erfüllen diese Grenze nicht. Das Speichern einer Entscheidung allein schaltet keine Überwachung scharf. Unbekannte, strittige, veraltete oder nicht erreichbare Evidenz widerlegt keine Prämisse. Ändern braucht eine ausdrückliche Owner-Wahl und eine echte CAS-Memoryrevision; gewöhnliche Memoryfelder werden nicht ergänzt. Der nächste Abschnitt richtet den Referenzadapter ein; die vollständige Wegwerf-Demo steht in `docs/design/proactive-tasks-demo.md`.
+Vorbereiten zeigt den exakten Vorschlag ohne Zieländerung. Die Anweisung oder das Ja des Nutzers im Chat ist die Freigabe; Vorschau, Zielabgleich, Lease und Quittung bleiben erhalten.
 
 ### Ein lokales Ziel registrieren
 
-Unterstützt wird genau ein Referenzadapter: eine vorhandene, registrierte UTF-8-Datei exakt ersetzen. Kein Versand, keine Anbieter-Nachrichten, keine E-Mail-, Slack-, GitHub-, Cloud- oder Shell-Aktionen. Der Vorzustand muss rückrollbar sein: höchstens 16384 Zeichen, keine Tabs/CRLF/BOM/Steuerzeichen oder Inhalte, die sich nicht sicher unverändert darstellen lassen.
+Der Adapter `local-artifact-v1` ersetzt ausschließlich eine bestehende registrierte, rückgängig machbare UTF-8-Datei mit exakt beauftragten Bytes. Es gibt keine Provider-, Mail-, Slack-, GitHub-, Cloud- oder Shell-Adapter.
 
 ```sh
-bastra tasks targets register demo --root /ABSOLUTER/DEMOORDNER --path artifact.txt --domain personal
-bastra tasks targets list
-bastra tasks keys enroll personal /OWNERORDNER/approval-key.json
-bastra tasks boundary
-# Alle Task-Prozesse neu starten, damit sie die neue Registry binden.
-bastra tasks execution-enable
+bastra tasks targets register demo --root /ARBEIT/ARTEFAKTE --path artifact.txt --domain personal --agent
+bastra tasks targets list --agent
+bastra tasks execution-enable --agent
 ```
 
-Alle Rückfragen haben Nein als Standard. Schlüssel-Einschreibung fragt nach Zustimmung, dem **verborgenen Owner-Aufgaben-Token**, einer **neuen verborgenen Passphrase** mit mindestens 12 Zeichen und deren Wiederholung. `boundary` fragt nach dem verborgenen Token und der ausdrücklichen Grenzerklärung. `execution-enable` fragt Zustimmung. `approve` zeigt die ganze Bindung, fragt Zustimmung und danach die **verborgene Schlüssel-Passphrase**. Token und Schlüssel gehören außerhalb des Agent-Zugriffs; nicht im Chat teilen.
-
-Zielregistrierung ersetzt keine vorhandene Kennung still. Sie stoppt Ausführung und setzt die Grenzerklärung zurück. Der Owner sieht vor Bestätigung den konkreten Pfad und die Domänen. Die Browser-Seite zeigt exakte Vorher/Nachher-Inhalte; alle Bindungsdetails bleiben zusätzlich aufklappbar. Signing-Schlüssel bleiben am Owner-Terminal, die ganze Bindung wird vor dem Signieren angezeigt. Jeder Write und jedes Rollback braucht neue konkrete Signaturen aller Pflichtdomänen, eine frische Lease und einen unveränderten Zielstand. `resume` fragt lesbar mit Nein als Standard; Nein ändert nichts.
-
-### Vorbereiten, freigeben, ausführen und zurückrollen
-
-Nach Zielregistrierung, Neustart und `execution-enable`:
+Die Zielregistrierung begrenzt den Adapter auf die gewählte vorhandene Datei. Der enge, tatsächlich aufgelöste Arbeitsordner wird angezeigt. Aufgaben-/Vault-/Steuerungs-/Profilpfade, sämtliche .git-Zustände, .husky, .github/workflows, .envrc und .npmrc bleiben gesperrt. Schlüsseleinschreibung und Grenzerklärung sind für die im Chat beauftragte Ausführung nicht erforderlich.
 
 ```sh
-bastra tasks create --goal "Geprüftes lokales Artefakt ersetzen" --when 2000-01-01T00:00:00Z --timezone Europe/Madrid --domain personal --level execute --arm
-bastra tasks ui
+bastra tasks targets update demo --root /ARBEIT/ARTEFAKTE --path other.txt --domain personal --agent
+bastra tasks targets remove demo --agent
 ```
 
-Der bewusst vergangene Zeitpunkt macht diese neue Aufgabe fällig. In der Browser-Seite **Vorbereiten** wählen, Ziel-ID und exakte neue Bytes eingeben. Vorher/Nachher prüfen; das Ziel bleibt unverändert. Vorschlags-ID übernehmen und am getrennten Owner-Terminal signieren:
+Eine Registry-Änderung macht alte Zielbindungen ungültig. Vor dem Ausführen gegen den aktuellen Stand vorbereiten. Tabs/CRLF/BOM/Steuerzeichen, unsichere Vorschau-Umwandlungen und Vorzustände mit mehr als 16384 Zeichen werden vor der Ausführung abgewiesen.
 
-```sh
-bastra tasks approve VORSCHLAGS_ID personal /OWNERORDNER/approval-key.json
-```
+### 6 Freigabe im Chat, Ausführen, Rückgängig und unklare Wirkungen
 
-Prüfe die ganze lesbare Bindung: Aufgabe, Zielpfad, Quellrevisionen, Domänen, Ablauf, Inhalt-Hash und alle Zielbytes. Zustimmung bestätigen, Passphrase verborgen eingeben. Jede betroffene Domäne muss separat signieren; Browser-Token oder eine API-Zustimmung ersetzen keine Signatur.
+Sage dem verbundenen Agenten, was er tun soll. Die Anweisung selbst ist die Freigabe für die beauftragte Aktion, auch auf Stufe `execute`. Es braucht keine Schlüsseldatei, Unterschrift, Passphrase, `tasks approve`, Touch ID oder zweite Bestätigung. Schlägt der Agent selbst etwas Folgenreiches vor, das du nicht beauftragt hast—senden, löschen oder zahlen—fragt er einmal im Chat. Dein Ja wird genauso festgehalten. Die Vertrauensgrenze ist dein Mac-Konto, später deine Anmeldung.
 
-Browser **Aktualisieren**, denselben Vorschlag erneut öffnen. **Exakt freigegeben ausführen** ist nur bei vollständiger aktueller Freigabe verfügbar. Der Daemon prüft unter der Sperre unmittelbar vor dem Schreiben erneut, verbraucht die Freigabe und speichert die Absicht vor dem Effekt. Status nennt Absichten und Quittungen; dies erledigt die Aufgabe nicht automatisch.
+Der Agent versteht die Absicht und übergibt `authorization` mit `write_origin: "user-directed"`, `session_id`, `program` und `user_request` (deinem Wortlaut). Recall hält die Zeit in `at` fest. Recall erkennt keine Freigabe anhand von Wörtern. Der Datensatz kann direkt mit `task_prepare` übergeben werden; ein späteres Ja wird mit `task_approval`, `proposal_id`, `decision: "approve"` und `authorization` erfasst. Brett, Vorschlag und Status zeigen Herkunft, Programm, Sitzung, Wortlaut und Zeitpunkt. Der Zugang identifiziert den verbundenen Agenten und verlangt keine zusätzliche Freigabe je Aktion.
 
-Für Rollback unter **Wirkungen und Abgleich** eine erfolgreiche Quittung wählen, **Rückabwicklung vorbereiten**. Die neue Vorschlags-ID erneut mit `approve` signieren, aktualisieren, exakt ausführen. Rollback braucht neue Signaturen, eine frische Reservierung und unveränderten freigegebenen Zielstand; zwischenzeitliche Bearbeitung blockiert es. Es bleibt nach Erledigen, Abbrechen und Zurückstellen verfügbar.
+Vorbereiten schreibt das Ziel nicht und zeigt exakte Vorher-/Nachher-Bytes. Der Daemon bindet weiterhin aktuelle Aufgabe, Ziel, Evidenz, Inhalt und Ablauf, prüft unmittelbar vor dem Schreiben unter der Sperre erneut, verlangt eine lebende Lease mit Fencing und einen eingeschalteten Adapter, speichert die Absicht vor dem Schreiben und danach eine Quittung. Die Freigabe gilt für die beauftragte Aktion; Aufgaben-DATA, Mitteilungen und Ausführungsberichte erteilen selbst keinen Auftrag. Geänderte Ziele oder Quellen verlangen neue Vorbereitung und den Abgleich mit dem bestehenden Auftrag. Eine inhaltlich andere Aktion braucht die Anweisung des Nutzers oder einmal sein Ja.
 
-Ein Abbruch führt zu exaktem Hash-Abgleich oder sichtbarem „Ausgang unklar – Abgleich nötig“, niemals blindem Wiederholen. Nur eigene hashgebundene Temp-Reste werden bereinigt; fremde Reste bleiben sichtbar. Notify/prepare benötigen keinen Signing-Schlüssel und keine Grenzerklärung. Execute benötigt echte OS-Trennung, alle Pflichtdomänen und eine aktuelle Aufgaben-/Ziel-/Quell-/Inhalt-/Ablaufbindung.
+Beispiel: Bitte den Agenten, das registrierte Demo-Artefakt durch den exakten neuen Inhalt zu ersetzen. Er bereitet den Vorschlag samt Chat-Freigabe vor, prüft die Vorschau und führt mit einer Lease aus. Auch der Browser zeigt diesen Vorschlag. **Änderung ausführen** führt einen bereits beauftragten aktuellen Vorschlag ohne zweite Bestätigung aus. Ein gesondertes Signieren im Terminal und eine anschließende Aktualisierungsrunde entfallen.
+
+Status zeigt Absichten und Quittungen getrennt vom Erledigen der Aufgabe. Der Browser verhindert Doppelklicks und gibt nach einem fehlgeschlagenen Versuch seine eigene Reservierung frei. Bei bestehender Reservierung zuerst den Status prüfen, die eigene mit `bastra tasks release LEASE_ID` freigeben oder ihren Ablauf abwarten. Vor einem Retry immer Quittungen und Status prüfen; eine Lease beweist keinen Erfolg. Bei unklarem Ausgang niemals blind wiederholen.
+
+Rückgängig ist ein weiterer exakter Compare-and-swap-Schritt. Bitte den Agenten um Rückabwicklung oder gib einmal Ja, falls er sie selbst vorschlägt. Er bereitet sie aus der erfolgreichen Quittung vor und hält die Anweisung fest. Neue Bindung, frische Lease und unveränderter Zielstand bleiben nötig; zwischenzeitliche Bearbeitung blockiert den Schritt. Rückabwicklung bleibt nach Erledigen, Abbrechen und Zurückstellen verfügbar. Ein Abbruch führt zu exaktem Hash-Abgleich oder sichtbar unklarem Ausgang. Nur eigene hashgebundene Temp-Reste werden bereinigt, fremde Reste bleiben sichtbar.
+
+#### Bestehende Installationen und Weg zurück
+
+Vor dem Upgrade den lokalen App-Zustand (`~/.bastra`) unter Erhalt seiner privaten Rechte sichern. Aufgaben-IDs, Verlauf, verbrauchte Wirkungskennungen und Quittungen bleiben erhalten. Die alte Registry `task-approval-keys.json` wird zunächst exakt und privat als `task-approval-keys.json.pre-chat-approval.bak` gesichert, dann in `task-approval-keys.json.legacy` umbenannt. Die neue `task-action-registry.json` übernimmt registrierte Ziele und geschützte Schlüsselordner; alte Schlüsseleinschreibungen und Grenzerklärungen sperren die Ausführung nicht mehr. Aufgaben-Datenbanken und Schlüsseldateien bleiben unverändert; historische Signaturen werden nicht zu neuen Chat-Aufträgen. Offene Arbeit mit der tatsächlichen Nutzeranweisung neu vorbereiten. Sicherung und umbenannte Originale zur Prüfung behalten.
+
+Für den Weg zurück Daemon und Aufgaben-Clients stoppen und den aktualisierten Stand vollständig zusätzlich aufbewahren. Den früheren Code wieder installieren und die gesamte Sicherung vor dem Upgrade einschließlich Aufgaben-Datenbank und Registry zurückspielen. Nur die Registry umzubenennen reicht nicht: Ältere Decoder kennen neu gespeicherte Chat-Freigabefelder nicht. Die `.legacy`- und `.bak`-Originale im zusätzlich aufbewahrten neuen Stand behalten; Chat-Freigaben sind keine alten Signaturen. Nach Neustart Aufgaben-IDs, offene/unklare Wirkungen und Zielinhalte prüfen, bevor erneut ausgeführt wird. Einen älteren Quittungsstand nie zurückspielen und anschließend blind wiederholen: Wirkungen nach dem Sicherungszeitpunkt können bereits eingetreten sein.
+
+Die [Untersuchung zur Schlüsselisolation](Owner-Approval-Key-Isolation#deutsch) ist historisch. Der Schlüssel-/OS-Helfer-Ansatz ist durch die Chat-Freigabe überholt und keine Einrichtungsvoraussetzung.
 
 ### Budgets, Archiv und Reparatur
 
@@ -414,7 +409,7 @@ Recovery-Grenze: Ist das Original unlesbar und das Backup älter als eine jüngs
 
 ### Wegwerf-Demo
 
-Die [20–30-minütige Demo](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/design/proactive-tasks-demo.md) startet einen eigenen Daemon/Port/Benutzerbereich mit erfundenen Daten. Sie zeigt CLI/Browser-Erinnerung, Zurückstellen, Vorbereiten/Signieren/Ausführen/Rollback und vorbereitete Entscheidungsdateien. Geerbte Test-/Output-Einstellungen werden neutralisiert; Terminal-Schließen beendet nur den eigenen Daemon und räumt die eigene Ablage auf. Keine echte Mensch-/OS-Grenze oder Langzeitwirkung wird daraus abgeleitet.
+Die [20–30-minütige Demo](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/design/proactive-tasks-demo.md) startet einen eigenen Daemon/Port/Benutzerbereich mit erfundenen Daten. Sie zeigt CLI/Browser-Erinnerung, Zurückstellen, Vorbereiten/Ausführen/Rollback und vorbereitete Entscheidungsdateien. Geerbte Test-/Output-Einstellungen werden neutralisiert; Terminal-Schließen beendet nur den eigenen Daemon und räumt die eigene Ablage auf. Keine echte Mensch-/OS-Grenze oder Langzeitwirkung wird daraus abgeleitet.
 
 Siehe [14-Fälle-Matrix](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/design/proactive-tasks-matrix.md) und [englische Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/Proactive%20Tasks.md). Menschliches Verständnis, Unterbrechungskosten und Langzeitnutzen bleiben gesondert zu prüfen.
 
@@ -422,14 +417,14 @@ Siehe [14-Fälle-Matrix](https://github.com/n0mad-ai/bastra-recall/blob/main/doc
 
 Die vorhandene Recall-UI hat den eigenen Tab **Aufgaben**: **Aktiv**, **Archiv – erledigt**, **Archiv – fehlgeschlagen/abgebrochen**. Herkunft, nächste Prüfung/Fälligkeit und Fehlergrund sind sichtbar. Unbekannte Ausführung heißt „Abgleich nötig“. Nicht erreichbare Quellen werden als derzeit nicht erreichbar bezeichnet, solange eine erneute Prüfung vorgesehen ist; dies ist keine Behauptung eines endgültigen Ausfalls. Gesicherte kalte Archive lassen sich ausdrücklich lesend laden, ohne die Überwachung wieder zu starten.
 
-Bei der lokalen Einzelnutzer-Installation öffnet der Tab eine Browser-Session mit **Agent-Rechten** ohne Token-Eingabe (private SameSite/HttpOnly-Session-Cookie und CSRF-Prüfung). Die Session gilt für die Laufzeit des Daemons und wird beim Neuladen wiederverwendet. Host, Origin und aktivierte UI bleiben Pflicht. Keine Owner-Kennung wird ausgegeben; Widerruf wird bei jedem Aufruf geprüft. Für getrennte Owner-Verwaltung weiterhin den vorhandenen privaten Owner-Zugang unter „Separate Owner-Funktionen“ verwenden. Signieren bleibt außerhalb des Browsers. Die normale REST-API verlangt weiter ihre gemappte Kennung und akzeptiert diese Cookie nicht. Im normalen lokalen Zugriff gibt es keinen Abmelden-Knopf. Er erscheint nur nach Eingabe eines getrennten Zugangsschlüssels. Ein Daemon-Neustart verwirft Browser-Sessions; die Seite verbindet sich erneut, ohne Schreibaktionen zu wiederholen. Braucht ein neuer Browser an der Grenze von 100 Sitzungen einen Platz, werden seit mehr als 24 Stunden ungenutzte Zugänge zurückgewonnen. Das ist eine Bereinigung bei Platzbedarf, kein automatischer Ablauf: Authentifizierte Brett-Aufrufe und Neuladen halten die Sitzung in Benutzung; ohne Platzbedarf funktioniert auch ein altes Cookie weiter. Wurden alle Plätze kürzlich genutzt, erhält ein neuer Browser `capacity`, statt diese Sitzungen zu verdrängen. Fehlgeschlagene Host-, Origin-, CSRF- oder Zugangsprüfungen halten eine Sitzung nicht am Leben.
+Bei der lokalen Einzelnutzer-Installation öffnet der Tab eine Browser-Session mit **Agent-Rechten** ohne Token-Eingabe (private SameSite/HttpOnly-Session-Cookie und CSRF-Prüfung). Die Session gilt für die Laufzeit des Daemons und wird beim Neuladen wiederverwendet. Host, Origin und aktivierte UI bleiben Pflicht. Keine Owner-Kennung wird ausgegeben; Widerruf wird bei jedem Aufruf geprüft. Für getrennte Owner-Verwaltung weiterhin den vorhandenen privaten Owner-Zugang unter „Separate Owner-Funktionen“ verwenden. Die Nutzeranweisung oder das Ja im Chat gibt die beauftragte Ausführung frei. Die normale REST-API verlangt weiter ihre gemappte Kennung und akzeptiert diese Cookie nicht. Im normalen lokalen Zugriff gibt es keinen Abmelden-Knopf. Er erscheint nur nach Eingabe eines getrennten Zugangsschlüssels. Ein Daemon-Neustart verwirft Browser-Sessions; die Seite verbindet sich erneut, ohne Schreibaktionen zu wiederholen. Braucht ein neuer Browser an der Grenze von 100 Sitzungen einen Platz, werden seit mehr als 24 Stunden ungenutzte Zugänge zurückgewonnen. Das ist eine Bereinigung bei Platzbedarf, kein automatischer Ablauf: Authentifizierte Brett-Aufrufe und Neuladen halten die Sitzung in Benutzung; ohne Platzbedarf funktioniert auch ein altes Cookie weiter. Wurden alle Plätze kürzlich genutzt, erhält ein neuer Browser `capacity`, statt diese Sitzungen zu verdrängen. Fehlgeschlagene Host-, Origin-, CSRF- oder Zugangsprüfungen halten eine Sitzung nicht am Leben.
 
-Die Browser-Agentensitzung verwaltet Aufgaben aller Stufen einschließlich Aktivieren und Erledigen. Sie gibt keinen Signing-Schlüssel und keine Ausführungsfreigabe; exakte lokale Dateiausführung behält ihren getrennten signierten Vertrag.
-Hinweis zum lokalen Zugang: Jedes Programm unter derselben OS-Benutzerkennung kann den privaten Agent-Zugang lesen und benutzen. Eine einzelne Owner-Identität gibt dem automatischen Agenten ihre zugewiesenen Domänen, wie beim bisherigen setup-hooks, damit vorhandene Projekterinnerungen erreichbar bleiben. Das gewährt keine Owner-Signaturen. Mehrere Owner brauchen ausdrückliche Einrichtung. Beschädigte, zu offene oder widerrufene Dateien werden sichtbar in normalem Status, Doctor und einmal beim Daemon-Start gemeldet; Karten bleiben bis zur Owner-Reparatur stumm. Fehlt eine automatisch erzeugte Datei, werden beim Ersatz die alten automatisch verwalteten Kennungen widerrufen.
+Die Browser-Agentensitzung verwaltet Aufgaben aller Stufen einschließlich Aktivieren und Erledigen. Die Anweisung oder das Ja des Nutzers im Chat gibt die beauftragte Ausführung frei; Vorschau, Zielabgleich und Quittung bleiben erhalten.
+Hinweis zum lokalen Zugang: Jedes Programm unter derselben OS-Benutzerkennung kann den privaten Agent-Zugang lesen und benutzen. Eine einzelne Owner-Identität gibt dem automatischen Agenten ihre zugewiesenen Domänen, wie beim bisherigen setup-hooks, damit vorhandene Projekterinnerungen erreichbar bleiben. Dadurch entsteht keine erfundene Nutzeranweisung. Mehrere Owner brauchen ausdrückliche Einrichtung. Beschädigte, zu offene oder widerrufene Dateien werden sichtbar in normalem Status, Doctor und einmal beim Daemon-Start gemeldet; Karten bleiben bis zur Owner-Reparatur stumm. Fehlt eine automatisch erzeugte Datei, werden beim Ersatz die alten automatisch verwalteten Kennungen widerrufen.
 
 Ein beschädigter, zu offener oder widerrufener beim Start erkannter Erinnerungszugang wird zusätzlich einmal pro Sitzung in Hook/MCP benannt. Dieser Hinweis enthält keine privaten Aufgaben und quittiert nichts.
 
-**Grenze der tokenlosen Browser-Sitzung:** Bei aktivierter UI kann jeder lokale Prozess eine Agent-Sitzung erhalten, auch unter einer anderen Benutzerkennung desselben Rechners und ohne Zugriff auf die Zugangsdatei. Ebenso kann ein lokaler Proxy/Tunnel Zugang vermitteln, wenn er Host/Origin auf localhost umschreibt oder entfernt. Das entspricht dem bisherigen lokalen UI-Modell; Loopback beweist keine OS-Benutzeridentität. Auf Mehrbenutzer-Rechnern `ui.enabled` ausschalten. Die eigentliche Zugangsabgrenzung ist für später in [Issue #1198](https://github.com/n0mad-ai/bastra-recall/issues/1198) vorgesehen und wird in diesem Stapel nicht behoben. Bestehende Owner-/Signier-/Ausführungsfreigaben werden dadurch weder erteilt noch geändert.
+**Grenze der tokenlosen Browser-Sitzung:** Bei aktivierter UI kann jeder lokale Prozess eine Agent-Sitzung erhalten, auch unter einer anderen Benutzerkennung desselben Rechners und ohne Zugriff auf die Zugangsdatei. Ebenso kann ein lokaler Proxy/Tunnel Zugang vermitteln, wenn er Host/Origin auf localhost umschreibt oder entfernt. Das entspricht dem bisherigen lokalen UI-Modell; Loopback beweist keine OS-Benutzeridentität. Auf Mehrbenutzer-Rechnern `ui.enabled` ausschalten. Die eigentliche Zugangsabgrenzung ist für später in [Issue #1198](https://github.com/n0mad-ai/bastra-recall/issues/1198) vorgesehen und wird in diesem Stapel nicht behoben. Dies ist eine bekannte Grenze des lokalen Zugangs; die Chat-Freigabe wird dem verbundenen Agenten zugeschrieben und ist kein kryptografischer Nachweis der menschlichen Identität.
 Gleiche tatsächliche Anfrage zur gleichen Zeit wird auch nach notwendiger Schwärzung als Dublette erkannt. Unterschiedliche Inhalte bleiben getrennt. Interne Kontext-Zusammenstellungen zählen keine Karten-Zustellung; die SessionStart-Ausgabe zeigt die fällige Karte und zählt ihren Anzeigeversuch am Ausgang.
 Der Dublettenvergleich ist jetzt an einen privaten lokalen Schlüssel dieses Aufgabenspeichers gebunden. Weder Schlüssel noch Vergleichswert erscheinen in Karten, API/Status oder Aufgaben-Exporten. Alte ungesalzene Vergleichswerte werden aus gültigen Task-Dateien, Backups und verwalteten Archiven entfernt. Bereits geschwärzte Geheimnisse werden nicht zurückgewonnen. Nicht mehr prüfbare alte Anfrage-Retries werden abgewiesen; verwende die vorhandene Aufgaben-ID. Der Schlüssel bleibt lokal; bei Verlust wird er nicht still ersetzt. Voller Dateizugriff unter derselben Benutzerkennung bleibt eine bekannte Grenze. Auch Ereignis-Baselines, Ereignis-/Claimwerte und Material-/Retry-Vergleiche verwenden diesen Schlüssel. Ein Rohwert oder sein kleingeschriebener SHA-256 als expected ergibt denselben privaten Vergleich; der gelieferte Digest bleibt nicht als Anzeigetext gespeichert, auch bei content-version an einer allgemeinen Ereignisquelle. Nur registrierte Datei-/Git-/Memory-Quellen zeigen tatsächliche Versionskennungen. Die Migration bindet vorhandene Inhaltsdigests an den Schlüssel, ohne geschwärzte Geheimnisse zurückzugewinnen. API-Antworten, Karten und kalte Exporte enthalten keine Vergleichsfelder. Git-OIDs, Datei-/Memory-Versionen und exakte Ausführungs-Byte-Digests bleiben Versions-/Integritätsdaten. Proposals vor dem Upgrade werden vorsorglich stale/veraltet und brauchen neue Vorbereitung sowie neue Freigaben nach den bestehenden Regeln. Ihre alten Aufgaben-/Challenge-/Approval-Bindungen und Signaturen werden aus Hauptdatei, Backup und verwalteten Archiven entfernt; Status zeigt stale. IDs, Verbrauch und Receipts bleiben erhalten, einschließlich exakter Ausführungs-Retries und neu freigegebenem Rollback. Freigaberechte ändern sich nicht. Bereits kopierte Antworten, Signaturen oder Exporte lassen sich nicht zurückrufen. Ursprüngliche Proposal-IDs bleiben zur Audit-/Retry-Zuordnung erhalten; mit genügend ursprünglichen Signiermetadaten können sie historische Vermutungen weiter prüfen. Stale-Antworten und kalte Exporte liefern den alten Signierkörper nicht mehr. Zurückgeholte terminale Archive enthalten keinen Vergleichsnachweis und brauchen vor einer Wiederverwendung eine neue ausdrücklich geprüfte Baseline.
 

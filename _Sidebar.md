@@ -17,7 +17,7 @@
 - [[Updating]]
 - [[Proxy Authentication]]
 - [[Local Account Boundary]]
-- [[Owner Approval Key Isolation]]
+- [Historical approval-key investigation](Owner-Approval-Key-Isolation)
 - [[Statusline]]
 - [[Rulebook]]
 - [[Product Docs]]
@@ -48,7 +48,7 @@
 ## Deutsch — 1.1.8
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
-- [Aufgaben: Serien, Archivlöschung und Mitteilungen](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
+- [Aufgaben: Ausführen mit Freigabe im Chat](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
 - [Meldung im aktiven Chat: Einrichtung](https://github.com/n0mad-ai/bastra-recall/wiki/Active-Chat-Notifications#deutsch)
 - [Lokale Aufgaben-Zustandsadapter](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-State-Adapters#deutsch)
 - [Lokale Aufgaben-App-Schnittstelle](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-App-API)
@@ -62,7 +62,7 @@
 - [Aktualisieren](https://github.com/n0mad-ai/bastra-recall/wiki/Updating)
 - [Proxy-Anmeldung](https://github.com/n0mad-ai/bastra-recall/wiki/Proxy-Authentication)
 - [Lokale Kontogrenze](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Account-Boundary#deutsch)
-- [Freigabeschlüssel: Grenzen und Umsetzungsstopp](https://github.com/n0mad-ai/bastra-recall/wiki/Owner-Approval-Key-Isolation#deutsch)
+- [Freigabeschlüssel: historische Untersuchung](https://github.com/n0mad-ai/bastra-recall/wiki/Owner-Approval-Key-Isolation#deutsch)
 - [Statusleiste und Panels](https://github.com/n0mad-ai/bastra-recall/wiki/Statusline)
 - [Regelbuch](https://github.com/n0mad-ai/bastra-recall/wiki/Rulebook)
 - [Produktanleitungen](https://github.com/n0mad-ai/bastra-recall/wiki/Product-Docs)
