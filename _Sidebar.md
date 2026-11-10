@@ -44,7 +44,7 @@
 ## Deutsch — 1.1.8
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
-- [Aufgaben: Serien, Ablauf und Mitteilungen (Opt-in)](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
+- [Aufgaben: Serien, Archivlöschung und Mitteilungen (Opt-in)](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
 - [Lokale Aufgaben-App-Schnittstelle](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-App-API)
 - [Systemvoraussetzungen](https://github.com/n0mad-ai/bastra-recall/wiki/System-Requirements)
 - [Claude Desktop](https://github.com/n0mad-ai/bastra-recall/wiki/Claude-Desktop)

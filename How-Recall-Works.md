@@ -6,6 +6,10 @@ Since 1.1.1, a retrieved replacement inherits its predecessor’s relevance and 
 
 Bastra Recall searches for memories that may help with the current task. It first returns short candidates; the assistant loads the full text of the ones it needs. A search result is a starting point for checking relevance, not proof that the memory answers the question.
 
+### First-use onboarding
+
+During a concrete user task, onboarding questions, offers and reminders wait for a later turn without active work. Deferral leaves onboarding pending. Without active work, first-use onboarding still starts immediately. These are assistant instructions; delivery telemetry does not certify that every host follows them.
+
 ### From question to context
 
 1. Keyword search matches the question against memory titles, summaries, tags, triggers and bodies.
@@ -67,3 +71,7 @@ Seit 1.0.1 ist das Dense-Fusionsgewicht standardmäßig `1.5` (`score_version: r
 Kompakte Treffer verhindern, dass jede vollständige Notiz direkt in der Unterhaltung landet. Das verkleinert die Suchantwort; es verspricht keine bestimmte Token-Ersparnis für die gesamte Sitzung. `verbosity: "full"` ergänzt Diagnosedetails. Soweit verfügbar, begrenzt `max_tokens` die geschätzte Größe einer einzelnen Abrufantwort; das globale Sitzungsbudget ist eine separate Funktion und wird derzeit im Shadow-Modus gemessen.
 
 Der Dienst speichert Suchergebnisse zwischen und kann bei nicht verfügbarer semantischer Suche auf Stichwörter zurückfallen. Laufzeiten hängen von Vault, Anfrage, Modell und Aufwärmzustand ab. Genaue Details zu Ranking, Cache und Lebenszyklus stehen in der gepflegten [Architekturreferenz](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/architecture.md#search-and-recall) und den [Tool-Definitionen](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts).
+
+### Ersteinführung
+
+Bei einer konkreten Nutzeraufgabe warten Einführungsfragen, Angebote und Hinweise bis zu einem späteren Gesprächsschritt ohne laufende Aufgabe. Die Einführung bleibt dabei offen. Ohne laufende Aufgabe beginnt die Ersteinführung weiterhin sofort. Das sind Anweisungen an den Assistenten; die Zustellungsdaten belegen nicht die Befolgung durch jeden Host.
