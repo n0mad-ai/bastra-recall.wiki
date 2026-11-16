@@ -26,7 +26,7 @@ After the user asks to restore the proposal, call the same tool with `decision:"
 
 Since 1.1.0 recognizable credentials are redacted before relay storage/delivery and legacy rows on ordinary writes; files use 0600. Vault duplicate comparisons still see original quotes. Busy hook reads skip immediately; Stop writes defer contention to daemon background work. Existing unreadable or non-array relay files are preserved with a text-free warning; only a missing file starts an empty relay. Redaction is heuristic; see [[Secret Redaction]] and [[Privacy]]. The quote reaches the assistant and its cloud provider when applicable.
 
-On current main, relay records use the [[Local App Database]]. Migration-time `.pre-db` originals and database backups are retained for rollback; clearing live relay records does not erase those recovery artifacts.
+Since 1.2.0, relay records use the [[Local App Database]]. Migration-time `.pre-db` originals and database backups are retained for rollback; clearing live relay records does not erase those recovery artifacts.
 
 ## Deutsch
 
@@ -52,4 +52,4 @@ Auf Wunsch des Nutzers stellt dasselbe Werkzeug mit `decision:"reset"` und `writ
 
 Seit 1.1.0 werden erkennbare Zugangsdaten vor Relay-Speicherung/Lieferung und bei gewöhnlichen Schreibvorgängen in alten Zeilen geschwärzt; Dateien haben 0600. Vault-Dublettenvergleiche sehen weiterhin Originalzitate. Beschäftigte Hook-Lesungen überspringen sofort; Stop-Schreibvorgänge überlassen Lock-Konflikte dem Daemon-Hintergrund. Vorhandene unlesbare Relay-Dateien oder Nicht-Array-Inhalte bleiben mit einer textfreien Warnung erhalten; nur eine fehlende Datei startet einen leeren Relay. Schwärzung ist heuristisch; siehe [[Secret Redaction]] und [[Privacy]]. Das Zitat erreicht den Assistenten und gegebenenfalls dessen Cloud-Anbieter.
 
-Auf dem aktuellen main liegen Relay-Datensätze in der [[lokalen App-Datenbank|Local App Database]]. Originale vom Umzug (`.pre-db`) und Datenbanksicherungen bleiben für den Rückweg erhalten; Leeren aktueller Relay-Datensätze entfernt diese Wiederherstellungsdateien nicht.
+Seit 1.2.0 liegen Relay-Datensätze in der [[lokalen App-Datenbank|Local App Database]]. Originale vom Umzug (`.pre-db`) und Datenbanksicherungen bleiben für den Rückweg erhalten; Leeren aktueller Relay-Datensätze entfernt diese Wiederherstellungsdateien nicht.

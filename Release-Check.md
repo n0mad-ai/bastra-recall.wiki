@@ -6,7 +6,7 @@
 
 For the installed version, run `bastra` or `bastra doctor`; `/health` reports the running daemon version. After an update, the installed package and a still-running daemon can differ. `bastra update --staged` intentionally waits for the next daemon restart. [[Updating]] explains manual and automatic updates.
 
-The current stable release is **1.1.8** (31 October 2026). The [latest GitHub release](https://github.com/n0mad-ai/bastra-recall/releases/latest) identifies what is currently public. Read the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for changes and the [README support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for tested host limits. Source `main` can contain unreleased work.
+The current stable release is **1.2.0**. The [latest GitHub release](https://github.com/n0mad-ai/bastra-recall/releases/latest) identifies what is currently public. Read the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md) for changes and the [README support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for the tested clients and their limits. Source `main` can contain unreleased work.
 
 ### What publication verifies
 
@@ -18,7 +18,7 @@ For the maintainer checklist, see [RELEASING.md](https://github.com/n0mad-ai/bas
 
 Die installierte Version zeigt `bastra` oder `bastra doctor`; `/health` nennt die laufende Daemon-Version. Nach einem Update können installiertes Paket und noch laufender Daemon voneinander abweichen. `bastra update --staged` wartet absichtlich auf den nächsten Daemon-Neustart. [[Updating]] erklärt manuelle und automatische Updates.
 
-Der aktuelle stabile Release ist **1.1.8** (31. Oktober 2026). Der [aktuelle GitHub-Release](https://github.com/n0mad-ai/bastra-recall/releases/latest) zeigt, was bereits öffentlich ist. Änderungen stehen im [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md), getestete Host-Grenzen in der [README-Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen). Quellcode auf `main` kann unveröffentlichte Arbeit enthalten.
+Der aktuelle stabile Release ist **1.2.0**. Der [aktuelle GitHub-Release](https://github.com/n0mad-ai/bastra-recall/releases/latest) zeigt, was bereits öffentlich ist. Änderungen stehen im [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md), getestete Host-Grenzen in der [README-Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen). Quellcode auf `main` kann unveröffentlichte Arbeit enthalten.
 
 ### Was die Veröffentlichung prüft
 

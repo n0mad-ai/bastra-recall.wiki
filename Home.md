@@ -4,16 +4,15 @@
 
 ## English
 
-Prepared main for v1.2.0 supports due-task messages in the chat you last used: Claude Code after receiving consent, or a Codex CLI terminal started with `bastra codex` on macOS/Linux. Both share the same activity window and delivery claim. [[Setup and limits|Active-Chat-Notifications]].
+**Version 1.2.0** adds tasks and reminders that are on for everyone, agents' final reports in Recall, and the rebuilt [[web UI|Web UI]] (UI v2, on by default on macOS). Tasks arise in conversation, your instruction in chat is the approval, due tasks can show up as Mac notifications and in the chat you last used. Local state moves once into the [[Local App Database]]; memories stay Markdown. Node 22.22 to 26 are supported. Updating from 1.1.8 with an `npm install -g bastra-recall` install needs one extra step; see [[Updating]]. All changes: [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
-
-Version 1.1.8 adds the vault-backed [[rulebook|Rulebook]], bounded convention checks on supported hook hosts, remote MCP with OAuth, Windows setup improvements and English status panels. Reliability targets remain unmeasured; see the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 are supported. Published v1.1.8 keeps the [[opt-in task preview|Proactive Tasks]]. Prepared main for v1.2.0 enables tasks by default for new and existing installations, preserving explicit opt-outs.
+**Tested clients:** Claude Code (CLI), Codex (CLI), Claude Desktop, ChatGPT (web and phone app, over remote MCP) and the ChatGPT desktop app with Codex. Other MCP clients may work but are not tested; they are added once they are tested. **Platforms:** macOS is supported. On Linux the test suite runs in CI, but real use is not yet properly tested; that follows. Windows is an experimental preparation and not part of 1.2.0.
 
 **Less repeating yourself. One shared memory for your AI tools.**
 
 Bastra Recall keeps preferences, decisions and lessons in readable Markdown files on your computer. Connected assistants can retrieve that context in later sessions; supported integrations also help them save and recall during normal work.
 
-**Version 1.1.8 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.2.0 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Start here
 
@@ -22,24 +21,25 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | Check your computer and search options | [[System Requirements]] |
 | Connect Claude Desktop | [[Claude Desktop]] |
 | Connect Codex or ChatGPT Desktop | [Codex guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md) |
-| Use Recall from ChatGPT web or the iPhone app | [Remote access guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) |
+| Use Recall from ChatGPT on the web or the phone app | [Remote access guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) |
 | Check authentication behind a local proxy | [[Proxy Authentication]] |
 | Understand the macOS account boundary | [[Local Account Boundary]] |
 | Read the historical approval-key investigation | [[Owner Approval Key Isolation]] |
 | Bring in existing memories | [[Importing Memories]] |
-| Browse, search and care for memories | [[Vault Map]] |
+| Use the web UI: dashboard, vault views, memory browser, agent window | [[Web UI]] |
 | Understand what stays local | [[Privacy]] |
 | Update or remove registrations | [[Updating]] |
 | See activity in Claude Code and Codex | [[Statusline]] |
 | Receive saved rules, confirm chat proposals and review lasting guidance | [[Rulebook]] |
 | Manage tasks and execution authorized in chat | [[Proactive Tasks]] |
+| Read your agents' final reports | [Task reports](Proactive-Tasks#task-reports) |
 | Receive due tasks in the active Claude Code or attached Codex CLI chat | [[Active Chat Notifications]] |
 | Watch local project, worktree, task-phase and metadata state | [[Local Task State Adapters]] |
 | Integrate a local task app | [[Local Task App API]] |
 | Maintain user guides for your projects | [[Product Docs]] |
 | Use community recipes | [[Bastra Commons]] |
 | Check setup and configuration | [[Doctor]] |
-| Configure Recall, v22 environment options and login registration | [[Settings]] |
+| Configure Recall, environment options, personality and login registration | [[Settings]] |
 | Understand local state and rollback | [[Local App Database]] |
 | Review unsaved local context | [[Local Drafts]] |
 | Control pending suggestions | [[Pending Relay]] |
@@ -65,36 +65,37 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 ## Deutsch
 
-Vorbereitetes main für v1.2.0 unterstützt Aufgabenmeldungen im zuletzt selbst benutzten Chat: Claude Code nach Empfangszustimmung oder ein mit `bastra codex` gestartetes Codex-CLI-Terminal auf macOS/Linux. Beide teilen dieselbe Aktivitätsgrenze und einen Zustellversuch. [Einrichtung und Grenzen](Active-Chat-Notifications#deutsch).
+**Version 1.2.0** bringt Aufgaben und Erinnerungen, die für alle an sind, Abschlussberichte der Agenten in Recall und die neu gebaute [Weboberfläche](Web-UI#deutsch) (UI v2, unter macOS standardmäßig an). Aufgaben entstehen im Gespräch, deine Anweisung im Chat ist die Freigabe, fällige Aufgaben können als Mac-Mitteilung und im zuletzt benutzten Chat erscheinen. Lokaler Zustand zieht einmalig in die [lokale App-Datenbank](Local-App-Database#deutsch) um; Memories bleiben Markdown. Unterstützt werden Node 22.22 bis 26. Wer von 1.1.8 kommt und mit `npm install -g bastra-recall` installiert hat, braucht beim Update einen zusätzlichen Schritt; siehe [Aktualisieren](Updating#deutsch). Alle Änderungen: [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
-Version 1.1.8 ergänzt das [[Regelbuch|Rulebook]] aus dem Vault, begrenzte Konventionsprüfungen auf unterstützten Hook-Hosts, Remote-MCP mit OAuth, verbesserte Windows-Einrichtung und englische Status-Panels. Zuverlässigkeitsziele sind weiterhin ungemessen; siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md). Node 22–26 werden unterstützt. Die veröffentlichte v1.1.8 bleibt bei der [[Opt-in-Aufgabenvorschau|Proactive Tasks]]. Auf dem vorbereiteten main für v1.2.0 sind Aufgaben bei neuen und bestehenden Installationen standardmäßig an; ausdrückliche Abschaltungen bleiben erhalten.
+**Getestete Clients:** Claude Code (CLI), Codex (CLI), Claude Desktop, ChatGPT (Web und Handy-App, über Remote-MCP) und die ChatGPT-Desktop-App mit Codex. Andere MCP-Clients können funktionieren, sind aber nicht getestet; sie werden aufgenommen, sobald sie getestet sind. **Plattformen:** macOS wird unterstützt. Unter Linux läuft die Testsuite in der CI, im echten Einsatz ist es aber noch nicht richtig getestet; das wird nachgeholt. Windows ist eine experimentelle Vorbereitung und nicht Teil von 1.2.0.
 
 **Weniger wiederholen. Ein gemeinsames Gedächtnis für deine KI-Tools.**
 
 Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Markdown-Dateien auf deinem Rechner. Verbundene Assistenten können diesen Kontext in späteren Sitzungen abrufen; unterstützte Integrationen helfen außerdem beim Speichern und Erinnern während der Arbeit.
 
-**Version 1.1.8 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.2.0 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Hier anfangen
 
 | Du möchtest… | Anleitung |
 |---|---|
-| Recall, v22-Umgebungsoptionen und Login-Registrierung einstellen | [[Einstellungen|Settings]] |
-| Lokalen Zustand und Rückweg verstehen | [[Lokale App-Datenbank|Local App Database]] |
+| Recall, Umgebungsoptionen, Persönlichkeit und Login-Registrierung einstellen | [Einstellungen](Settings#deutsch) |
+| Lokalen Zustand und Rückweg verstehen | [Lokale App-Datenbank](Local-App-Database#deutsch) |
 | Rechner und Suchoptionen prüfen | [[System Requirements]] |
 | Claude Desktop verbinden | [[Claude Desktop]] |
 | Codex oder ChatGPT Desktop verbinden | [Codex-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md) |
-| Recall aus ChatGPT im Web oder in der iPhone-App nutzen | [Fernzugriff-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) (Englisch) |
+| Recall aus ChatGPT im Web oder in der Handy-App nutzen | [Fernzugriff-Anleitung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md) (Englisch) |
 | Anmeldung hinter einem lokalen Proxy prüfen | [[Proxy Authentication]] |
 | Die macOS-Kontogrenze verstehen | [[Local Account Boundary]] |
 | Historische Untersuchung der Freigabeschlüssel lesen | [[Owner Approval Key Isolation]] |
 | Vorhandene Erinnerungen übernehmen | [[Importing Memories]] |
-| Erinnerungen durchsuchen und pflegen | [[Vault Map]] |
+| Die Weboberfläche nutzen: Dashboard, Vault-Ansichten, Memory-Browser, Agentenfenster | [Weboberfläche](Web-UI#deutsch) |
 | Verstehen, was lokal bleibt | [[Privacy]] |
 | Aktualisieren oder Registrierungen entfernen | [[Updating]] |
 | Aktivität in Claude Code und Codex sehen | [[Statusline]] |
 | Gespeicherte Regeln empfangen, Chat-Vorschläge bestätigen und dauerhafte Vorgaben prüfen | [[Rulebook]] |
-| Aufgaben und im Chat beauftragte Ausführung nutzen | [[Proactive Tasks]] |
+| Aufgaben und im Chat beauftragte Ausführung nutzen | [Proaktive Aufgaben](Proactive-Tasks#deutsch) |
+| Abschlussberichte deiner Agenten lesen | [Aufgabenberichte](Proactive-Tasks#aufgabenberichte) |
 | Fällige Aufgaben im aktiven Claude-Code- oder angebundenen Codex-CLI-Chat empfangen | [Einrichtung und Grenzen](Active-Chat-Notifications#deutsch) |
 | Lokale Projekt-, Worktree-, Aufgabenphasen- und Metadatenzustände beobachten | [[Local Task State Adapters]] |
 | Eine lokale Aufgaben-App anbinden | [[Lokale Aufgaben-App-Schnittstelle|Local Task App API]] |

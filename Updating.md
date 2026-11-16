@@ -1,13 +1,29 @@
-# Updating & Settings
+# Updating / Aktualisieren
 
-> How bastra-recall detects new releases, how to update, and the opt-in auto-update.
-> Wie bastra-recall neue Releases erkennt, wie man aktualisiert, und das Opt-in-Auto-Update.
+> How Bastra Recall detects new releases, how to update, and the opt-in auto-update.
+> Wie Bastra Recall neue Releases erkennt, wie man aktualisiert, und das Opt-in-Auto-Update.
 
----
+[English](#english) · [Deutsch](#deutsch)
 
-## 🇬🇧 English
+## English
 
-For 1.1.8, rerun `bastra install claude-code` or `bastra install codex` after updating to register the new gate/fork hooks; review and trust Codex hooks as described in the Codex guide. Ensure the daemon is restarted after the upgrade (`bastra update` re-registers clients and restarts it). Older code-graph manifests rebuild once. Your statusline refresh interval is preserved. Proactive tasks are off by default until v1.2.0; see [[Proactive Tasks]] before opting in.
+### Updating to 1.2.0
+
+1. Check Node: `node --version` must show **22.22 or newer** (supported: 22.22 to 26). Update Node first if needed.
+2. Run `bastra update`. It installs the new version, registers the hooks for Claude Code and Codex itself and restarts the background service. You do not need to run `bastra install claude-code` or `bastra install codex` again.
+3. Restart your AI clients.
+4. If you keep local patches (`bastra patches`): run `bastra patches status`. 1.2.0 reformats the source code once, so a patch can conflict; recreate it on the new code.
+
+**Installed with `npm install -g bastra-recall` and coming from 1.1.8 or older?** The update is run by the version you have, and up to 1.1.8 it tried the wrong npm package. `bastra update` and the automatic update then stop with an error and change nothing. Update once by hand, then let the new version finish:
+
+```bash
+npm install -g bastra-recall@latest
+bastra update
+```
+
+The second command already runs 1.2.0 and does the re-registration and restart. From 1.2.0 on, `bastra update` handles this install itself. Homebrew installs (including the macOS installer) and `npm install -g @bastra-recall/daemon` installs just run `bastra update`.
+
+What changes with 1.2.0: [[Proactive Tasks]] are on by default (an explicit earlier opt-out stays), local state moves once into the [[Local App Database]], and the [[Web UI]] is the new UI v2 (on macOS on by default, on Linux off until you switch it on). See the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
 ### TL;DR
 
@@ -23,7 +39,7 @@ Running `bastra` with **no arguments** prints a one-shot status panel:
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  1.1.8  ✓ up to date
+  version  1.2.0  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories
@@ -32,7 +48,7 @@ Running `bastra` with **no arguments** prints a one-shot status panel:
   bastra config set update.mode …   notify | auto | off
 ```
 
-It probes the local daemon's `/health` for the live version, vault size and update status. If the daemon isn't running, it falls back to the installed package version and says so. For browsing, search and memory care, open the included local [[Vault Map]] with `bastra map`. The native Mac app is a separate project in development.
+It probes the local daemon's `/health` for the live version, vault size and update status. If the daemon isn't running, it falls back to the installed package version and says so. For browsing, search, tasks and memory care, open the local [[Web UI]] with `bastra map`. The native Mac app is a separate project in development.
 
 ### Update detection
 
@@ -46,7 +62,7 @@ The GitHub call is unauthenticated and fail-tolerant — offline or rate-limited
 
 ### `update.mode` — three modes
 
-Stored in `~/.bastra/cli-settings.json` (separate from the Mac app's `config.json`). Default: `notify`.
+Stored in the local settings (since 1.2.0 in the [[Local App Database]]; before that `~/.bastra/cli-settings.json`), separate from the Mac app's `config.json`. Default: `notify`. The [[Settings]] page shows it in the General group.
 
 | Mode | Behaviour |
 |---|---|
@@ -75,7 +91,16 @@ This is deliberately conservative: updates are never forced onto a running daemo
 
 ### `bastra update` — manual
 
-`bastra update` detects how bastra was installed (Homebrew / npm-global / source checkout) and runs the matching update, re-registers every surface (idempotent), and restarts the daemon:
+`bastra update` updates Bastra Recall the way you installed it, then registers it again with your AI clients (idempotent) and restarts the background service:
+
+| Installed with | What `bastra update` runs |
+|---|---|
+| The macOS installer or `curl … \| bash` (both use Homebrew), or `brew install` | `brew upgrade bastra-recall` |
+| `npm install -g bastra-recall` (the README's npm install) | `npm install -g bastra-recall@latest` |
+| `npm install -g @bastra-recall/daemon` | `npm install -g @bastra-recall/daemon@latest` |
+| A source checkout | nothing — run `git pull && npm ci && npm run build:deploy` yourself first; `bastra update` then checks the build and re-registers |
+
+It tells the two npm packages apart by where it runs from. If it cannot tell (for example when started with `npx`) and npm fails, the message names both manual commands. The re-registration keeps a Stop hook you already have but adds none; a new Stop hook comes only from `bastra install`.
 
 ```bash
 bastra update            # update + re-register + restart
@@ -83,11 +108,9 @@ bastra update --dry-run  # show what would happen, change nothing
 bastra update --staged   # swap files only, no restart (what auto-mode uses)
 ```
 
----
+### Assistant link: first upgrade from an older launcher (1.2.0)
 
-### Assistant-link launcher migration on main
-
-The next code after 1.1.8 migrates an already managed macOS assistant-link launcher at its first new daemon start, including upgrades performed by an older updater. Staged updates wait for that restart. It preserves the system socket job, hosts and browser settings and changes no vault files. Interrupted migration resumes on a later start. The original launcher/runtime state is retained in `~/.bastra/assistant-address/protocol-1-backup.json`; old pinned code stays available. For a deliberate downgrade, restore the old installation first, then the backup's `launcher` text to `launch.sh`. This backup does not undo later setup, removal, hosts or browser changes. Diagnose with `bastra address status`; explicit repair uses `bastra address setup --yes`. See the [usage guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
+Since 1.2.0, Recall migrates an already managed macOS assistant-link launcher at its first new daemon start, including upgrades performed by an older updater. Staged updates wait for that restart. It preserves the system socket job, hosts and browser settings and changes no vault files. Interrupted migration resumes on a later start. The original launcher/runtime state is retained in `~/.bastra/assistant-address/protocol-1-backup.json`; old pinned code stays available. For a deliberate downgrade, restore the old installation first, then the backup's `launcher` text to `launch.sh`. This backup does not undo later setup, removal, hosts or browser changes. Diagnose with `bastra address status`; explicit repair uses `bastra address setup --yes`. See the [usage guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
 
 ### Assistant link: bounded socket helpers
 
@@ -101,9 +124,25 @@ Re-run `bastra install claude-code` / `bastra install codex` if the new save-not
 
 [[Release Check]] explains complete publication checks. The macOS forwarder gives a managed service up to ten seconds before spawning a fallback; headless service retries back off up to thirty seconds. This adds no setting and makes no Linux managed-service claim.
 
-## 🇩🇪 Deutsch
+## Deutsch
 
-Bei 1.1.8 nach dem Update `bastra install claude-code` oder `bastra install codex` erneut ausführen, um die neuen Gate-/Fork-Hooks zu registrieren; Codex-Hooks wie in der Codex-Anleitung prüfen und vertrauen. Danach muss der Daemon neu gestartet sein (`bastra update` registriert Clients neu und startet ihn neu). Alte Code-Graph-Manifeste werden einmal neu gebaut. Dein Statusline-Intervall bleibt erhalten. Proaktive Aufgaben sind bis v1.2.0 standardmäßig aus; vor dem Opt-in siehe [[Proactive Tasks]].
+### Update auf 1.2.0
+
+1. Node prüfen: `node --version` muss **22.22 oder neuer** zeigen (unterstützt: 22.22 bis 26). Falls nötig, zuerst Node aktualisieren.
+2. `bastra update` ausführen. Es installiert die neue Version, registriert die Hooks für Claude Code und Codex selbst und startet den Hintergrunddienst neu. `bastra install claude-code` oder `bastra install codex` musst du nicht erneut ausführen.
+3. KI-Clients neu starten.
+4. Wer lokale Patches pflegt (`bastra patches`): `bastra patches status` ausführen. 1.2.0 formatiert den Quellcode einmalig um; ein Patch kann deshalb Konflikte bekommen und muss dann am neuen Code neu erstellt werden.
+
+**Mit `npm install -g bastra-recall` installiert und von 1.1.8 oder älter kommend?** Das Update führt deine aktuelle Version aus, und bis 1.1.8 versucht sie das falsche npm-Paket. `bastra update` und das automatische Update brechen dann mit einem Fehler ab und ändern nichts. Einmal von Hand aktualisieren und danach die neue Version den Rest erledigen lassen:
+
+```bash
+npm install -g bastra-recall@latest
+bastra update
+```
+
+Der zweite Befehl läuft schon mit 1.2.0 und erledigt Neuregistrierung und Neustart. Ab 1.2.0 kann `bastra update` diese Installation selbst aktualisieren. Homebrew-Installationen (auch über den macOS-Installer) und Installationen mit `npm install -g @bastra-recall/daemon` führen einfach `bastra update` aus.
+
+Was sich mit 1.2.0 ändert: [Aufgaben](Proactive-Tasks#deutsch) sind standardmäßig an (eine ausdrückliche frühere Abschaltung bleibt), lokaler Zustand zieht einmalig in die [lokale App-Datenbank](Local-App-Database#deutsch) um, und die [Weboberfläche](Web-UI#deutsch) ist die neue UI v2 (unter macOS standardmäßig an, unter Linux aus, bis du sie einschaltest). Siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
 ### TL;DR
 
@@ -119,7 +158,7 @@ bastra config set update.mode auto  # freihändige Updates am Session-Start akti
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  1.1.8  ✓ up to date
+  version  1.2.0  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories
@@ -128,7 +167,7 @@ bastra config set update.mode auto  # freihändige Updates am Session-Start akti
   bastra config set update.mode …   notify | auto | off
 ```
 
-Es fragt `/health` des lokalen Daemons nach Live-Version, Vault-Größe und Update-Status ab. Läuft der Daemon nicht, fällt es auf die installierte Paketversion zurück und sagt das. Zum Stöbern, Suchen und Pflegen öffnest du die enthaltene lokale [[Vault Map]] mit `bastra map`. Die native Mac-App ist ein separates Projekt in Entwicklung.
+Es fragt `/health` des lokalen Daemons nach Live-Version, Vault-Größe und Update-Status ab. Läuft der Daemon nicht, fällt es auf die installierte Paketversion zurück und sagt das. Zum Stöbern, Suchen, für Aufgaben und zur Pflege öffnest du die lokale [Weboberfläche](Web-UI#deutsch) mit `bastra map`. Die native Mac-App ist ein separates Projekt in Entwicklung.
 
 ### Update-Erkennung
 
@@ -142,7 +181,7 @@ Der GitHub-Aufruf ist unauthentifiziert und fehlertolerant — offline oder rate
 
 ### `update.mode` — drei Modi
 
-Gespeichert in `~/.bastra/cli-settings.json` (getrennt von der `config.json` der Mac App). Default: `notify`.
+Gespeichert in den lokalen Einstellungen (seit 1.2.0 in der [lokalen App-Datenbank](Local-App-Database#deutsch), davor `~/.bastra/cli-settings.json`), getrennt von der `config.json` der Mac App. Default: `notify`. Die [Einstellungsseite](Settings#deutsch) zeigt ihn in der Gruppe Allgemein.
 
 | Modus | Verhalten |
 |---|---|
@@ -171,7 +210,16 @@ Bewusst konservativ: Updates werden einem laufenden Daemon nie aufgezwungen, und
 
 ### `bastra update` — manuell
 
-`bastra update` erkennt, wie bastra installiert wurde (Homebrew / npm-global / Source-Checkout), führt das passende Update aus, registriert alle Surfaces neu (idempotent) und startet den Daemon neu:
+`bastra update` aktualisiert Bastra Recall so, wie du es installiert hast, registriert es danach erneut bei deinen KI-Clients (idempotent) und startet den Hintergrunddienst neu:
+
+| Installiert mit | Was `bastra update` ausführt |
+|---|---|
+| macOS-Installer oder `curl … \| bash` (beide nutzen Homebrew) oder `brew install` | `brew upgrade bastra-recall` |
+| `npm install -g bastra-recall` (die npm-Installation aus der README) | `npm install -g bastra-recall@latest` |
+| `npm install -g @bastra-recall/daemon` | `npm install -g @bastra-recall/daemon@latest` |
+| Quellcode-Checkout | nichts — vorher selbst `git pull && npm ci && npm run build:deploy` ausführen; `bastra update` prüft danach den Build und registriert neu |
+
+Die beiden npm-Pakete unterscheidet es daran, von wo es läuft. Kann es das nicht erkennen (etwa beim Start über `npx`) und scheitert npm, nennt die Meldung beide Befehle zum Selbstausführen. Die Neuregistrierung behält einen vorhandenen Stop-Hook, fügt aber keinen hinzu; einen neuen Stop-Hook richtet nur `bastra install` ein.
 
 ```bash
 bastra update            # Update + neu registrieren + Neustart
@@ -179,9 +227,9 @@ bastra update --dry-run  # zeigt, was passieren würde, ändert nichts
 bastra update --staged   # nur Dateien tauschen, kein Neustart (was Auto-Mode nutzt)
 ```
 
-### Launcher-Migration des Assistenten-Links auf main
+### Assistenten-Link: erstes Update von einem älteren Launcher (1.2.0)
 
-Der nächste Code nach 1.1.8 migriert einen bereits verwalteten macOS-Assistenten-Launcher beim ersten Start des neuen Daemons, auch nach einem Update durch einen älteren Updater. Gestufte Updates warten auf diesen Neustart. Systemdienst, Hosts und Browser-Einstellungen bleiben erhalten; Vault-Dateien ändern sich nicht. Abgebrochene Migrationen werden beim späteren Start fortgesetzt. Alter Launcher und Laufzeitstand bleiben in `~/.bastra/assistant-address/protocol-1-backup.json` erhalten, ebenso der alte gepinnte Code. Für eine bewusste Rückkehr zuerst die alte Installation wiederherstellen, danach den `launcher`-Text der Sicherung nach `launch.sh` schreiben. Die Sicherung nimmt keine späteren Einrichtungs-, Entfernungs-, Hosts- oder Browser-Änderungen zurück. `bastra address status` dient zur Diagnose; `bastra address setup --yes` repariert auf ausdrücklichen Aufruf. Siehe [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
+Seit 1.2.0 migriert Recall einen bereits verwalteten macOS-Assistenten-Launcher beim ersten Start des neuen Daemons, auch nach einem Update durch einen älteren Updater. Gestufte Updates warten auf diesen Neustart. Systemdienst, Hosts und Browser-Einstellungen bleiben erhalten; Vault-Dateien ändern sich nicht. Abgebrochene Migrationen werden beim späteren Start fortgesetzt. Alter Launcher und Laufzeitstand bleiben in `~/.bastra/assistant-address/protocol-1-backup.json` erhalten, ebenso der alte gepinnte Code. Für eine bewusste Rückkehr zuerst die alte Installation wiederherstellen, danach den `launcher`-Text der Sicherung nach `launch.sh` schreiben. Die Sicherung nimmt keine späteren Einrichtungs-, Entfernungs-, Hosts- oder Browser-Änderungen zurück. `bastra address status` dient zur Diagnose; `bastra address setup --yes` repariert auf ausdrücklichen Aufruf. Siehe [Nutzungshandbuch](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md).
 
 ### Assistenten-Link: begrenzte Socket-Helfer
 

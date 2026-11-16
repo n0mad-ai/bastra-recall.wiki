@@ -1,18 +1,19 @@
 # Navigation
 
-## English — 1.1.8
+## English — 1.2.0
 
 - [[Home]]
+- [[Web UI]]
 - [[Proactive Tasks]]
+- [Task reports](Proactive-Tasks#task-reports)
 - [[Active chats: Claude Code + Codex CLI|Active-Chat-Notifications]]
 - [[Local Task State Adapters]]
 - [[Local Task App API]]
 - [[System Requirements]]
 - [[Claude Desktop]]
 - [Codex + ChatGPT Desktop](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md)
-- [Remote access (ChatGPT web + app)](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md)
+- [Remote access (ChatGPT web + phone app)](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md)
 - [[Importing Memories]]
-- [[Vault Map]]
 - [[Privacy]]
 - [[Updating]]
 - [[Proxy Authentication]]
@@ -45,35 +46,36 @@
 - [[Learned Bridges]]
 - [[Release Check]]
 
-## Deutsch — 1.1.8
+## Deutsch — 1.2.0
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
-- [Aufgaben: Ausführen mit Freigabe im Chat](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks)
+- [Weboberfläche](https://github.com/n0mad-ai/bastra-recall/wiki/Web-UI#deutsch)
+- [Aufgaben: Ausführen mit Freigabe im Chat](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks#deutsch)
+- [Aufgabenberichte](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks#aufgabenberichte)
 - [Aktive Chats: Claude Code + Codex CLI](https://github.com/n0mad-ai/bastra-recall/wiki/Active-Chat-Notifications#deutsch)
 - [Lokale Aufgaben-Zustandsadapter](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-State-Adapters#deutsch)
 - [Lokale Aufgaben-App-Schnittstelle](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-App-API)
 - [Systemvoraussetzungen](https://github.com/n0mad-ai/bastra-recall/wiki/System-Requirements)
 - [Claude Desktop](https://github.com/n0mad-ai/bastra-recall/wiki/Claude-Desktop)
 - [Codex + ChatGPT Desktop](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/CODEX.md)
-- [Fernzugriff (ChatGPT Web + App)](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md)
+- [Fernzugriff (ChatGPT Web + Handy-App)](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/REMOTE-ACCESS.md)
 - [Erinnerungen importieren](https://github.com/n0mad-ai/bastra-recall/wiki/Importing-Memories)
-- [Vault-Karte](https://github.com/n0mad-ai/bastra-recall/wiki/Vault-Map)
 - [Datenschutz](https://github.com/n0mad-ai/bastra-recall/wiki/Privacy)
-- [Aktualisieren](https://github.com/n0mad-ai/bastra-recall/wiki/Updating)
+- [Aktualisieren](https://github.com/n0mad-ai/bastra-recall/wiki/Updating#deutsch)
 - [Proxy-Anmeldung](https://github.com/n0mad-ai/bastra-recall/wiki/Proxy-Authentication)
 - [Lokale Kontogrenze](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Account-Boundary#deutsch)
 - [Freigabeschlüssel: historische Untersuchung](https://github.com/n0mad-ai/bastra-recall/wiki/Owner-Approval-Key-Isolation#deutsch)
 - [Statusleiste und Panels](https://github.com/n0mad-ai/bastra-recall/wiki/Statusline)
-- [Regelbuch](https://github.com/n0mad-ai/bastra-recall/wiki/Rulebook)
+- [Regelbuch](https://github.com/n0mad-ai/bastra-recall/wiki/Rulebook#deutsch)
 - [Produktanleitungen](https://github.com/n0mad-ai/bastra-recall/wiki/Product-Docs)
 - [Bastra Commons](https://github.com/n0mad-ai/bastra-recall/wiki/Bastra-Commons)
 - [So funktioniert Recall](https://github.com/n0mad-ai/bastra-recall/wiki/How-Recall-Works)
 - [Valenz und Reflex](https://github.com/n0mad-ai/bastra-recall/wiki/Valence-and-Reflex)
-- [Werkzeugreferenz](https://github.com/n0mad-ai/bastra-recall/wiki/Tools-Reference)
-- [Architektur](https://github.com/n0mad-ai/bastra-recall/wiki/Architecture)
+- [Werkzeugreferenz](https://github.com/n0mad-ai/bastra-recall/wiki/Tools-Reference#deutsch)
+- [Architektur](https://github.com/n0mad-ai/bastra-recall/wiki/Architecture#deutsch)
 - [Einrichtung prüfen](https://github.com/n0mad-ai/bastra-recall/wiki/Doctor)
-- [Einstellungen](https://github.com/n0mad-ai/bastra-recall/wiki/Settings)
-- [Lokale App-Datenbank](https://github.com/n0mad-ai/bastra-recall/wiki/Local-App-Database)
+- [Einstellungen](https://github.com/n0mad-ai/bastra-recall/wiki/Settings#deutsch)
+- [Lokale App-Datenbank](https://github.com/n0mad-ai/bastra-recall/wiki/Local-App-Database#deutsch)
 - [Lokale Entwürfe](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Drafts)
 - [Weitergereichte Vorschläge](https://github.com/n0mad-ai/bastra-recall/wiki/Pending-Relay)
 - [Geheimnisse schwärzen](https://github.com/n0mad-ai/bastra-recall/wiki/Secret-Redaction)

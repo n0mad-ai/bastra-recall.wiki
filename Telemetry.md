@@ -4,7 +4,7 @@
 
 ## English
 
-Use `bastra logs --stats` for local counts and latency, or open `bastra map` and choose Telemetry. The map is optional and enabled by that command. `BASTRA_TELEMETRY=off` (also `0`, `false`, `no`) in the daemon environment disables logging; restart after changing it. The ordinary log records identifiers, timings and counts, not note or draft text. [[Training Capture]] describes additional 1.1.0 ids/keyed hashes/ranks and a separate text store that is off by default.
+Use `bastra logs --stats` for local counts and latency, or open the [[web UI|Web UI]] with `bastra map` and choose Telemetry. On macOS the web UI is on by default; on Linux `bastra map` offers to switch it on. `BASTRA_TELEMETRY=off` (also `0`, `false`, `no`) in the daemon environment disables logging; restart after changing it. The ordinary log records identifiers, timings and counts, not note or draft text. [[Training Capture]] describes additional 1.1.0 ids/keyed hashes/ranks and a separate text store that is off by default.
 
 **Candidates are not delivered context.** Raw top-k rows are called candidates in CLI/UI. The USE-rate table and context measures use their documented denominator; historical/unmatched loads are labelled and can be unavailable. A call or prepared hint does not prove that the assistant read or acted on it. Save rates join observable caller sessions; missing joins are reported.
 
@@ -16,7 +16,7 @@ For exact lane budgets, score bands, window selection and retention, use the [ho
 
 ## Deutsch
 
-Nutze `bastra logs --stats` für lokale Zähler und Laufzeiten oder öffne `bastra map` und wähle Telemetry. Die Map ist optional und wird durch diesen Befehl aktiviert. `BASTRA_TELEMETRY=off` (auch `0`, `false`, `no`) in der Daemon-Umgebung deaktiviert das Log; nach Änderungen neu starten. Das normale Log enthält IDs, Laufzeiten und Zähler, keine Notiz- oder Entwurftexte. [[Training Capture]] erklärt die zusätzlichen 1.1.0-IDs/geschlüsselten Hashes/Ränge und einen getrennten Textspeicher, der standardmäßig aus ist.
+Nutze `bastra logs --stats` für lokale Zähler und Laufzeiten oder öffne die [Weboberfläche](Web-UI#deutsch) mit `bastra map` und wähle Telemetry. Unter macOS ist die Weboberfläche standardmäßig an; unter Linux bietet `bastra map` an, sie einzuschalten. `BASTRA_TELEMETRY=off` (auch `0`, `false`, `no`) in der Daemon-Umgebung deaktiviert das Log; nach Änderungen neu starten. Das normale Log enthält IDs, Laufzeiten und Zähler, keine Notiz- oder Entwurftexte. [[Training Capture]] erklärt die zusätzlichen 1.1.0-IDs/geschlüsselten Hashes/Ränge und einen getrennten Textspeicher, der standardmäßig aus ist.
 
 **Kandidaten sind kein gelieferter Kontext.** Rohe Top-k-Zeilen heißen in CLI/UI Kandidaten. USE-rate und Kontextmessungen verwenden ihren dokumentierten Nenner; historische/nicht zugeordnete Loads sind gekennzeichnet und können nicht auswertbar sein. Ein Aufruf oder vorbereiteter Hinweis beweist nicht, dass der Assistent ihn gelesen oder verwendet hat. Speicherraten verknüpfen beobachtbare Caller-Sitzungen; fehlende Zuordnungen werden genannt.
 

@@ -48,7 +48,7 @@ Untracked files a supported operation would overwrite are archived first. Receip
 - Archiving is a move and frees no space on a full disk: it refuses with ENOSPC. On another volume, targets use `<mount>/.bastra-archive` there or are refused if no archive can be made.
 - Restore never silently overwrites a collision. Restore a parent before a nested child; receipts use resolved paths when a symlink spelling no longer exists.
 - Git operations are refused when repository hooks/config would execute extra code, objects would be fetched by a partial clone, or no safe snapshot can hold the changes (for example an unmerged index, recursive submodules or special index flags). Git 2.26+ is needed. Unsupported flags, environment/command overrides, mixed or background commands stay outside the allow path.
-- Snapshots during a merge/rebase/cherry-pick are refused. Ordinary branch switching and unrelated Git commands are not granted an allow by this feature. Other clients, including Codex/Cursor, keep the existing safety path. There is no MCP file-restore tool.
+- Snapshots during a merge/rebase/cherry-pick are refused. Ordinary branch switching and unrelated Git commands are not granted an allow by this feature. Other clients, including Codex, keep the existing safety path. There is no MCP file-restore tool.
 
 [Full command boundaries, refusal cases and restoration guide](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/archiving-rm-and-git-snapshots.md).
 
@@ -98,6 +98,6 @@ Ungetrackte Dateien, die eine unterstützte Operation überschreiben würde, wer
 - Archivierung ist Verschieben und schafft auf voller Platte keinen Platz: Sie verweigert mit ENOSPC. Auf einem anderen Volume nutzen Ziele dort `<mount>/.bastra-archive` oder werden verweigert, wenn kein Archiv angelegt werden kann.
 - Wiederherstellung überschreibt Kollisionen nie still. Stelle einen Elternordner vor einem verschachtelten Kind wieder her; Belege nutzen aufgelöste Pfade, wenn eine Symlink-Schreibweise nicht mehr existiert.
 - Git-Aktionen werden verweigert, wenn Repository-Hooks/-Konfiguration zusätzlichen Code ausführen würden, ein Partial Clone Objekte nachladen würde oder kein sicherer Schnappschuss die Änderungen halten kann (etwa ungemergter Index, rekursive Submodule oder besondere Indexflags). Git 2.26+ ist nötig. Nicht unterstützte Flags, Umgebungs-/Befehls-Overrides, gemischte oder Hintergrundbefehle bleiben außerhalb des Allow-Wegs.
-- Schnappschüsse während Merge/Rebase/Cherry-pick werden verweigert. Gewöhnlicher Branch-Wechsel und andere Git-Befehle erhalten durch diese Funktion kein Allow. Andere Clients einschließlich Codex/Cursor behalten den vorhandenen Schutzweg. Es gibt kein MCP-Dateiwiederherstellungswerkzeug.
+- Schnappschüsse während Merge/Rebase/Cherry-pick werden verweigert. Gewöhnlicher Branch-Wechsel und andere Git-Befehle erhalten durch diese Funktion kein Allow. Andere Clients einschließlich Codex behalten den vorhandenen Schutzweg. Es gibt kein MCP-Dateiwiederherstellungswerkzeug.
 
 [Vollständige Befehlsgrenzen, Verweigerungen und Wiederherstellung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/archiving-rm-and-git-snapshots.md#deutsch).

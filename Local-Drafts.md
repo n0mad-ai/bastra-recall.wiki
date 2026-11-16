@@ -49,7 +49,7 @@ presentation path. Verdict capture and explicit answers can still update draft
 metadata. `drafts purge` clears these records together with the other stores.
 
 Review verdicts, the shown-vault marker and the answer use optional fields in
-the existing draft record. On current main it is stored in the local app database; see [[Local App Database]] for migration and retained originals. Local evaluation receipts
+the existing draft record. Since 1.2.0 it is stored in the local app database; see [[Local App Database]] for migration and retained originals. Local evaluation receipts
 are refreshed once to attach candidate metadata; cached local model verdicts
 remain reusable. Review metadata does not invalidate promotion decisions.
 Shown/confirmed/rejected telemetry contains draft IDs and counts, never quotes.
@@ -129,7 +129,7 @@ weiter Entwurfsmetadaten aktualisieren. `drafts purge` leert diese Datensätze
 mit den anderen Ablagen.
 
 Lokale Urteile, der Vorlagevermerk je Vault und die Antwort nutzen Zusatzfelder
-im vorhandenen Entwurfsdatensatz. Auf dem aktuellen main liegt er in der lokalen App-Datenbank; Umzug und erhaltene Originale erklärt [[Local App Database]]. Lokale Prüfmerker werden
+im vorhandenen Entwurfsdatensatz. Seit 1.2.0 liegt er in der lokalen App-Datenbank; Umzug und erhaltene Originale erklärt [[Local App Database]]. Lokale Prüfmerker werden
 einmal erneuert, um Kandidatenmetadaten anzuhängen; zwischengespeicherte lokale
 Modellurteile bleiben verwendbar. Review-Metadaten machen Übernahmeentscheidungen
 nicht ungültig. Telemetrie für gezeigt/bestätigt/abgelehnt enthält Entwurfs-IDs

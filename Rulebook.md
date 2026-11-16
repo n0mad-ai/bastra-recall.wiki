@@ -30,11 +30,11 @@ The complete catalog is always reachable with `list_rules`. It returns pages wit
 
 ### The check before changes
 
-On `main` (not yet a new release), repeated procedure guidance and active-convention explanations are shorter when unchanged. The first delivery, rule or language changes, and reset/clear/compact restore the full guidance. Each round still carries its current check, exceptions, rule IDs/revisions and validator parameters. A successful HTTP response confirms delivery to the hook client; it does not prove native-host inclusion or compliance. Repetition of the central MCP server instructions by Codex's host projection remains an open host issue.
+Since 1.2.0, repeated procedure guidance and active-convention explanations are shorter when unchanged. The first delivery, rule or language changes, and reset/clear/compact restore the full guidance. Each round still carries its current check, exceptions, rule IDs/revisions and validator parameters. A successful HTTP response confirms delivery to the hook client; it does not prove native-host inclusion or compliance. Repetition of the central MCP server instructions by Codex's host projection remains an open host issue.
 
 In each new round the assistant reports which rules apply with `rulebook_check` (for example `applicable: ["rule-id"]`, or `applicable: []` when none applies). This is an honest self-report, not proof.
 
-On `main`, structural task notifications and agent messages preserve the current round, its check and loaded-rule evidence. Actual owner prompts still start a round. Nested saves in opaque Codex `functions.exec` now count only through successful daemon handler receipts bound to session, actor, context and round. Without transport attribution, the agent supplies `session_id` and its worker `agent_id` (main omits the latter) as with rule loads. Native timestamps must establish that the save completed after the event; missing or equal times keep the reminder open. Failed writes, holds, unrelated actors and new contexts cannot clear it. JavaScript source and aggregate output are never execution evidence. These adapter checks do not certify every native host version.
+Since 1.2.0, structural task notifications and agent messages preserve the current round, its check and loaded-rule evidence. Actual owner prompts still start a round. Nested saves in opaque Codex `functions.exec` now count only through successful daemon handler receipts bound to session, actor, context and round. Without transport attribution, the agent supplies `session_id` and its worker `agent_id` (main omits the latter) as with rule loads. Native timestamps must establish that the save completed after the event; missing or equal times keep the reminder open. Failed writes, holds, unrelated actors and new contexts cannot clear it. JavaScript source and aggregate output are never execution evidence. These adapter checks do not certify every native host version.
 
 - Reading is never blocked.
 - Before the first action that may change something, a missing check is refused at most **twice per round**. After that the action runs and is logged as unchecked.
@@ -42,13 +42,13 @@ On `main`, structural task notifications and agent messages preserve the current
 - If Bastra itself is slow or down, nothing is blocked (fail-open). The next prompt reports the unchecked steps.
 - No question is put to you. Autonomous runs keep working without you.
 
-Clients without hooks (for example Claude Desktop) can read the catalog but get advisory guidance only.
+Clients without hooks (for example Claude Desktop, or ChatGPT over remote MCP) get no automatic delivery: they receive the rules only by reading the catalog with `list_rules` and loading the bodies with `load_memory`. Their guidance is advisory; nothing is refused or paused there.
 
 For messages you will copy somewhere else, the assistant can also report the task stage (`translate-only`, `draft-for-review`, `approved-copy` or `none`). This is the assistant's own report. It is not your approval, and Bastra never sends anything itself. Length checks for size-limited channels use `validate_artifact`; see [[Tools Reference]].
 
 ### Writing lasting rules
 
-On `main`, saving or editing a rule or pending rule proposal returns a `rule_text_review` request. The assistant reviews the complete resulting title, summary, body and applicability: lasting guidance belongs in the rule, temporary progress belongs in a work-state note or issue, and addenda should be integrated. Incident dates, quoted examples and explicit time limits you decided remain valid. Ordinary notes receive no rule review.
+Since 1.2.0, saving or editing a rule or pending rule proposal returns a `rule_text_review` request. The assistant reviews the complete resulting title, summary, body and applicability: lasting guidance belongs in the rule, temporary progress belongs in a work-state note or issue, and addenda should be integrated. Incident dates, quoted examples and explicit time limits you decided remain valid. Ordinary notes receive no rule review.
 
 The server does not scan or classify wording. `status: not-assessed` means review is requested, not that an error was found. This advice does not rewrite, reject or activate anything, and a successful write should not be repeated just to acknowledge it.
 
@@ -56,9 +56,9 @@ The server does not scan or classify wording. `status: not-assessed` means revie
 
 References such as "like last time" or "as we did before" make the assistant search memory first. If no matching rule exists, it says so. Repeated corrections can trigger a reminder to save a rule. The curator can suggest reflex mode for frustration memories you saved yourself; this needs your confirmation.
 
-### After updating to 1.1.8
+### After updating
 
-Rerun `bastra install claude-code` or `bastra install codex` so the new hooks are registered. In Codex, review and trust the new hooks in `/hooks`. See [[Updating]].
+Since 1.2.0, `bastra update` registers the hooks for Claude Code and Codex itself. Coming from 1.1.8 or older with an `npm install -g bastra-recall` install, first run `npm install -g bastra-recall@latest` once. In Codex, review and trust new hooks in `/hooks`. See [[Updating]].
 
 ### See what happened
 
@@ -100,11 +100,11 @@ Der vollständige Katalog ist immer über `list_rules` erreichbar. Er kommt in S
 
 ### Die Prüfung vor Änderungen
 
-Auf `main` (noch kein neuer Release) werden unveränderte Verfahrenshinweise und Erläuterungen aktiver Konventionen kürzer. Beim ersten Mal, nach Regel- oder Sprachänderungen und nach Reset/Clear/Compact kommt wieder die Vollfassung. Jede Runde enthält weiter ihre aktuelle Prüfpflicht, Ausnahmen, Regel-IDs/Revisionen und Validatorparameter. Eine erfolgreiche HTTP-Antwort bestätigt die Zustellung zum Hook-Client, nicht die Übernahme oder Befolgung durch den nativen Host. Die Wiederholung der zentralen MCP-Serveranweisung durch die Codex-Hostprojektion bleibt ein offenes Hostproblem.
+Seit 1.2.0 werden unveränderte Verfahrenshinweise und Erläuterungen aktiver Konventionen kürzer. Beim ersten Mal, nach Regel- oder Sprachänderungen und nach Reset/Clear/Compact kommt wieder die Vollfassung. Jede Runde enthält weiter ihre aktuelle Prüfpflicht, Ausnahmen, Regel-IDs/Revisionen und Validatorparameter. Eine erfolgreiche HTTP-Antwort bestätigt die Zustellung zum Hook-Client, nicht die Übernahme oder Befolgung durch den nativen Host. Die Wiederholung der zentralen MCP-Serveranweisung durch die Codex-Hostprojektion bleibt ein offenes Hostproblem.
 
 In jeder neuen Runde meldet der Assistent mit `rulebook_check`, welche Regeln passen (zum Beispiel `applicable: ["regel-id"]` oder `applicable: []`, wenn keine passt). Das ist eine ehrliche Selbstauskunft, kein Beweis.
 
-Auf `main` erhalten strukturelle Task-Benachrichtigungen und Agentennachrichten die aktuelle Runde samt Prüfung und Ladebelegen. Echte Nutzerprompts beginnen weiterhin eine Runde. Verschachtelte Saves in opakem Codex-`functions.exec` zählen jetzt nur über erfolgreiche Handlerbelege, gebunden an Sitzung, Akteur, Kontext und Runde. Ohne Transportzuordnung meldet der Agent wie beim Laden `session_id` und seine Worker-`agent_id` (Main lässt letztere weg). Native Zeitstempel müssen die Speicherung nach dem Ereignis belegen; fehlende oder gleiche Zeiten lassen den Hinweis offen. Fehlgeschlagene Writes, Holds, fremde Akteure und neue Kontexte zählen nicht. JavaScript-Quelltext und Sammelausgaben sind keine Ausführungsbelege. Diese Adapterprüfungen zertifizieren nicht jede native Host-Version.
+Seit 1.2.0 erhalten strukturelle Task-Benachrichtigungen und Agentennachrichten die aktuelle Runde samt Prüfung und Ladebelegen. Echte Nutzerprompts beginnen weiterhin eine Runde. Verschachtelte Saves in opakem Codex-`functions.exec` zählen jetzt nur über erfolgreiche Handlerbelege, gebunden an Sitzung, Akteur, Kontext und Runde. Ohne Transportzuordnung meldet der Agent wie beim Laden `session_id` und seine Worker-`agent_id` (Main lässt letztere weg). Native Zeitstempel müssen die Speicherung nach dem Ereignis belegen; fehlende oder gleiche Zeiten lassen den Hinweis offen. Fehlgeschlagene Writes, Holds, fremde Akteure und neue Kontexte zählen nicht. JavaScript-Quelltext und Sammelausgaben sind keine Ausführungsbelege. Diese Adapterprüfungen zertifizieren nicht jede native Host-Version.
 
 - Lesen wird nie gesperrt.
 - Vor der ersten Aktion, die etwas verändern kann, wird eine fehlende Prüfung höchstens **zweimal pro Runde** abgelehnt. Danach läuft die Aktion weiter und wird als ungeprüft erfasst.
@@ -112,13 +112,13 @@ Auf `main` erhalten strukturelle Task-Benachrichtigungen und Agentennachrichten 
 - Ist Bastra selbst langsam oder nicht erreichbar, wird nichts gesperrt. Der nächste Prompt meldet die ungeprüften Schritte.
 - Du wirst nichts gefragt. Autonome Läufe arbeiten ohne dich weiter.
 
-Clients ohne Hooks (zum Beispiel Claude Desktop) können den Katalog lesen, erhalten aber nur Empfehlungen.
+Clients ohne Hooks (zum Beispiel Claude Desktop oder ChatGPT über Remote-MCP) erhalten keine automatische Zustellung: Sie bekommen die Regeln nur, indem sie den Katalog mit `list_rules` lesen und die Texte mit `load_memory` laden. Dort bleibt es bei Empfehlungen; nichts wird verweigert oder angehalten.
 
 Bei Nachrichten, die du woanders einfügst, kann der Assistent zusätzlich die Aufgabenstufe melden (`translate-only`, `draft-for-review`, `approved-copy` oder `none`). Das ist die eigene Auskunft des Assistenten. Sie ist nicht deine Freigabe, und Bastra versendet selbst nie etwas. Längenprüfungen für Kanäle mit Zeichengrenze laufen über `validate_artifact`; siehe [[Tools Reference]].
 
 ### Dauerhafte Regeln schreiben
 
-Auf `main` liefert das Speichern oder Ändern einer Regel oder eines Regelvorschlags die Prüfbitte `rule_text_review`. Der Assistent prüft den vollständigen resultierenden Titel, die Zusammenfassung, den Body und die Anwendungsbeschreibung: Dauerhafte Vorgaben gehören in die Regel, Zwischenstände in eine Arbeitsstand-Notiz oder ein Issue; Nachträge sollen eingearbeitet werden. Vorfalldaten, zitierte Beispiele und von dir ausdrücklich beschlossene Zeitgrenzen bleiben erlaubt. Gewöhnliche Notizen erhalten keinen Regelhinweis.
+Seit 1.2.0 liefert das Speichern oder Ändern einer Regel oder eines Regelvorschlags die Prüfbitte `rule_text_review`. Der Assistent prüft den vollständigen resultierenden Titel, die Zusammenfassung, den Body und die Anwendungsbeschreibung: Dauerhafte Vorgaben gehören in die Regel, Zwischenstände in eine Arbeitsstand-Notiz oder ein Issue; Nachträge sollen eingearbeitet werden. Vorfalldaten, zitierte Beispiele und von dir ausdrücklich beschlossene Zeitgrenzen bleiben erlaubt. Gewöhnliche Notizen erhalten keinen Regelhinweis.
 
 Der Server durchsucht oder klassifiziert keinen Wortlaut. `status: not-assessed` bedeutet eine Prüfbitte, keinen erkannten Fehler. Dieser Hinweis schreibt nichts um, lehnt nichts ab und aktiviert keine Regel. Ein erfolgreicher Schreibaufruf wird nicht allein zur Bestätigung wiederholt.
 
@@ -126,9 +126,9 @@ Der Server durchsucht oder klassifiziert keinen Wortlaut. `status: not-assessed`
 
 Verweise wie „wie letztes Mal“ oder „wie wir es schon gemacht haben“ lassen den Assistenten zuerst im Gedächtnis suchen. Gibt es keine passende Regel, sagt er das. Wiederholte Korrekturen können eine Erinnerung zum Speichern einer Regel auslösen. Der Kurator kann für selbst gespeicherte Frust-Erinnerungen den Reflex-Modus vorschlagen; das braucht deine Bestätigung.
 
-### Nach dem Update auf 1.1.8
+### Nach dem Update
 
-Führe `bastra install claude-code` oder `bastra install codex` erneut aus, damit die neuen Hooks registriert werden. Prüfe und bestätige in Codex die neuen Hooks unter `/hooks`. Siehe [[Updating]].
+Seit 1.2.0 registriert `bastra update` die Hooks für Claude Code und Codex selbst. Wer von 1.1.8 oder älter kommt und mit `npm install -g bastra-recall` installiert hat, führt zuerst einmal `npm install -g bastra-recall@latest` aus. Prüfe und bestätige in Codex neue Hooks unter `/hooks`. Siehe [Aktualisieren](Updating#deutsch).
 
 ### Nachsehen, was passiert ist
 

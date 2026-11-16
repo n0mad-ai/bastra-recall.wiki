@@ -1,12 +1,14 @@
 # Local app database / Lokale App-Datenbank
 
+[English](#english) · [Deutsch](#deutsch)
+
 ## English
 
-Current main introduces one local app database for state that is not a memory. This is source development, with no release-version change. Memories remain readable Markdown in the vault. The database never moves, rewrites or replaces vault memories.
+Since 1.2.0, Recall keeps state that is not a memory in one local app database. The move happens once, on the first start of 1.2.0. Memories remain readable Markdown in the vault. The database never moves, rewrites or replaces vault memories.
 
-The built-in `node:sqlite` engine stores state in `~/.bastra/recall.db`, or `%LOCALAPPDATA%/Bastra/recall.db` on Windows. `BASTRA_DB_PATH` selects an explicitly local override. Keep it off sync folders and network drives; known cloud paths and symlink endpoints are rejected. It uses WAL, FTS5 and owner-only files, with no media BLOBs or vector extension. Existing draft vectors remain JSON numbers used by JavaScript.
+The built-in `node:sqlite` engine stores state in `~/.bastra/recall.db`, or `%LOCALAPPDATA%/Bastra/recall.db` on Windows (Windows is an experimental preparation and not part of 1.2.0). `BASTRA_DB_PATH` selects an explicitly local override. Keep it off sync folders and network drives; known cloud paths and symlink endpoints are rejected. It uses WAL, FTS5 and owner-only files, with no media BLOBs or vector extension. Existing draft vectors remain JSON numbers used by JavaScript.
 
-The current scope covers floors, skills, pending suggestions, the local import-mining queue and cursor, OAuth state, task main/recovery snapshots, drafts and their decisions/vector cache, and [[Settings]]. The vault's `import-review.md` stays in the vault. Hook session bookkeeping, loaded-memory timestamps and the Bash failure throttle also move into the database; warm reads remain in memory. Telemetry events, soul and future Jarvis data are not migrated by this change; the telemetry setting itself is part of Settings.
+The current scope covers floors, skills, pending suggestions, the local import-mining queue and cursor, OAuth state, task main/recovery snapshots, drafts and their decisions/vector cache, and [[Settings]]. The vault's `import-review.md` stays in the vault. Hook session bookkeeping, loaded-memory timestamps and the Bash failure throttle also move into the database; warm reads remain in memory. The database also holds the [task reports](Proactive-Tasks#task-reports) (namespace `task-reports`), the conversations of the web UI's agent window and the finished days of the telemetry report (see below). Raw telemetry events stay in the log files. The personality (`soul.*`) and the telemetry switch are part of Settings.
 
 ### Automatic migration
 
@@ -18,6 +20,14 @@ Main and recovery task snapshots are adopted under the existing strict task lock
 
 Hook state uses namespaces tied to the configured hook-state directory. Before import, each legacy session JSON, load marker and throttle file is copied to `<original>.pre-sqlite.backup`; the importer also creates a consistent `recall.db.backups/before-hook-state-<UUID>.db` snapshot before adding new rows. After commit it retains each original as `<original>.pre-sqlite`. Interrupted renames finish on restart without replacing newer committed state. Corrupt files and source symlinks remain untouched. Warm reads use process-local snapshots; mutations read the latest committed row and publish the cache only after commit. A busy writer never waits on a hook claim: the call passes and the obligation remains pending. External writes become visible after restart or a local mutation of the relevant session. The stdlib-only rulebook failure spool remains an offline transport buffer.
 
+### Agent conversations and telemetry days
+
+Schema version 2 (`agent-chat-history`) adds the conversations of the [[web UI|Web UI]]'s agent window: each question, answer and source list, with the first question (cut to 80 characters) as title. Private memories are never stored as sources. Nothing is written to the vault; conversations are kept until you delete one in the agent window. **Save as memory** under an answer writes only after you confirm the preview, through the normal save path with `write_origin: user-directed`.
+
+Schema version 3 (`telemetry-days`, #1438) stores each finished UTC day of the telemetry event log in compressed form, so the Telemetry view does not have to read every log file again. The current day is always read from the log; the result is the same as reading all log files. A day is read again when its log file changed. The table holds no vault data and is rebuilt from the logs when needed. The first time Telemetry opens after the update, it fills the table from the existing log files.
+
+Each migration first writes a backup `recall.db.backups/before-v<N>-<UUID>.db`. A version that knows only an older schema refuses the newer database; to go back, restore the matching backup as described below. Going back from v2 loses the stored conversations; going back from v3 loses only the cache.
+
 ### Backup, export and return
 
 The module provides `backup(destination)` for a consistent standalone SQLite copy and `exportJson(destination)` for schema/row inspection. Existing destinations are not overwritten. Schema backups are under `recall.db.backups/before-vN-<uuid>.db`; store imports produce `recall.db.import-<uuid>.db`.
@@ -28,11 +38,11 @@ To return to a pre-database binary, restore each retained `.pre-db` file to its 
 
 ## Deutsch
 
-Der aktuelle main führt eine lokale App-Datenbank für Zustand ein, der keine Erinnerung ist. Das ist Quellcode-Entwicklung ohne Änderung der Release-Versionsnummer. Erinnerungen bleiben lesbares Markdown im Vault. Die Datenbank verschiebt, überschreibt oder ersetzt keine Vault-Erinnerungen.
+Seit 1.2.0 hält Recall Zustand, der keine Erinnerung ist, in einer lokalen App-Datenbank. Der Umzug geschieht einmal beim ersten Start von 1.2.0. Erinnerungen bleiben lesbares Markdown im Vault. Die Datenbank verschiebt, überschreibt oder ersetzt keine Vault-Erinnerungen.
 
-Das eingebaute `node:sqlite` speichert den Zustand in `~/.bastra/recall.db`, unter Windows in `%LOCALAPPDATA%/Bastra/recall.db`. `BASTRA_DB_PATH` wählt einen ausdrücklich lokalen anderen Pfad. Die DB gehört nicht in Sync-Ordner oder auf Netzlaufwerke; bekannte Cloud-Pfade und Symlink-Endpunkte werden abgewiesen. Sie nutzt WAL, FTS5 und nur für den Eigentümer zugängliche Dateien, ohne Medien-BLOBs und ohne Vektor-Erweiterung. Vorhandene Entwurfsvektoren bleiben JSON-Zahlen für JavaScript.
+Das eingebaute `node:sqlite` speichert den Zustand in `~/.bastra/recall.db`, unter Windows in `%LOCALAPPDATA%/Bastra/recall.db` (Windows ist eine experimentelle Vorbereitung und nicht Teil von 1.2.0). `BASTRA_DB_PATH` wählt einen ausdrücklich lokalen anderen Pfad. Die DB gehört nicht in Sync-Ordner oder auf Netzlaufwerke; bekannte Cloud-Pfade und Symlink-Endpunkte werden abgewiesen. Sie nutzt WAL, FTS5 und nur für den Eigentümer zugängliche Dateien, ohne Medien-BLOBs und ohne Vektor-Erweiterung. Vorhandene Entwurfsvektoren bleiben JSON-Zahlen für JavaScript.
 
-Der Umfang umfasst Floors, Skills, offene Vorschläge, lokale Import-Mining-Queue und Cursor, OAuth-Zustand, Aufgaben-Haupt-/Recovery-Schnappschüsse, Entwürfe samt Entscheidungen/Vektorcache und [[Einstellungen|Settings]]. `import-review.md` bleibt im Vault. Auch Hook-Sitzungszustand, Zeitstempel geladener Erinnerungen und Bash-Fehlerdrossel ziehen in die Datenbank um; warme Lesezugriffe bleiben im Speicher. Telemetrieereignisse, Soul und künftige Jarvis-Daten werden hier nicht migriert; der Telemetrieschalter selbst gehört zu den Einstellungen.
+Der Umfang umfasst Floors, Skills, offene Vorschläge, lokale Import-Mining-Queue und Cursor, OAuth-Zustand, Aufgaben-Haupt-/Recovery-Schnappschüsse, Entwürfe samt Entscheidungen/Vektorcache und [[Einstellungen|Settings]]. `import-review.md` bleibt im Vault. Auch Hook-Sitzungszustand, Zeitstempel geladener Erinnerungen und Bash-Fehlerdrossel ziehen in die Datenbank um; warme Lesezugriffe bleiben im Speicher. Die Datenbank enthält außerdem die [Aufgabenberichte](Proactive-Tasks#aufgabenberichte) (Namespace `task-reports`), die Gespräche des Agentenfensters der Weboberfläche und die abgeschlossenen Tage des Telemetrieberichts (siehe unten). Rohe Telemetrieereignisse bleiben in den Logdateien. Persönlichkeit (`soul.*`) und Telemetrieschalter gehören zu den Einstellungen.
 
 ### Automatischer Umzug
 
@@ -43,6 +53,14 @@ Bestehende lokale Zustandsdateien übernimmt ein gemeinsamer Adapter. Vor jedem 
 Aufgaben-Haupt- und Recovery-Schnappschuss werden unter der bisherigen strengen Aufgabensperre übernommen. IDs, Revisionen, Generationen, Wiederholung, Verlauf, Belege und Fencing-Semantik bleiben erhalten. Private Vergleichs-/Owner-Schlüssel, Signierregister und portable Archivexporte bleiben Dateien mit ihren bestehenden Prüfungen. Die Entwurfssuche verwendet weiter ihren Speicher-Schnappschuss; externe DB-Schreibvorgänge erneuern den Cache.
 
 Hook-Zustand verwendet an das konfigurierte Zustandsverzeichnis gebundene Namespaces. Vor dem Import wird jede alte Sitzungs-JSON-, Load-Marker- und Drosseldatei nach `<Original>.pre-sqlite.backup` kopiert; vor neuen DB-Zeilen entsteht außerdem ein konsistenter Schnappschuss `recall.db.backups/before-hook-state-<UUID>.db`. Nach dem Commit bleibt jedes Original als `<Original>.pre-sqlite` erhalten. Unterbrochene Umbenennungen werden beim Neustart beendet, ohne neueren bestätigten Zustand zu ersetzen. Beschädigte Dateien und Quell-Symlinks bleiben unangetastet. Warme Lesezugriffe verwenden lokale Prozess-Schnappschüsse; Mutationen lesen den neuesten bestätigten Datensatz und erneuern den Cache erst nach dem Commit. Ein belegter Schreiber wartet bei einem Hook-Claim nicht: Der Aufruf passiert und die Pflicht bleibt offen. Externe Änderungen werden nach Neustart oder einer lokalen Mutation der jeweiligen Sitzung sichtbar. Der stdlib-only Regelbuch-Fehlerspool bleibt ein Offline-Transportpuffer.
+
+### Agentengespräche und Telemetrietage
+
+Schema-Version 2 (`agent-chat-history`) ergänzt die Gespräche des Agentenfensters der [Weboberfläche](Web-UI#deutsch): jede Frage, Antwort und Quellenliste, mit der ersten Frage (auf 80 Zeichen gekürzt) als Titel. Private Memories werden nie als Quelle gespeichert. In den Vault wird nichts geschrieben; Gespräche bleiben, bis du eines im Agentenfenster löschst. **Als Memory speichern** unter einer Antwort schreibt erst nach deiner Bestätigung der Vorschau, über den normalen Speicherweg mit `write_origin: user-directed`.
+
+Schema-Version 3 (`telemetry-days`, #1438) speichert jeden abgeschlossenen UTC-Tag des Telemetrie-Logs komprimiert, damit die Telemetrieansicht nicht jedes Mal alle Logdateien liest. Der laufende Tag kommt immer aus dem Log; das Ergebnis ist dasselbe wie beim Lesen aller Logdateien. Ein Tag wird neu gelesen, wenn sich seine Logdatei geändert hat. Die Tabelle enthält keine Vault-Daten und wird bei Bedarf aus den Logs neu aufgebaut. Beim ersten Öffnen der Telemetrie nach dem Update füllt Recall sie aus den vorhandenen Logdateien.
+
+Vor jeder Migration entsteht eine Sicherung `recall.db.backups/before-v<N>-<UUID>.db`. Eine Version, die nur ein älteres Schema kennt, lehnt die neuere Datenbank ab; für den Rückweg die passende Sicherung wie unten beschrieben zurückspielen. Der Rückweg von v2 verliert die gespeicherten Gespräche, der von v3 nur den Zwischenspeicher.
 
 ### Sichern, exportieren und zurückkehren
 

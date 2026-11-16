@@ -6,7 +6,7 @@ Bring useful context from other tools with `bastra import`. Memory lists, chat e
 
 ### 0. No exports? The onboarding interview
 
-A fresh vault offers to seed itself even without anything to import: pick what your memory will mainly hold — code & projects, company & decisions, life & knowledge, or a mix — and answer a handful of persona-aware questions (7 total, 3 optional). Every answer becomes a profile memory immediately (`write_origin: "user-directed"` — you answered in person, no review gate needed). Three surfaces, one interview: the vault map auto-opens it on a fresh vault, `bastra onboard` runs it in the terminal, and your AI session offers it conversationally — the most adaptive of the three. `bastra onboard skip` stops the nudge; re-running the interview overwrites your profile memories in place.
+A fresh vault offers to seed itself even without anything to import: pick what your memory will mainly hold — code & projects, company & decisions, life & knowledge, or a mix — and answer a handful of persona-aware questions (7 total, 3 optional). Every answer becomes a profile memory immediately (`write_origin: "user-directed"` — you answered in person, no review gate needed). Three surfaces, one interview: the [[web UI|Web UI]] opens it by itself on a fresh vault, `bastra onboard` runs it in the terminal, and your AI session offers it conversationally — the most adaptive of the three. `bastra onboard skip` stops the nudge; re-running the interview overwrites your profile memories in place.
 
 ### 1. Memory lists
 
@@ -23,7 +23,7 @@ Where to get the list:
 | Claude | Settings → memory text → copy |
 | Gemini | Settings → Saved Info → copy |
 
-One fact per line; bullets, numbering and JSON string arrays are all fine. The source label (`chatgpt`, `claude`, `gemini`, `text`) is detected from the filename or passed as the second argument. The vault map carries a visual sibling of this path: the import dialog behind the ↓ button in the topbar.
+One fact per line; bullets, numbering and JSON string arrays are all fine. The source label (`chatgpt`, `claude`, `gemini`, `text`) is detected from the filename or passed as the second argument. The [[web UI|Web UI]] carries a visual sibling of this path: the dialog behind **Import** in the navigation.
 
 ### 2. Full chat history (conversations.json)
 
@@ -49,7 +49,7 @@ Scans the working directory for `CLAUDE.md`, `AGENTS.md`, `.cursorrules` and `.c
 bastra import vault <dir> [label]
 ```
 
-Imports a whole folder of foreign memory files in one command — the exception to the review gate, meant for bulk migrations of an existing vault-like collection. A tolerant Claude-Code adapter reads both frontmatter variants, files with or without wikilinks, and frontmatter-less legacy notes; everything else falls back to a generic markdown adapter (title from the first H1 or filename). The set lands isolated under `memories/imported/<label>/` with namespaced ids and its own scope: nothing existing is read or modified, re-import is idempotent, and deleting that one folder removes the whole set. Hand-maintained index files are recognized as navigation and skipped. The map's import dialog has a matching folder section with a directory picker.
+Imports a whole folder of foreign memory files in one command — the exception to the review gate, meant for bulk migrations of an existing vault-like collection. A tolerant Claude-Code adapter reads both frontmatter variants, files with or without wikilinks, and frontmatter-less legacy notes; everything else falls back to a generic markdown adapter (title from the first H1 or filename). The set lands isolated under `memories/imported/<label>/` with namespaced ids and its own scope: nothing existing is read or modified, re-import is idempotent, and deleting that one folder removes the whole set. Hand-maintained index files are recognized as navigation and skipped. The import dialog of the [[web UI|Web UI]] has a matching folder section with a directory picker.
 
 ### The review gate
 
@@ -75,7 +75,7 @@ The curator watches for intake memories that keep earning their recalls (≥ 2 a
 
 ### 0. Keine Exporte? Das Onboarding-Interview
 
-Ein frischer Vault bietet an, sich auch ohne Import-Material zu befüllen: Du wählst, was dein Gedächtnis hauptsächlich halten soll — Code & Projekte, Firma & Entscheidungen, Leben & Wissen oder ein Mix — und beantwortest eine Handvoll persona-bewusster Fragen (7 insgesamt, 3 optional). Jede Antwort wird sofort ein Profil-Memory (`write_origin: "user-directed"` — du hast selbst geantwortet, kein Review-Gate nötig). Drei Oberflächen, ein Interview: Die Vault-Map öffnet es bei frischem Vault automatisch, `bastra onboard` führt es im Terminal, und deine AI-Session bietet es im Gespräch an — die adaptivste der drei. `bastra onboard skip` beendet die Erinnerung; ein erneuter Durchlauf überschreibt die Profil-Memories an Ort und Stelle.
+Ein frischer Vault bietet an, sich auch ohne Import-Material zu befüllen: Du wählst, was dein Gedächtnis hauptsächlich halten soll — Code & Projekte, Firma & Entscheidungen, Leben & Wissen oder ein Mix — und beantwortest eine Handvoll persona-bewusster Fragen (7 insgesamt, 3 optional). Jede Antwort wird sofort ein Profil-Memory (`write_origin: "user-directed"` — du hast selbst geantwortet, kein Review-Gate nötig). Drei Oberflächen, ein Interview: Die [Weboberfläche](Web-UI#deutsch) öffnet es bei frischem Vault von selbst, `bastra onboard` führt es im Terminal, und deine AI-Session bietet es im Gespräch an — die adaptivste der drei. `bastra onboard skip` beendet die Erinnerung; ein erneuter Durchlauf überschreibt die Profil-Memories an Ort und Stelle.
 
 ### 1. Memory-Listen
 
@@ -92,7 +92,7 @@ Wo du die Liste findest:
 | Claude | Settings → Memory-Text → kopieren |
 | Gemini | Settings → Saved Info → kopieren |
 
-Ein Fakt pro Zeile; Bullets, Nummerierung und JSON-String-Arrays funktionieren alle. Das Quell-Label (`chatgpt`, `claude`, `gemini`, `text`) wird aus dem Dateinamen erkannt oder als zweites Argument übergeben. Die Vault-Map trägt das visuelle Pendant dieses Wegs: den Import-Dialog hinter dem ↓-Button in der Topbar.
+Ein Fakt pro Zeile; Bullets, Nummerierung und JSON-String-Arrays funktionieren alle. Das Quell-Label (`chatgpt`, `claude`, `gemini`, `text`) wird aus dem Dateinamen erkannt oder als zweites Argument übergeben. Die [Weboberfläche](Web-UI#deutsch) trägt das visuelle Pendant dieses Wegs: den Dialog hinter **Import** in der Navigation.
 
 ### 2. Komplette Chat-History (conversations.json)
 
@@ -118,7 +118,7 @@ Scannt das Arbeitsverzeichnis nach `CLAUDE.md`, `AGENTS.md`, `.cursorrules` und 
 bastra import vault <dir> [label]
 ```
 
-Importiert einen ganzen Ordner fremder Memory-Dateien in einem Befehl — die Ausnahme vom Review-Gate, gedacht für Bulk-Migrationen einer bestehenden vault-artigen Sammlung. Ein toleranter Claude-Code-Adapter liest beide Frontmatter-Varianten, Dateien mit und ohne Wikilinks sowie frontmatter-lose Legacy-Notizen; alles andere fängt ein generischer Markdown-Adapter ab (Titel aus erster H1 oder Dateiname). Das Set landet isoliert unter `memories/imported/<label>/` mit namespaced ids und eigenem Scope: Nichts Bestehendes wird gelesen oder verändert, Re-Import ist idempotent, und das Löschen dieses einen Ordners entfernt das ganze Set. Hand-gepflegte Index-Dateien werden als Navigation erkannt und übersprungen. Der Import-Dialog der Map hat eine passende Ordner-Sektion mit Verzeichnis-Picker.
+Importiert einen ganzen Ordner fremder Memory-Dateien in einem Befehl — die Ausnahme vom Review-Gate, gedacht für Bulk-Migrationen einer bestehenden vault-artigen Sammlung. Ein toleranter Claude-Code-Adapter liest beide Frontmatter-Varianten, Dateien mit und ohne Wikilinks sowie frontmatter-lose Legacy-Notizen; alles andere fängt ein generischer Markdown-Adapter ab (Titel aus erster H1 oder Dateiname). Das Set landet isoliert unter `memories/imported/<label>/` mit namespaced ids und eigenem Scope: Nichts Bestehendes wird gelesen oder verändert, Re-Import ist idempotent, und das Löschen dieses einen Ordners entfernt das ganze Set. Hand-gepflegte Index-Dateien werden als Navigation erkannt und übersprungen. Der Import-Dialog der [Weboberfläche](Web-UI#deutsch) hat eine passende Ordner-Sektion mit Verzeichnis-Picker.
 
 ### Das Review-Gate
 

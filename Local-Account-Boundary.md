@@ -4,11 +4,17 @@
 
 ## English
 
-On current main, the UI, task board and local task/app API are bound to the macOS account owning the vault directory. The daemon reads the directory's OS UID and requires its own effective UID to match. For a local TCP connection, the macOS-provided `/usr/sbin/lsof` reads the peer process UID and socket endpoints. Recall accepts only the exact reverse connection in `ESTABLISHED` state. The accepted server socket's own UID is never evidence about the client. Missing, conflicting, unavailable or timed-out identity data stays closed with HTTP 403; headers and cookies cannot supply identity.
+Since 1.2.0, on macOS, the [[web UI|Web UI]], the task board and the local task/app API are bound to the macOS account owning the vault directory (#1419). This account check exists only on macOS. The daemon reads the directory's OS UID and requires its own effective UID to match. For a local TCP connection, the macOS-provided `/usr/sbin/lsof` reads the peer process UID and socket endpoints. Recall accepts only the exact reverse connection in `ESTABLISHED` state. The accepted server socket's own UID is never evidence about the client. Missing, conflicting, unavailable or timed-out identity data stays closed with HTTP 403; headers and cookies cannot supply identity.
 
 The check follows the actual live socket and is reused for its keep-alive requests. Closing or reconnecting the socket loses that proof. A lookup has a 250 ms deadline, a 128 KiB output cap and a maximum of eight concurrent lookups per process; excess work is rejected without a queue. No administrator change, native add-on or new system account is involved. If OS inspection is unavailable, the protected interface remains closed.
 
 The assistant-address gateway (`http://<name>/`, such as `http://jarvis/`) checks the browser connection before forwarding. The daemon also checks its own immediate peer. Ordinary hooks and recall without task credentials do not run this lookup. Mapped task credentials activate the same boundary for private task cards attached to hook, REST and MCP replies, before reading/reconciling task data. Native stdio MCP and bridge processes check their own effective UID against the vault owner; an unknown or different owner cannot initialise private task access or background task work. Existing Host, loopback, token, forwarding-header, Origin/CSRF and board-session checks still apply. See [[Proxy Authentication]] and [[Proactive Tasks]].
+
+### What this means in practice
+
+- **macOS:** the web UI is on by default and answers only to programs of the vault owner's account. Once a connection is confirmed, the web UI also shows private memories, vault care notes of private memories and the details of linked private targets. Live updates show private memories only to confirmed callers.
+- **Linux and other systems:** there is no account check. The web UI is off until you switch it on and never shows private memories there. Loopback does not prove which OS user is connecting, so on a computer with several user accounts keep the web UI off (`bastra config set ui.enabled false`).
+- Every program running under your own account counts as you. This boundary does not protect you from software you run yourself.
 
 ### Measured cost
 
@@ -30,11 +36,17 @@ Apple's [getpeereid manual](https://developer.apple.com/library/archive/document
 
 ## Deutsch
 
-Auf dem aktuellen main sind Oberfläche, Aufgaben-Brett und lokale Aufgaben-/App-Schnittstelle an das macOS-Konto gebunden, dem das Vault-Verzeichnis gehört. Der Daemon liest die OS-UID des Verzeichnisses; seine eigene effektive UID muss übereinstimmen. Bei einer lokalen TCP-Verbindung liest das macOS-Bordmittel `/usr/sbin/lsof` die UID des Gegenprozesses und die Socket-Endpunkte. Recall akzeptiert ausschließlich die genaue Gegenrichtung der Verbindung im Zustand `ESTABLISHED`. Die eigene UID des angenommenen Server-Sockets ist niemals ein Beleg für das Konto des Clients. Fehlende, widersprüchliche, nicht verfügbare oder zu spät gelieferte Identitätsdaten bleiben mit HTTP 403 geschlossen; Header und Cookies können die Identität nicht liefern.
+Seit 1.2.0 sind unter macOS die [Weboberfläche](Web-UI#deutsch), das Aufgaben-Brett und die lokale Aufgaben-/App-Schnittstelle an das macOS-Konto gebunden, dem das Vault-Verzeichnis gehört (#1419). Diese Kontoprüfung gibt es nur unter macOS. Der Daemon liest die OS-UID des Verzeichnisses; seine eigene effektive UID muss übereinstimmen. Bei einer lokalen TCP-Verbindung liest das macOS-Bordmittel `/usr/sbin/lsof` die UID des Gegenprozesses und die Socket-Endpunkte. Recall akzeptiert ausschließlich die genaue Gegenrichtung der Verbindung im Zustand `ESTABLISHED`. Die eigene UID des angenommenen Server-Sockets ist niemals ein Beleg für das Konto des Clients. Fehlende, widersprüchliche, nicht verfügbare oder zu spät gelieferte Identitätsdaten bleiben mit HTTP 403 geschlossen; Header und Cookies können die Identität nicht liefern.
 
 Die Prüfung ist an den tatsächlich lebenden Socket gebunden und gilt auch für dessen weitere Keep-alive-Anfragen. Schließen oder erneutes Verbinden verliert diesen Beleg. Ein Lookup hat eine Frist von 250 ms, höchstens 128 KiB Ausgabe und maximal acht parallele Lookups pro Prozess; darüber wird ohne Warteschlange abgelehnt. Es gibt weder Admin-Eingriff noch natives Zusatzmodul oder neues Systemkonto. Ist die OS-Prüfung nicht verfügbar, bleibt die geschützte Schnittstelle geschlossen.
 
 Der Gateway für die Assistenten-Adresse (`http://<name>/`, etwa `http://jarvis/`) prüft die Browser-Verbindung vor dem Weiterleiten. Der Daemon prüft zusätzlich seine eigene unmittelbare Gegenseite. Gewöhnliche Hooks und Recall ohne Aufgaben-Zugangsdaten starten keinen Lookup. Gemappte Aufgaben-Zugangsdaten aktivieren dieselbe Grenze für private Aufgabenkarten in Hook-, REST- und MCP-Antworten, bevor Aufgabendaten gelesen oder abgeglichen werden. Native Stdio-MCP- und Bridge-Prozesse vergleichen ihre eigene effektive UID mit dem Vault-Eigentümer; ein unbekannter oder anderer Eigentümer erlaubt weder Initialisierung privater Aufgaben-Zugriffe noch Aufgaben-Hintergrundarbeit. Die bestehenden Host-, Loopback-, Token-, Weiterleitungsheader-, Origin-/CSRF- und Brett-Sitzungsprüfungen gelten weiter. Siehe [[Proxy Authentication]] und [[Proactive Tasks]].
+
+### Was das praktisch bedeutet
+
+- **macOS:** Die Weboberfläche ist standardmäßig an und antwortet nur Programmen des Kontos, dem der Vault gehört. Nach bestätigter Prüfung einer Verbindung zeigt sie auch private Memories, Vault-Pflege-Notizen privater Memories und die Details verlinkter privater Ziele. Live-Updates zeigen private Memories nur bestätigten Aufrufern.
+- **Linux und andere Systeme:** Es gibt keine Kontoprüfung. Die Weboberfläche bleibt aus, bis du sie einschaltest, und zeigt dort nie private Memories. Loopback beweist nicht, welcher OS-Benutzer sich verbindet; auf einem Rechner mit mehreren Benutzerkonten die Weboberfläche deshalb ausgeschaltet lassen (`bastra config set ui.enabled false`).
+- Jedes Programm, das unter deinem eigenen Konto läuft, gilt als du. Diese Grenze schützt nicht vor Software, die du selbst ausführst.
 
 ### Gemessene Kosten
 

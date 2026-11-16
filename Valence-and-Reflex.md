@@ -29,7 +29,7 @@ Routine saves carry neither field — the assistant never invents them. On overw
 
 - **Slower forgetting** — the effective expiration window is `days × (1 + salience)`: a `salience: 1` memory lives twice as long before aging to stale/expired. Emotional memories fade last.
 - **Ranking (shadow-first)** — a bounded score multiplier (`1 + salience × cap`, cap default `0.25`) runs in **shadow mode**: the would-be re-ranking is logged as `salience_shadow` on recall telemetry, but served results stay untouched. `npm run salience-lift` (eval workspace) joins the shadow logs with engagement episodes; only after a measured positive lift is the multiplier switched live via `BASTRA_SALIENCE_RANK=live`. Same discipline as the trust multiplier (#160).
-- **Visible feeling** — in the [[Vault Map]], salient memories glow: the aura scales with salience (size-independent, visible zoomed out) and takes the emotion's color — green (success), red (frustration), amber (risk).
+- **Visible feeling** — in the vault views of the [[web UI|Web UI]], salient memories glow: the aura scales with salience (size-independent, visible zoomed out) and takes the emotion's color — green (success), red (frustration), amber (risk).
 
 ### Reflex — memories that fire without a query
 
@@ -45,7 +45,7 @@ Routine saves carry neither field — the assistant never invents them. On overw
 ### Completing the model — consolidation & heat
 
 - **Episodic → semantic** — when ≥3 project-facts share a scope+topic and are all older than 30 days, the curator proposes a `<consolidation-candidate>`: distill ONE lesson (linking the episodes via wikilinks) together with the user. The episodes stay; regular decay handles their fade — sleep-style consolidation, no LLM inside the daemon.
-- **Usage heat** — the per-memory usage counters (#154) are joined into `GET /api/v1/graph` as a `heat` value (0–1, log-scaled): often-applied memories carry a bright core in the map. Heat is the second demand clock next to valence.
+- **Usage heat** — the per-memory usage counters (#154) are joined into `GET /api/v1/graph` as a `heat` value (0–1, log-scaled): often-applied memories carry a bright core in the web UI's vault views. Heat is the second demand clock next to valence.
 
 ### Environment knobs
 
@@ -90,7 +90,7 @@ Routine-Saves tragen keines der Felder — der Assistent erfindet sie nie. Bei O
 
 - **Langsameres Vergessen** — das effektive Ablauffenster ist `Tage × (1 + salience)`: ein Memory mit `salience: 1` lebt doppelt so lang, bevor es zu stale/expired altert. Emotionale Erinnerungen verblassen zuletzt.
 - **Ranking (shadow-first)** — ein begrenzter Score-Multiplikator (`1 + salience × cap`, Cap default `0.25`) läuft im **Shadow-Modus**: Die Would-be-Reihenfolge wird als `salience_shadow` in die Recall-Telemetrie geloggt, die servierten Ergebnisse bleiben unangetastet. `npm run salience-lift` (eval-Workspace) joint die Shadow-Logs mit Engagement-Episoden; erst nach gemessenem positivem Lift wird via `BASTRA_SALIENCE_RANK=live` scharf geschaltet. Gleiche Disziplin wie beim Trust-Multiplier (#160).
-- **Sichtbares Gefühl** — in der [[Vault Map]] glühen saliente Memories: Die Aura skaliert mit der Salience (größenunabhängig, auch rausgezoomt sichtbar) und trägt die Emotionsfarbe — grün (success), rot (frustration), amber (risk).
+- **Sichtbares Gefühl** — in den Vault-Ansichten der [Weboberfläche](Web-UI#deutsch) glühen saliente Memories: Die Aura skaliert mit der Salience (größenunabhängig, auch rausgezoomt sichtbar) und trägt die Emotionsfarbe — grün (success), rot (frustration), amber (risk).
 
 ### Reflex — Memories, die ohne Suchanfrage feuern
 
@@ -106,7 +106,7 @@ Routine-Saves tragen keines der Felder — der Assistent erfindet sie nie. Bei O
 ### Das Modell vervollständigen — Konsolidierung & Heat
 
 - **Episodisch → semantisch** — teilen ≥3 project-facts Scope+Topic und sind alle älter als 30 Tage, schlägt der Curator einen `<consolidation-candidate>` vor: gemeinsam mit dem User EINE Lesson destillieren (Episoden per Wikilink verlinkt). Die Episoden bleiben; das reguläre Altern erledigt ihr Verblassen — Konsolidierung wie im Schlaf, ohne LLM im Daemon.
-- **Usage-Heat** — die Nutzungszähler pro Memory (#154) fließen als `heat`-Wert (0–1, log-skaliert) in `GET /api/v1/graph`: Oft angewandte Memories tragen in der Map einen hellen Kern. Heat ist die zweite Nachfrage-Uhr neben der Valenz.
+- **Usage-Heat** — die Nutzungszähler pro Memory (#154) fließen als `heat`-Wert (0–1, log-skaliert) in `GET /api/v1/graph`: Oft angewandte Memories tragen in den Vault-Ansichten der Weboberfläche einen hellen Kern. Heat ist die zweite Nachfrage-Uhr neben der Valenz.
 
 ### Environment-Schalter
 
