@@ -25,6 +25,10 @@ The second command already runs 1.2.0 and does the re-registration and restart. 
 
 What changes with 1.2.0: [[Proactive Tasks]] are on by default (an explicit earlier opt-out stays), local state moves once into the [[Local App Database]], and the [[Web UI]] is the new UI v2 (on macOS on by default, on Linux off until you switch it on). See the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
+### Updating to 1.2.1
+
+1.2.1 is a security and bug-fix release. Run `bastra update`, then restart your AI clients. There is nothing to migrate and no default values change. If you are still on 1.1.8 with an `npm install -g bastra-recall` install, you still need the one-time manual command from the section above first.
+
 ### TL;DR
 
 ```bash
@@ -39,7 +43,7 @@ Running `bastra` with **no arguments** prints a one-shot status panel:
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  1.2.0  ✓ up to date
+  version  1.2.1  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories
@@ -144,6 +148,10 @@ Der zweite Befehl läuft schon mit 1.2.0 und erledigt Neuregistrierung und Neust
 
 Was sich mit 1.2.0 ändert: [Aufgaben](Proactive-Tasks#deutsch) sind standardmäßig an (eine ausdrückliche frühere Abschaltung bleibt), lokaler Zustand zieht einmalig in die [lokale App-Datenbank](Local-App-Database#deutsch) um, und die [Weboberfläche](Web-UI#deutsch) ist die neue UI v2 (unter macOS standardmäßig an, unter Linux aus, bis du sie einschaltest). Siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
+### Update auf 1.2.1
+
+1.2.1 ist ein Sicherheits- und Fehlerbehebungs-Release. `bastra update` ausführen, danach die KI-Clients neu starten. Es ist nichts zu migrieren, und keine Standardwerte ändern sich. Wer noch auf 1.1.8 mit einer Installation über `npm install -g bastra-recall` ist, braucht weiter zuerst den einmaligen Handbefehl aus dem Abschnitt darüber.
+
 ### TL;DR
 
 ```bash
@@ -158,7 +166,7 @@ bastra config set update.mode auto  # freihändige Updates am Session-Start akti
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  1.2.0  ✓ up to date
+  version  1.2.1  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories

@@ -4,7 +4,7 @@
 
 ## English
 
-This is a compact reference for version 1.2.0. Response metadata such as `score_kind`, `score_arms`, `score_version` and `revision` matters when interpreting results; consult [[How Recall Works]] and the linked tool schema.
+This is a compact reference for version 1.2.1. Response metadata such as `score_kind`, `score_arms`, `score_version` and `revision` matters when interpreting results; consult [[How Recall Works]] and the linked tool schema.
 
 The daemon exposes these tools over MCP (to AI clients) and REST (`POST /api/v1/<tool>`). The maintained schemas are split into [memory tool definitions](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) and their neighbouring definition modules.
 
@@ -107,7 +107,7 @@ Returns `{ id, file_path, created, updated }`.
 
 ## Deutsch
 
-Dies ist eine Kurzreferenz zur Version 1.2.0. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
+Dies ist eine Kurzreferenz zur Version 1.2.1. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
 
 Der Daemon stellt diese Tools über MCP (für AI-Clients) und REST (`POST /api/v1/<tool>`) bereit. Die gepflegten Schemas sind in [Memory-Tool-Definitionen](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) und benachbarte Definitionsmodule aufgeteilt.
 

@@ -13,7 +13,7 @@ The assistant-address gateway (`http://<name>/`, such as `http://jarvis/`) check
 ### What this means in practice
 
 - **macOS:** the web UI is on by default and answers only to programs of the vault owner's account. Once a connection is confirmed, the web UI also shows private memories, vault care notes of private memories and the details of linked private targets. Live updates show private memories only to confirmed callers.
-- **Linux and other systems:** there is no account check. The web UI is off until you switch it on and never shows private memories there. Loopback does not prove which OS user is connecting, so on a computer with several user accounts keep the web UI off (`bastra config set ui.enabled false`).
+- **Linux and other systems:** there is no account check. The web UI is off until you switch it on and never shows private memories there. Loopback does not prove which OS user is connecting, so on a computer with several user accounts keep the web UI off (`bastra config set ui.enabled false`). On Linux, Recall cannot yet check which local user account a request comes from. Run it there only on a computer with a single user.
 - Every program running under your own account counts as you. This boundary does not protect you from software you run yourself.
 
 ### Measured cost
@@ -45,7 +45,7 @@ Der Gateway für die Assistenten-Adresse (`http://<name>/`, etwa `http://jarvis/
 ### Was das praktisch bedeutet
 
 - **macOS:** Die Weboberfläche ist standardmäßig an und antwortet nur Programmen des Kontos, dem der Vault gehört. Nach bestätigter Prüfung einer Verbindung zeigt sie auch private Memories, Vault-Pflege-Notizen privater Memories und die Details verlinkter privater Ziele. Live-Updates zeigen private Memories nur bestätigten Aufrufern.
-- **Linux und andere Systeme:** Es gibt keine Kontoprüfung. Die Weboberfläche bleibt aus, bis du sie einschaltest, und zeigt dort nie private Memories. Loopback beweist nicht, welcher OS-Benutzer sich verbindet; auf einem Rechner mit mehreren Benutzerkonten die Weboberfläche deshalb ausgeschaltet lassen (`bastra config set ui.enabled false`).
+- **Linux und andere Systeme:** Es gibt keine Kontoprüfung. Die Weboberfläche bleibt aus, bis du sie einschaltest, und zeigt dort nie private Memories. Loopback beweist nicht, welcher OS-Benutzer sich verbindet; auf einem Rechner mit mehreren Benutzerkonten die Weboberfläche deshalb ausgeschaltet lassen (`bastra config set ui.enabled false`). Unter Linux kann Recall noch nicht prüfen, von welchem lokalen Benutzerkonto eine Anfrage kommt. Betreibe es dort nur auf einem Rechner mit einem einzigen Benutzer.
 - Jedes Programm, das unter deinem eigenen Konto läuft, gilt als du. Diese Grenze schützt nicht vor Software, die du selbst ausführst.
 
 ### Gemessene Kosten

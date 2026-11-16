@@ -4,7 +4,7 @@
 
 ## English
 
-**Version 1.2.0** adds tasks and reminders that are on for everyone, agents' final reports in Recall, and the rebuilt [[web UI|Web UI]] (UI v2, on by default on macOS). Tasks arise in conversation, your instruction in chat is the approval, due tasks can show up as Mac notifications and in the chat you last used. Local state moves once into the [[Local App Database]]; memories stay Markdown. Node 22.22 to 26 are supported. Updating from 1.1.8 with an `npm install -g bastra-recall` install needs one extra step; see [[Updating]]. All changes: [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
+**Version 1.2.0** adds tasks and reminders that are on for everyone, agents' final reports in Recall, and the rebuilt [[web UI|Web UI]] (UI v2, on by default on macOS). Tasks arise in conversation, your instruction in chat is the approval, due tasks can show up as Mac notifications and in the chat you last used. Local state moves once into the [[Local App Database]]; memories stay Markdown. Node 22.22 to 26 are supported. Updating from 1.1.8 with an `npm install -g bastra-recall` install needs one extra step; see [[Updating]]. Version 1.2.1 brings security and bug fixes, no new features. All changes: [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
 **Tested clients:** Claude Code (CLI), Codex (CLI), Claude Desktop, ChatGPT (web and phone app, over remote MCP) and the ChatGPT desktop app with Codex. Other MCP clients may work but are not tested; they are added once they are tested. **Platforms:** macOS is supported. On Linux the test suite runs in CI, but real use is not yet properly tested; that follows. Windows is an experimental preparation and not part of 1.2.0.
 
@@ -12,7 +12,7 @@
 
 Bastra Recall keeps preferences, decisions and lessons in readable Markdown files on your computer. Connected assistants can retrieve that context in later sessions; supported integrations also help them save and recall during normal work.
 
-**Version 1.2.0 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.2.1 is available.** Start with the [README](https://github.com/n0mad-ai/bastra-recall#install) for installation and the [support matrix](https://github.com/n0mad-ai/bastra-recall#supported-surfaces) for each app’s tested status. Published downloads are in the [latest release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Start here
 
@@ -65,7 +65,7 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 ## Deutsch
 
-**Version 1.2.0** bringt Aufgaben und Erinnerungen, die für alle an sind, Abschlussberichte der Agenten in Recall und die neu gebaute [Weboberfläche](Web-UI#deutsch) (UI v2, unter macOS standardmäßig an). Aufgaben entstehen im Gespräch, deine Anweisung im Chat ist die Freigabe, fällige Aufgaben können als Mac-Mitteilung und im zuletzt benutzten Chat erscheinen. Lokaler Zustand zieht einmalig in die [lokale App-Datenbank](Local-App-Database#deutsch) um; Memories bleiben Markdown. Unterstützt werden Node 22.22 bis 26. Wer von 1.1.8 kommt und mit `npm install -g bastra-recall` installiert hat, braucht beim Update einen zusätzlichen Schritt; siehe [Aktualisieren](Updating#deutsch). Alle Änderungen: [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
+**Version 1.2.0** bringt Aufgaben und Erinnerungen, die für alle an sind, Abschlussberichte der Agenten in Recall und die neu gebaute [Weboberfläche](Web-UI#deutsch) (UI v2, unter macOS standardmäßig an). Aufgaben entstehen im Gespräch, deine Anweisung im Chat ist die Freigabe, fällige Aufgaben können als Mac-Mitteilung und im zuletzt benutzten Chat erscheinen. Lokaler Zustand zieht einmalig in die [lokale App-Datenbank](Local-App-Database#deutsch) um; Memories bleiben Markdown. Unterstützt werden Node 22.22 bis 26. Wer von 1.1.8 kommt und mit `npm install -g bastra-recall` installiert hat, braucht beim Update einen zusätzlichen Schritt; siehe [Aktualisieren](Updating#deutsch). Version 1.2.1 bringt Sicherheits- und Fehlerkorrekturen, keine neuen Funktionen. Alle Änderungen: [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
 
 **Getestete Clients:** Claude Code (CLI), Codex (CLI), Claude Desktop, ChatGPT (Web und Handy-App, über Remote-MCP) und die ChatGPT-Desktop-App mit Codex. Andere MCP-Clients können funktionieren, sind aber nicht getestet; sie werden aufgenommen, sobald sie getestet sind. **Plattformen:** macOS wird unterstützt. Unter Linux läuft die Testsuite in der CI, im echten Einsatz ist es aber noch nicht richtig getestet; das wird nachgeholt. Windows ist eine experimentelle Vorbereitung und nicht Teil von 1.2.0.
 
@@ -73,7 +73,7 @@ For examples and troubleshooting, use the [usage guide](https://github.com/n0mad
 
 Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Markdown-Dateien auf deinem Rechner. Verbundene Assistenten können diesen Kontext in späteren Sitzungen abrufen; unterstützte Integrationen helfen außerdem beim Speichern und Erinnern während der Arbeit.
 
-**Version 1.2.0 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
+**Version 1.2.1 ist verfügbar.** Die [README](https://github.com/n0mad-ai/bastra-recall#installation) führt durch die Einrichtung; die [Support-Matrix](https://github.com/n0mad-ai/bastra-recall#unterstützte-oberflächen) nennt den Prüfstatus jeder App. Veröffentlichte Downloads stehen im [aktuellen Release](https://github.com/n0mad-ai/bastra-recall/releases/latest).
 
 ### Hier anfangen
 

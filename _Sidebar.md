@@ -1,6 +1,6 @@
 # Navigation
 
-## English — 1.2.0
+## English — 1.2.1
 
 - [[Home]]
 - [[Web UI]]
@@ -46,7 +46,7 @@
 - [[Learned Bridges]]
 - [[Release Check]]
 
-## Deutsch — 1.2.0
+## Deutsch — 1.2.1
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
 - [Weboberfläche](https://github.com/n0mad-ai/bastra-recall/wiki/Web-UI#deutsch)

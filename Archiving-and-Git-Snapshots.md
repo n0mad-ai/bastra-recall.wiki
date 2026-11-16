@@ -20,7 +20,7 @@ bastra archive reconcile --yes
 
 ### Archiving rm
 
-For eligible rm-only commands (optionally with supported cd/Git acts), the hook puts Bastra's shim before rm and allows the reversible form. Targets move to `~/.bastra/archive`; temporary directories are really removed. Root, home and system directories are refused. Mixed commands, file-writing redirection, sudo/absolute/remote rm, rm/PATH redefinitions and unsupported forms keep the safety warning. User permission rules still apply.
+For eligible rm-only commands (optionally with supported cd/Git acts), the hook puts Bastra's shim before rm and allows the reversible form. Targets move to `~/.bastra/archive`; `BASTRA_ARCHIVE_DIR` sets another archive directory. It must belong to your own user. If it is yours but open to others, Recall closes it to you alone and uses it. Recall does not use a directory or link that belongs to another account, or a directory that directly holds a link or an entry of another account (this also covers a link you made there yourself). Then nothing is archived and nothing is removed, and the message names the entry; move it out of the archive directory to use the archive again. Temporary directories are really removed. Root, home and system directories are refused. Mixed commands, file-writing redirection, sudo/absolute/remote rm, rm/PATH redefinitions and unsupported forms keep the safety warning. User permission rules still apply.
 
 Default retention is one day for junk, two for Git-tracked and other user entries; `archive.retain` / `BASTRA_ARCHIVE_RETAIN` control user retention. The daemon checks expiry hourly. Limits:
 
@@ -70,7 +70,7 @@ bastra archive reconcile --yes
 
 ### Archivierendes rm
 
-Bei geeigneten rm-only-Befehlen (optional mit unterstützten cd-/Git-Aktionen) setzt der Hook Bastras Shim vor rm und erlaubt die rückgängig machbare Form. Ziele wandern nach `~/.bastra/archive`; temporäre Ordner werden tatsächlich entfernt. Root-, Home- und Systemordner werden verweigert. Gemischte Befehle, dateischreibende Umleitungen, sudo/absolutes/entferntes rm, rm-/PATH-Umdefinitionen und nicht unterstützte Formen behalten die Sicherheitswarnung. Nutzerberechtigungsregeln gelten weiterhin.
+Bei geeigneten rm-only-Befehlen (optional mit unterstützten cd-/Git-Aktionen) setzt der Hook Bastras Shim vor rm und erlaubt die rückgängig machbare Form. Ziele wandern nach `~/.bastra/archive`; `BASTRA_ARCHIVE_DIR` legt ein anderes Archivverzeichnis fest. Es muss dem eigenen Benutzer gehören. Gehört es dir, ist aber für andere offen, schließt Recall es für dich allein und nutzt es. Nicht genutzt wird ein Verzeichnis oder Link, das einem anderen Konto gehört, oder ein Verzeichnis, in dem direkt ein Link oder ein Eintrag eines anderen Kontos liegt (das gilt auch für einen Link, den du selbst dort angelegt hast). Dann wird nichts archiviert und nichts gelöscht, und die Meldung nennt den Eintrag; verschiebe ihn aus dem Archivverzeichnis, um das Archiv wieder zu nutzen. Temporäre Ordner werden tatsächlich entfernt. Root-, Home- und Systemordner werden verweigert. Gemischte Befehle, dateischreibende Umleitungen, sudo/absolutes/entferntes rm, rm-/PATH-Umdefinitionen und nicht unterstützte Formen behalten die Sicherheitswarnung. Nutzerberechtigungsregeln gelten weiterhin.
 
 Standardaufbewahrung ist ein Tag für Junk, zwei für Git-getrackte und andere Nutzereinträge; `archive.retain` / `BASTRA_ARCHIVE_RETAIN` steuern Nutzeraufbewahrung. Der Daemon prüft Ablauf stündlich. Grenzen:
 
