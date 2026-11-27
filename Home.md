@@ -32,7 +32,7 @@ Bastra Recall keeps preferences, decisions and lessons in readable Markdown file
 | See activity in Claude Code and Codex | [[Statusline]] |
 | Receive saved rules, confirm chat proposals and review lasting guidance | [[Rulebook]] |
 | Manage tasks and execution authorized in chat | [[Proactive Tasks]] |
-| Read reports, open questions and progress | [Task reports](Proactive-Tasks#task-reports) |
+| Read your agents' final reports | [Task reports](Proactive-Tasks#task-reports) |
 | Receive due tasks in the active Claude Code or attached Codex CLI chat | [[Active Chat Notifications]] |
 | Watch local project, worktree, task-phase and metadata state | [[Local Task State Adapters]] |
 | Integrate a local task app | [[Local Task App API]] |
@@ -95,7 +95,7 @@ Bastra Recall bewahrt Vorlieben, Entscheidungen und Erkenntnisse als lesbare Mar
 | Aktivität in Claude Code und Codex sehen | [[Statusline]] |
 | Gespeicherte Regeln empfangen, Chat-Vorschläge bestätigen und dauerhafte Vorgaben prüfen | [[Rulebook]] |
 | Aufgaben und im Chat beauftragte Ausführung nutzen | [Proaktive Aufgaben](Proactive-Tasks#deutsch) |
-| Berichte, offene Rückfragen und Fortschritt lesen | [Aufgabenberichte](Proactive-Tasks#aufgabenberichte) |
+| Abschlussberichte deiner Agenten lesen | [Aufgabenberichte](Proactive-Tasks#aufgabenberichte) |
 | Fällige Aufgaben im aktiven Claude-Code- oder angebundenen Codex-CLI-Chat empfangen | [Einrichtung und Grenzen](Active-Chat-Notifications#deutsch) |
 | Lokale Projekt-, Worktree-, Aufgabenphasen- und Metadatenzustände beobachten | [[Local Task State Adapters]] |
 | Eine lokale Aufgaben-App anbinden | [[Lokale Aufgaben-App-Schnittstelle|Local Task App API]] |

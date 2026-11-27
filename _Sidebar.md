@@ -5,7 +5,7 @@
 - [[Home]]
 - [[Web UI]]
 - [[Proactive Tasks]]
-- [Task reports and progress](Proactive-Tasks#task-reports)
+- [Task reports](Proactive-Tasks#task-reports)
 - [[Active chats: Claude Code + Codex CLI|Active-Chat-Notifications]]
 - [[Local Task State Adapters]]
 - [[Local Task App API]]
@@ -51,7 +51,7 @@
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
 - [Weboberfläche](https://github.com/n0mad-ai/bastra-recall/wiki/Web-UI#deutsch)
 - [Aufgaben: Ausführen mit Freigabe im Chat](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks#deutsch)
-- [Aufgabenberichte und Fortschritt](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks#aufgabenberichte)
+- [Aufgabenberichte](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks#aufgabenberichte)
 - [Aktive Chats: Claude Code + Codex CLI](https://github.com/n0mad-ai/bastra-recall/wiki/Active-Chat-Notifications#deutsch)
 - [Lokale Aufgaben-Zustandsadapter](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-State-Adapters#deutsch)
 - [Lokale Aufgaben-App-Schnittstelle](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-App-API)
