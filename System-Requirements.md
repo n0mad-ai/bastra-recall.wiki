@@ -10,9 +10,9 @@ Start with the [guided installer](https://github.com/n0mad-ai/bastra-recall#inst
 |---|---|
 | macOS — Apple Silicon and Intel | Supported: Homebrew or npm, optional LaunchAgent, Claude Desktop extension and compiled hook client |
 | Linux — x86_64 and arm64 | Not yet tested in real use; the test suite runs on Linux in CI, real-use testing follows. Daemon, CLI, MCP and hooks through npm. No macOS account check for the web UI and tasks, no Mac notifications, no macOS LaunchAgent, `.mcpb` extension installation, `open_document` or Homebrew install path |
-| Windows | Experimental preparation only, not part of 1.2.0. npm daemon, CLI and MCP paths with opt-in Task Scheduler autostart are prepared; real Windows use is not validated |
+| Windows | Experimental preparation only, not part of 1.3.0. npm daemon, CLI and MCP paths with opt-in Task Scheduler autostart are prepared; real Windows use is not validated |
 
-Since 1.2.0, **Node 22.22 or newer** is required; supported are Node 22.22 to 26. Check with `node --version` and update Node before updating Recall. On supported platforms, the MCP forwarder starts the shared daemon when needed. On macOS, `bastra autostart on` optionally keeps it running; it is not required for normal MCP use.
+Since 1.3.0, **Node 24.16 or newer** is required. The supported range is Node 24.16 to 26. The Node.js 24 binaries require macOS 13.5 or later on Mac. Check with `node --version` and update Node before updating Recall. On supported platforms, the MCP forwarder starts the shared daemon when needed. On macOS, `bastra autostart on` optionally keeps it running; it is not required for normal MCP use.
 
 ### Choose a search mode
 
@@ -44,9 +44,9 @@ Beginne mit dem [geführten Installer](https://github.com/n0mad-ai/bastra-recall
 |---|---|
 | macOS — Apple Silicon und Intel | Unterstützt: Homebrew oder npm, optionaler LaunchAgent, Claude-Desktop-Extension und kompilierter Hook-Client |
 | Linux — x86_64 und arm64 | Im echten Einsatz noch nicht getestet; die Testsuite läuft in der CI unter Linux, Tests im echten Einsatz folgen. Daemon, CLI, MCP und Hooks über npm. Keine macOS-Kontoprüfung für Weboberfläche und Aufgaben, keine Mac-Mitteilungen, kein macOS-LaunchAgent, keine `.mcpb`-Extension-Installation, kein `open_document` oder Homebrew-Installationsweg |
-| Windows | Nur experimentell vorbereitet, nicht Teil von 1.2.0. Daemon, CLI und MCP über npm mit optionalem Task-Scheduler-Autostart sind vorbereitet; echter Windows-Einsatz ist nicht geprüft |
+| Windows | Nur experimentell vorbereitet, nicht Teil von 1.3.0. Daemon, CLI und MCP über npm mit optionalem Task-Scheduler-Autostart sind vorbereitet; echter Windows-Einsatz ist nicht geprüft |
 
-Seit 1.2.0 ist **Node 22.22 oder neuer** Pflicht; unterstützt werden Node 22.22 bis 26. Mit `node --version` prüfen und Node vor dem Recall-Update aktualisieren. Auf unterstützten Plattformen startet der MCP-Forwarder den gemeinsamen Daemon bei Bedarf. Auf macOS hält `bastra autostart on` ihn optional dauerhaft bereit; für normale MCP-Nutzung ist das nicht erforderlich.
+Seit 1.3.0 ist **Node 24.16 oder neuer** Pflicht. Unterstützt werden Node 24.16 bis 26. Auf dem Mac setzen die Node.js-24-Binaries macOS 13.5 oder neuer voraus. Mit `node --version` prüfen und Node vor dem Recall-Update aktualisieren. Auf unterstützten Plattformen startet der MCP-Forwarder den gemeinsamen Daemon bei Bedarf. Auf macOS hält `bastra autostart on` ihn optional dauerhaft bereit; für normale MCP-Nutzung ist das nicht erforderlich.
 
 ### Suchmodus wählen
 

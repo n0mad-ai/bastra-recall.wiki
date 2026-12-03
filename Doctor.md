@@ -4,9 +4,11 @@
 
 ## English
 
+Doctor identifies an existing Graphify setup without editing it. The tool-list line estimates the size for clients that load descriptions on demand and for those that load the complete catalog. The credential-redaction line shows the active setting.
+
 Run `bastra doctor` after installation or an update. `bastra doctor --fix` repairs registrations; it never enables intentionally disabled features.
 
-The **features** section lists hooks, Stop hook and skill for registered clients, memory language (unset means English), onboarding, semantic recall and reflex memories. Each off item names its enable command. Optional code awareness, change-impact hints, product docs, Commons, bridges and archiving appear as intentional opt-ins. The web UI line shows whether it is on; on macOS it is on by default, elsewhere off until you switch it on. This section does not change the exit code.
+The **features** section lists hooks, Stop hook and skill for registered clients, memory language (unset means English), onboarding, semantic recall and reflex memories. Each off item names its enable command. Optional code awareness, change-impact hints, product docs, bridges and archiving appear as intentional opt-ins. The web UI line shows whether it is on; on macOS it is on by default, elsewhere off until you switch it on. This section does not change the exit code.
 
 Doctor also reports narrowed MCP entries (`BASTRA_TOOL_SURFACE=search` removes write tools; `BASTRA_MCP_SESSION_CONTEXT=0` disables tool-start context). Edit the named client entry when that restriction is unintended.
 
@@ -30,9 +32,11 @@ If an existing `cli-settings.json` cannot be read, setting-writing commands stop
 
 ## Deutsch
 
+Doctor erkennt ein vorhandenes Graphify-Setup und lässt es unverändert. Die Zeile zur Werkzeugliste schätzt die Größe für Clients, die Beschreibungen bei Bedarf oder den gesamten Katalog laden. Die Zeile zur Zugangsdaten-Schwärzung zeigt den aktiven Wert.
+
 Führe nach Einrichtung oder Update `bastra doctor` aus. `bastra doctor --fix` repariert Registrierungen; absichtlich ausgeschaltete Funktionen werden nie eingeschaltet.
 
-Der Abschnitt **features** zeigt Hooks, Stop-Hook und Skill registrierter Clients, Memory-Sprache (ohne Einstellung Englisch), Onboarding, semantischen Recall und Reflex-Erinnerungen. Jeder ausgeschaltete Eintrag nennt seinen Einschaltbefehl. Optionale Code-Awareness, Change-Impact-Hinweise, Produkt-Doku, Commons, Bridges und Archivierung erscheinen als bewusste Opt-ins. Die Zeile zur Weboberfläche zeigt, ob sie an ist; unter macOS ist sie standardmäßig an, sonst aus, bis du sie einschaltest. Dieser Abschnitt ändert den Exit-Code nicht.
+Der Abschnitt **features** zeigt Hooks, Stop-Hook und Skill registrierter Clients, Memory-Sprache (ohne Einstellung Englisch), Onboarding, semantischen Recall und Reflex-Erinnerungen. Jeder ausgeschaltete Eintrag nennt seinen Einschaltbefehl. Optionale Code-Awareness, Change-Impact-Hinweise, Produkt-Doku, Bridges und Archivierung erscheinen als bewusste Opt-ins. Die Zeile zur Weboberfläche zeigt, ob sie an ist; unter macOS ist sie standardmäßig an, sonst aus, bis du sie einschaltest. Dieser Abschnitt ändert den Exit-Code nicht.
 
 Doctor meldet auch eingeschränkte MCP-Einträge (`BASTRA_TOOL_SURFACE=search` entfernt Schreibwerkzeuge; `BASTRA_MCP_SESSION_CONTEXT=0` deaktiviert Kontext beim ersten Tool-Aufruf). Bearbeite den genannten Client-Eintrag, wenn die Einschränkung unbeabsichtigt ist.
 

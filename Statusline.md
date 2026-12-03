@@ -70,7 +70,7 @@ Every segment takes `enabled: true|false` plus its own options:
 | `session` | session cost/tokens | `type: tokens \| cost \| both`, `costSource`, `showUnits` |
 | `today` | today's cost | `type: cost \| tokens \| both \| breakdown`, `showUnits` |
 | `block` | 5h billing block | `type, burnType, displayStyle` |
-| `weekly` | weekly usage | `displayStyle` |
+| `weekly` | weekly usage | `displayStyle`, `pace, barLength, spanDays, sleep` ([pace view](#weekly-pace-view)) |
 | `context` | context usage | `showPercentageOnly, displayStyle, autocompactBuffer, percentageMode: remaining \| used` |
 | `metrics` | turn metrics | `showResponseTime, showLastResponseTime, showDuration, showMessageCount, showLinesAdded, showLinesRemoved` |
 | `agent` | sub-agent | `showLabel` |
@@ -102,6 +102,41 @@ Minimal example — drop the cost segments, show the git SHA, split across two l
 ```
 
 Changes apply on the next render (a new prompt) — no rebuild needed. For the full set of themeable colors and display styles see the upstream engine, [owloops/claude-powerline](https://github.com/Owloops/claude-powerline).
+
+### Weekly pace view
+
+The `weekly` segment can show your weekly usage against an even pace instead of a plain fill. The view is off by default. Turn it on in the statusline config file (see above) with `pace: true` plus a bar style. The example shows only the `weekly` entry; because `display.lines` replaces the default lines, keep the other segments you want on that line:
+
+```json
+{
+  "display": {
+    "lines": [
+      { "segments": {
+        "weekly": {
+          "enabled": true,
+          "pace": true,
+          "displayStyle": "blocks-eighths",
+          "barLength": 28,
+          "spanDays": 2,
+          "sleep": { "start": 23, "end": 7 }
+        }
+      } }
+    ]
+  }
+}
+```
+
+The bar shows a window around a time mark (`┃`, or `|` for ASCII bars). The mark always sits in the middle and stands where an even pace across the week would be right now. The fill is what you have used: if it ends before the mark, the blue part up to the mark is the reserve you can still spend without getting ahead of pace; fill past the mark is usage ahead of pace. Used quota is drawn dark. The label is the weekly used percentage; this view does not show the time until the reset.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `pace` | `false` | Turns the pace view on. |
+| `displayStyle` | `text` | Bar style. With `text` the segment shows only the percentage, no bar. Any bar style works; the new style `blocks-eighths` fills in steps of 1/8 cell. |
+| `barLength` | `10` | Number of bar cells, 1 to 60. |
+| `spanDays` | `2` | Days shown on each side of the mark. Usage further ahead or behind runs to the edge of the bar. |
+| `sleep` | none | Local sleep hours as `{ "start": 23, "end": 7 }` (whole hours, may cross midnight). Sleeping hours are left out of the even pace, so the mark stands still at night. |
+
+Limits: the pace view exists only in the Claude Code status line with the styles `powerline`, `minimal` and `capsule`. The style `tui` ignores it, and the cmux panel and the Codex panel do not show it. The 50 % and 80 % warning colours of the normal weekly segment do not apply in the pace view; the segment keeps its theme colours. The bar colours follow the colour depth (`colorCompatibility`, `NO_COLOR`): without colours the bar is drawn without colour codes, and used quota and reserve then look the same. Contributed by @zzallirog ([#1761](https://github.com/n0mad-ai/bastra-recall/pull/1761)).
 
 ### 2. The progress line (`Calling bastra-recall …`)
 
@@ -175,7 +210,7 @@ are shown as unavailable, and no missing measurement is replaced with a fake zer
 
 `--design classic` preserves the first Neural Console; `--design orbital`
 selects the alien cockpit; `--design ember` selects the borderless ember field.
-All three read the same data and are independently selectable.
+All three read the same data and are independently selectable. In cmux follow mode, the panel returns to its waiting state when its Codex process exits, including without a final hook event. It stays open and follows a new session started in that pane. Reopen running panels after updating. [Live panel setup](https://github.com/n0mad-ai/bastra-recall/tree/main/packages/statusline#experimental-neural-console).
 
 Ember is borderless and structured by tinted bands: header, the Recall sieve
 with context and limits, a Recall row for the current activity, and a two-line
@@ -282,7 +317,11 @@ The shared vault count remains current across sessions. A matching fresh feed
 supplies in-flight stages. In all three themes, the activity signal follows the
 current Claude or Codex turn. A Codex final answer or completion event, or a Claude
 Stop hook, ends the signal immediately; fresh stage data, pending transcript tools
-and a tool completion afterglow cannot keep a finished turn moving. During a turn,
+and a tool completion afterglow cannot keep a finished turn moving. Claude Code
+fires no hook when you press Esc and fires StopFailure instead of Stop when an API
+error ends the turn. The panel treats StopFailure like Stop and otherwise takes the
+turn end from the session transcript: the turn's duration row, or the interrupt row
+Claude Code writes on Esc. The next turn is shown as working again. During a turn,
 the orbital core reacts to Recall tools and keeps a labelled five-second
 completion afterglow, so a fast call is visible even between refreshes. Unchanged
 rows are not redrawn; clocks and other changing values can still update while idle.
@@ -367,7 +406,7 @@ Jedes Segment nimmt `enabled: true|false` plus eigene Optionen:
 | `session` | Session-Kosten/Tokens | `type: tokens \| cost \| both`, `costSource`, `showUnits` |
 | `today` | Tageskosten | `type: cost \| tokens \| both \| breakdown`, `showUnits` |
 | `block` | 5h-Abrechnungsblock | `type, burnType, displayStyle` |
-| `weekly` | Wochenverbrauch | `displayStyle` |
+| `weekly` | Wochenverbrauch | `displayStyle`, `pace, barLength, spanDays, sleep` ([Tempo-Ansicht](#tempo-ansicht-der-wochennutzung)) |
 | `context` | Kontext-Auslastung | `showPercentageOnly, displayStyle, autocompactBuffer, percentageMode: remaining \| used` |
 | `metrics` | Turn-Metriken | `showResponseTime, showLastResponseTime, showDuration, showMessageCount, showLinesAdded, showLinesRemoved` |
 | `agent` | Sub-Agent | `showLabel` |
@@ -399,6 +438,41 @@ Minimal-Beispiel — Kosten-Segmente raus, Git-SHA zeigen, auf zwei Zeilen aufge
 ```
 
 Änderungen greifen beim nächsten Render (neuer Prompt) — kein Rebuild nötig. Für die komplette Palette an Theme-Farben und Display-Styles siehe die Upstream-Engine, [owloops/claude-powerline](https://github.com/Owloops/claude-powerline).
+
+### Tempo-Ansicht der Wochennutzung
+
+Das Segment `weekly` kann die Wochennutzung statt als einfache Füllung im Vergleich zu einem gleichmäßigen Tempo zeigen. Die Ansicht ist standardmäßig aus. Du schaltest sie in der Statusline-Config (siehe oben) mit `pace: true` und einem Balkenstil ein. Das Beispiel zeigt nur den Eintrag `weekly`; weil `display.lines` die Standardzeilen ersetzt, führe die übrigen gewünschten Segmente dieser Zeile mit auf:
+
+```json
+{
+  "display": {
+    "lines": [
+      { "segments": {
+        "weekly": {
+          "enabled": true,
+          "pace": true,
+          "displayStyle": "blocks-eighths",
+          "barLength": 28,
+          "spanDays": 2,
+          "sleep": { "start": 23, "end": 7 }
+        }
+      } }
+    ]
+  }
+}
+```
+
+Der Balken zeigt einen Ausschnitt um eine Zeitmarke (`┃`, bei ASCII-Balken `|`). Die Marke steht immer in der Mitte und dort, wo ein gleichmäßiges Tempo über die Woche jetzt stünde. Die Füllung ist dein Verbrauch: Endet sie vor der Marke, ist der blaue Teil bis zur Marke die Reserve, die du noch verbrauchen kannst, ohne dem Tempo vorauszulaufen. Füllung hinter der Marke ist Verbrauch vor dem Tempo. Verbrauchtes Kontingent ist dunkel gezeichnet. Die Zahl daneben ist der verbrauchte Wochenanteil in Prozent; die Zeit bis zum Reset zeigt diese Ansicht nicht.
+
+| Option | Standard | Bedeutung |
+|---|---|---|
+| `pace` | `false` | Schaltet die Tempo-Ansicht ein. |
+| `displayStyle` | `text` | Balkenstil. Mit `text` zeigt das Segment nur die Prozentzahl, keinen Balken. Jeder Balkenstil funktioniert; der neue Stil `blocks-eighths` füllt in Schritten von 1/8 Zelle. |
+| `barLength` | `10` | Anzahl der Balkenzellen, 1 bis 60. |
+| `spanDays` | `2` | Tage, die links und rechts der Marke sichtbar sind. Verbrauch, der weiter vor- oder zurückliegt, läuft bis an den Balkenrand. |
+| `sleep` | keiner | Schlafenszeit in Ortszeit als `{ "start": 23, "end": 7 }` (volle Stunden, darf über Mitternacht gehen). Schlafstunden zählen nicht zum gleichmäßigen Tempo, die Marke steht nachts still. |
+
+Grenzen: Die Tempo-Ansicht gibt es nur in der Claude-Code-Statuszeile mit den Stilen `powerline`, `minimal` und `capsule`. Der Stil `tui` ignoriert sie, das cmux-Panel und das Codex-Panel zeigen sie nicht. Die Warnfarben des normalen Wochensegments bei 50 % und 80 % gelten in der Tempo-Ansicht nicht; das Segment behält seine Theme-Farben. Die Balkenfarben folgen der Farbtiefe (`colorCompatibility`, `NO_COLOR`): Ohne Farben wird der Balken ohne Farbcodes gezeichnet, Verbrauch und Reserve sehen dann gleich aus. Beitrag von @zzallirog ([#1761](https://github.com/n0mad-ai/bastra-recall/pull/1761)).
 
 ### 2. Die Progress-Zeile (`Calling bastra-recall …`)
 
@@ -474,6 +548,8 @@ Unbekannte Zeilen werden ignoriert, nicht verfügbare Quellen als nicht verfügb
 angezeigt. Fehlende Messwerte werden nicht durch erfundene Nullen ersetzt.
 
 ### Experimentelle Neural Console
+
+Im cmux-Folgemodus kehrt das Panel beim Ende des Codex-Prozesses auch ohne letztes Hook-Ereignis in den Wartezustand zurück. Es bleibt offen und folgt einer neuen Sitzung im selben Pane. Öffne laufende Panels nach dem Update neu. [Einrichtung der Live-Panels](https://github.com/n0mad-ai/bastra-recall/tree/main/packages/statusline#experimentelle-neural-console).
 
 `--design classic` wählt die erste Neural Console, `--design orbital` das
 Alien-Cockpit und `--design ember` das randlose Glutfeld. Alle drei lesen dieselben
@@ -603,6 +679,11 @@ Aktivitätssignal dem aktuellen Claude- oder Codex-Turn. Eine finale Codex-Antwo
 oder ein Abschlussereignis beziehungsweise ein Claude-Stop-Hook beendet das
 Signal sofort; frische Phasendaten, ausstehende Transcript-Werkzeuge und der
 Nachklang eines Werkzeugabschlusses halten einen beendeten Turn nicht in Bewegung.
+Drückst du Esc, löst Claude Code keinen Hook aus, und beendet ein API-Fehler den
+Turn, kommt StopFailure statt Stop. Das Panel behandelt StopFailure wie Stop und
+liest das Turn-Ende sonst aus dem Sitzungs-Transcript: aus der Zeile mit der Dauer
+des Turns oder aus der Abbruchzeile, die Claude Code bei Esc schreibt. Der nächste
+Turn erscheint wieder als laufend.
 Während eines Turns reagiert der Orbital-Kern auf Recall-Werkzeuge und zeigt
 einen gekennzeichneten fünfsekündigen Nachklang, damit schnelle Aufrufe auch
 zwischen Aktualisierungen sichtbar sind. Unveränderte Zeilen werden nicht neu

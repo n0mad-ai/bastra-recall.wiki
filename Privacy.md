@@ -16,7 +16,6 @@ Bastra Recall stores memories as files in your chosen vault. Keyword search runs
 | Importing chat exports | The import queue is stored locally. When you ask your assistant to extract memories, it reads chunks of that queue; a cloud-based assistant may process those chunks remotely. `bastra import clear` discards the queue. |
 | File synchronization | A vault in iCloud, Google Drive, Dropbox or a Git remote uses that service. Choose its access and backup settings yourself. Concurrent file edits can conflict. |
 | REST access | The service normally listens on your computer. If you expose it through a tunnel or connect another application, that application can receive the data allowed by the API. Follow the [REST setup](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#rest-api-for-non-mcp-clients). |
-| Bastra Commons | Optional downloads of community recipes. Sharing a contribution is a separate, reviewed action; enabling Commons does not publish your private vault. See [Commons](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/commons.md). |
 
 ### Other network activity
 
@@ -61,9 +60,8 @@ its permissions.
 
 `BASTRA_DRAFTS_PATH` relocates the draft store and its vector/decision sidecars;
 `BASTRA_PENDING_SUGGESTIONS_PATH` and `BASTRA_HARVEST_QUEUE_PATH` can relocate the
-relay and queue. Normal harvest relay entries are consumed at the next session
-start; entries older than seven days are dropped on that read. The same relay
-also holds trends, which retire by counted sessions and can last longer.
+relay and queue. Session start reads only eligible Curator notices from the relay. The Stop
+suggestion and harvest paths no longer queue text for a later session start.
 Without another read, old relay rows can remain on disk.
 
 Recognizable credentials are redacted before storage; useful paths and variable
@@ -83,9 +81,9 @@ Capture, draft embeddings and meaning checks run locally, without uploading
 these local files. The meaning check can call a local model even in the default
 dry run. Without exactly `BASTRA_DRAFT_PROMOTE=1`, automatic draft promotion
 writes no vault note. Text can reach the connected assistant through the
-unconfirmed band at prompts, session starts and before tool calls; through
-`draft_hits` in the MCP `recall` result; and through the pending relay at the
-next session start. A cloud-based assistant may process those texts remotely
+unconfirmed band at prompts and before tool calls and through `draft_hits`
+in the MCP `recall` result. A Codex Stop suggestion can reach the assistant
+on a later prompt in the same conversation. A cloud-based assistant may process those texts remotely
 under its own policy. After opt-in promotion, the derived note is ordinary vault
 content: it can be retrieved by connected clients and processed by the chosen
 vault embedding provider, including a non-local provider. That provider path
@@ -216,7 +214,6 @@ Bastra Recall speichert Erinnerungen als Dateien in deinem gewählten Vault. Die
 | Chat-Exporte importieren | Die Import-Warteschlange liegt lokal. Wenn du deinen Assistenten Erinnerungen daraus extrahieren lässt, liest er Abschnitte dieser Warteschlange; ein cloudbasierter Assistent kann sie beim Anbieter verarbeiten. `bastra import clear` verwirft die Warteschlange. |
 | Datei-Synchronisierung | Ein Vault in iCloud, Google Drive, Dropbox oder einem Git-Remote nutzt diesen Dienst. Zugriff und Backups bestimmst du selbst. Gleichzeitige Dateiänderungen können Konflikte verursachen. |
 | REST-Zugriff | Der Dienst lauscht normalerweise auf deinem Rechner. Wenn du ihn durch einen Tunnel erreichbar machst oder eine weitere Anwendung verbindest, kann sie die von der API erlaubten Daten erhalten. Siehe [REST-Einrichtung](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/USAGE.md#rest-api-für-nicht-mcp-clients). |
-| Bastra Commons | Optionaler Download von Community-Rezepten. Das Teilen eines Beitrags ist eine separate, geprüfte Aktion; die Aktivierung veröffentlicht deinen privaten Vault nicht. Siehe [Commons](https://github.com/n0mad-ai/bastra-recall/blob/main/docs/commons.md). |
 
 ### Weitere Netzwerkzugriffe
 
@@ -263,10 +260,9 @@ auf 0600 begrenzt; reines Lesen ändert ihre Rechte nicht.
 
 `BASTRA_DRAFTS_PATH` verlegt die Entwurfsablage samt Vektor-/Entscheidungsdateien;
 `BASTRA_PENDING_SUGGESTIONS_PATH` und `BASTRA_HARVEST_QUEUE_PATH` können Relay und
-Queue verlegen. Normale Harvest-Relay-Einträge werden beim nächsten Sitzungsstart
-konsumiert; Einträge über sieben Tage werden bei dieser Lesung verworfen.
-Derselbe Relay hält auch Trends, die nach gezählten Sitzungen stillgelegt werden
-und länger bleiben können. Ohne weitere Lesung können alte Relay-Zeilen auf der
+Queue verlegen. Der Sitzungsstart liest nur passende Kurator-Hinweise aus dem Relay. Stop-
+Speichervorschläge und Harvest-Texte werden nicht mehr für einen späteren
+Sitzungsstart eingestellt. Ohne weitere Lesung können alte Relay-Zeilen auf der
 Platte bleiben.
 
 Erkennbare Zugangsdaten werden vor dem Speichern geschwärzt; nützliche Pfade und
@@ -289,9 +285,10 @@ Erfassung, Entwurfs-Embeddings und Bedeutungsprüfungen laufen lokal, ohne diese
 lokalen Dateien hochzuladen. Die Bedeutungsprüfung kann auch im standardmäßigen
 Probelauf ein lokales Modell aufrufen. Ohne exakt `BASTRA_DRAFT_PROMOTE=1` schreibt
 die automatische Übernahme keine Vault-Notiz. Text kann den verbundenen Assistenten
-über das unbestätigte Band bei Prompts, Sitzungsstarts und vor Werkzeugaufrufen,
-über `draft_hits` im Ergebnis des MCP-Werkzeugs `recall` und über den Pending-Relay
-beim nächsten Sitzungsstart erreichen. Ein cloudbasierter Assistent kann diese
+über das unbestätigte Band bei Prompts und vor Werkzeugaufrufen sowie über
+`draft_hits` im Ergebnis des MCP-Werkzeugs `recall` erreichen. Ein Codex-
+Speichervorschlag kann bei einer späteren Nachricht derselben Unterhaltung
+beim Assistenten erscheinen. Ein cloudbasierter Assistent kann diese
 Texte nach seinen eigenen Regeln beim Anbieter verarbeiten. Nach eingeschalteter
 Übernahme ist die abgeleitete Notiz normaler Vault-Inhalt: Verbundene Clients
 können sie abrufen, und der gewählte Vault-Embedding-Anbieter kann sie verarbeiten,

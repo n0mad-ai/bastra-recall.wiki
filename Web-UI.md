@@ -66,7 +66,7 @@ Opens from **Vault › Browser** or from a card. Search titles, summaries and te
 
 A small assistant in the footer. It uses your local generation model (Ollama) and keeps all text on your computer. It searches your vault and answers grounded in the memories it found; the sources are listed and marked on the map. It answers questions about tasks from your real task list in every area and opens an area when you ask. Each area offers suggested questions. Without a local model it still searches and lists the matching memories. The free version is text only.
 
-Conversations are kept in the [[Local App Database]] and can be reopened or deleted under **Conversations**. Under each answer, **Save as memory** opens an editable preview (title, type, area, text). Only **Save** writes exactly one memory, marked as directed by you. If one source of the answer is private, the new memory is private too. A memory with the same title, or one that already covers the same situation, is named and nothing is saved.
+Conversations are kept in the [[Local App Database]] and can be reopened or deleted under **Conversations**. The agent window keeps the answer and its sources. To store a memory, use the save tool in a connected client or run `bastra save` in the terminal.
 
 ### Tasks, Telemetry and Settings
 
@@ -174,7 +174,7 @@ Rechter Seitenbereich der Vault-Ansichten:
 
 Ein kleiner Assistent in der Fußleiste. Er nutzt dein lokales Generierungsmodell (Ollama) und behält alle Texte auf deinem Rechner. Er durchsucht deinen Vault und antwortet auf Grundlage der gefundenen Memories; die Quellen werden aufgelistet und auf der Karte markiert. Fragen zu Aufgaben beantwortet er in jedem Bereich aus deiner echten Aufgabenliste, und auf Wunsch öffnet er einen Bereich. Jeder Bereich bietet Vorschlagsfragen. Ohne lokales Modell sucht er trotzdem und listet die passenden Memories. Die freie Version arbeitet nur mit Text.
 
-Gespräche liegen in der [lokalen App-Datenbank](Local-App-Database#deutsch) und lassen sich unter **Gespräche** wieder öffnen oder löschen. Unter jeder Antwort öffnet **Als Memory speichern** eine bearbeitbare Vorschau (Titel, Typ, Bereich, Text). Erst **Speichern** schreibt genau ein Memory, als von dir veranlasst markiert. Ist eine Quelle der Antwort privat, wird auch das neue Memory privat. Gibt es schon ein Memory mit gleichem Titel oder eines, das dieselbe Situation abdeckt, wird es genannt und nichts gespeichert.
+Gespräche liegen in der [lokalen App-Datenbank](Local-App-Database#deutsch) und lassen sich unter **Gespräche** wieder öffnen oder löschen. Im Agentenfenster bleiben Antwort und Quellen sichtbar. Zum Speichern eines Memorys verwende das Speicherwerkzeug in einem verbundenen Client oder `bastra save` im Terminal.
 
 ### Aufgaben, Telemetrie und Einstellungen
 

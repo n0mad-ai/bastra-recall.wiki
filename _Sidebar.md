@@ -1,11 +1,11 @@
 # Navigation
 
-## English — 1.2.1
+## English — 1.3.0
 
 - [[Home]]
 - [[Web UI]]
 - [[Proactive Tasks]]
-- [Task reports](Proactive-Tasks#task-reports)
+- [Task reports and progress](Proactive-Tasks#task-reports)
 - [[Active chats: Claude Code + Codex CLI|Active-Chat-Notifications]]
 - [[Local Task State Adapters]]
 - [[Local Task App API]]
@@ -22,7 +22,6 @@
 - [[Statusline]]
 - [[Rulebook]]
 - [[Product Docs]]
-- [[Bastra Commons]]
 - [[How Recall Works]]
 - [[Valence and Reflex]]
 - [[Tools Reference]]
@@ -46,12 +45,12 @@
 - [[Learned Bridges]]
 - [[Release Check]]
 
-## Deutsch — 1.2.1
+## Deutsch — 1.3.0
 
 - [Start](https://github.com/n0mad-ai/bastra-recall/wiki/Home)
 - [Weboberfläche](https://github.com/n0mad-ai/bastra-recall/wiki/Web-UI#deutsch)
 - [Aufgaben: Ausführen mit Freigabe im Chat](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks#deutsch)
-- [Aufgabenberichte](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks#aufgabenberichte)
+- [Aufgabenberichte und Fortschritt](https://github.com/n0mad-ai/bastra-recall/wiki/Proactive-Tasks#aufgabenberichte)
 - [Aktive Chats: Claude Code + Codex CLI](https://github.com/n0mad-ai/bastra-recall/wiki/Active-Chat-Notifications#deutsch)
 - [Lokale Aufgaben-Zustandsadapter](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-State-Adapters#deutsch)
 - [Lokale Aufgaben-App-Schnittstelle](https://github.com/n0mad-ai/bastra-recall/wiki/Local-Task-App-API)
@@ -68,7 +67,6 @@
 - [Statusleiste und Panels](https://github.com/n0mad-ai/bastra-recall/wiki/Statusline)
 - [Regelbuch](https://github.com/n0mad-ai/bastra-recall/wiki/Rulebook#deutsch)
 - [Produktanleitungen](https://github.com/n0mad-ai/bastra-recall/wiki/Product-Docs)
-- [Bastra Commons](https://github.com/n0mad-ai/bastra-recall/wiki/Bastra-Commons)
 - [So funktioniert Recall](https://github.com/n0mad-ai/bastra-recall/wiki/How-Recall-Works)
 - [Valenz und Reflex](https://github.com/n0mad-ai/bastra-recall/wiki/Valence-and-Reflex)
 - [Werkzeugreferenz](https://github.com/n0mad-ai/bastra-recall/wiki/Tools-Reference#deutsch)

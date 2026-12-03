@@ -22,7 +22,7 @@ Hook state uses namespaces tied to the configured hook-state directory. Before i
 
 ### Agent conversations and telemetry days
 
-Schema version 2 (`agent-chat-history`) adds the conversations of the [[web UI|Web UI]]'s agent window: each question, answer and source list, with the first question (cut to 80 characters) as title. Private memories are never stored as sources. Nothing is written to the vault; conversations are kept until you delete one in the agent window. **Save as memory** under an answer writes only after you confirm the preview, through the normal save path with `write_origin: user-directed`.
+Schema version 2 (`agent-chat-history`) adds the conversations of the [[web UI|Web UI]]'s agent window: each question, answer and source list, with the first question (cut to 80 characters) as title. Private memories are never stored as sources. Nothing is written to the vault; conversations are kept until you delete one in the agent window. To store a memory, use the save tool in a connected client or run `bastra save` in the terminal.
 
 Schema version 3 (`telemetry-days`, #1438) stores each finished UTC day of the telemetry event log in compressed form, so the Telemetry view does not have to read every log file again. The current day is always read from the log; the result is the same as reading all log files. A day is read again when its log file changed. The table holds no vault data and is rebuilt from the logs when needed. The first time Telemetry opens after the update, it fills the table from the existing log files.
 
@@ -56,7 +56,7 @@ Hook-Zustand verwendet an das konfigurierte Zustandsverzeichnis gebundene Namesp
 
 ### Agentengespräche und Telemetrietage
 
-Schema-Version 2 (`agent-chat-history`) ergänzt die Gespräche des Agentenfensters der [Weboberfläche](Web-UI#deutsch): jede Frage, Antwort und Quellenliste, mit der ersten Frage (auf 80 Zeichen gekürzt) als Titel. Private Memories werden nie als Quelle gespeichert. In den Vault wird nichts geschrieben; Gespräche bleiben, bis du eines im Agentenfenster löschst. **Als Memory speichern** unter einer Antwort schreibt erst nach deiner Bestätigung der Vorschau, über den normalen Speicherweg mit `write_origin: user-directed`.
+Schema-Version 2 (`agent-chat-history`) ergänzt die Gespräche des Agentenfensters der [Weboberfläche](Web-UI#deutsch): jede Frage, Antwort und Quellenliste, mit der ersten Frage (auf 80 Zeichen gekürzt) als Titel. Private Memories werden nie als Quelle gespeichert. In den Vault wird nichts geschrieben; Gespräche bleiben, bis du eines im Agentenfenster löschst. Zum Speichern eines Memorys verwende das Speicherwerkzeug in einem verbundenen Client oder `bastra save` im Terminal.
 
 Schema-Version 3 (`telemetry-days`, #1438) speichert jeden abgeschlossenen UTC-Tag des Telemetrie-Logs komprimiert, damit die Telemetrieansicht nicht jedes Mal alle Logdateien liest. Der laufende Tag kommt immer aus dem Log; das Ergebnis ist dasselbe wie beim Lesen aller Logdateien. Ein Tag wird neu gelesen, wenn sich seine Logdatei geändert hat. Die Tabelle enthält keine Vault-Daten und wird bei Bedarf aus den Logs neu aufgebaut. Beim ersten Öffnen der Telemetrie nach dem Update füllt Recall sie aus den vorhandenen Logdateien.
 

@@ -9,7 +9,7 @@
 
 ### Updating to 1.2.0
 
-1. Check Node: `node --version` must show **22.22 or newer** (supported: 22.22 to 26). Update Node first if needed.
+1. When updating specifically to 1.2.0, check that `node --version` shows **22.22 or newer** (supported range 22.22 to 26). Check the 1.3.0 requirements below before installing the latest release.
 2. Run `bastra update`. It installs the new version, registers the hooks for Claude Code and Codex itself and restarts the background service. You do not need to run `bastra install claude-code` or `bastra install codex` again.
 3. Restart your AI clients.
 4. If you keep local patches (`bastra patches`): run `bastra patches status`. 1.2.0 reformats the source code once, so a patch can conflict; recreate it on the new code.
@@ -21,9 +21,21 @@ npm install -g bastra-recall@latest
 bastra update
 ```
 
-The second command already runs 1.2.0 and does the re-registration and restart. From 1.2.0 on, `bastra update` handles this install itself. Homebrew installs (including the macOS installer) and `npm install -g @bastra-recall/daemon` installs just run `bastra update`.
+The second command runs the newly installed release and does the re-registration and restart. From 1.2.0 on, `bastra update` handles this install itself. Homebrew installs (including the macOS installer) and `npm install -g @bastra-recall/daemon` installs just run `bastra update`.
 
 What changes with 1.2.0: [[Proactive Tasks]] are on by default (an explicit earlier opt-out stays), local state moves once into the [[Local App Database]], and the [[Web UI]] is the new UI v2 (on macOS on by default, on Linux off until you switch it on). See the [changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
+
+### Updating to 1.3.0
+
+Once 1.3.0 is published, check that Node is at least 24.16, run `bastra update`, then restart your AI clients. A normal update refreshes their registrations. If Recall’s Claude Code Stop hook is registered, the update adds its PreCompact companion. A fresh registration uses `bastra install claude-code`. Reopen each running cmux live panel to load its new code. On Linux, hook state defaults to `~/.bastra/hook-state`; an existing `BASTRA_HOOK_STATE_DIR` still takes precedence.
+
+Bastra Commons was removed. Its commands, setting and recipe lookup are gone. Your old Commons checkout stays on disk. Local learned bridges still work, and the first daemon start or a local `bastra bridges` operation can copy an eligible local pool from the former Commons folder. Updating the built-in skill removes the former `commons.md` reference by name, without comparing its content, so copy out any edits you made to it before updating. Files you added under other names stay.
+
+`bastra bridges contribute` was removed; local learned bridges and `bastra bridges verify` stay. The scope `commons` is no longer global: memories with `scope: commons` now count as an ordinary project scope. Recall does not rewrite them; change the scope to `all-projects` if a memory should still apply everywhere.
+
+Credential redaction now covers an unquoted multi-word value such as `password: correct horse battery staple` up to the end of the line or the next field or flag. Other text on that line after the value is redacted with it. See [[Secret Redaction]].
+
+To return to 1.2.1, back up the report store first. The old daemon refuses to open it if any active report contains notes (including completed ones), a follow-up link or an Outdated mark. While still running 1.3.0, delete every note from the active reports you want to keep, clear all Outdated marks and remove linked follow-up reports from the active list. A follow-up link cannot be cleared in place.
 
 ### Updating to 1.2.1
 
@@ -39,11 +51,11 @@ bastra config set update.mode auto  # opt into hands-off updates at session star
 
 ### The status panel — `bastra`
 
-Running `bastra` with **no arguments** prints a one-shot status panel:
+Running `bastra` with **no arguments** prints a one-shot status panel (shown here after updating to 1.3.0):
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  1.2.1  ✓ up to date
+  version  1.3.0  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories
@@ -132,7 +144,7 @@ Re-run `bastra install claude-code` / `bastra install codex` if the new save-not
 
 ### Update auf 1.2.0
 
-1. Node prüfen: `node --version` muss **22.22 oder neuer** zeigen (unterstützt: 22.22 bis 26). Falls nötig, zuerst Node aktualisieren.
+1. Speziell für das Update auf 1.2.0 muss `node --version` **22.22 oder neuer** zeigen (unterstützt wurde 22.22 bis 26). Prüfe vor dem Update auf die aktuelle Version die Anforderungen für 1.3.0 unten.
 2. `bastra update` ausführen. Es installiert die neue Version, registriert die Hooks für Claude Code und Codex selbst und startet den Hintergrunddienst neu. `bastra install claude-code` oder `bastra install codex` musst du nicht erneut ausführen.
 3. KI-Clients neu starten.
 4. Wer lokale Patches pflegt (`bastra patches`): `bastra patches status` ausführen. 1.2.0 formatiert den Quellcode einmalig um; ein Patch kann deshalb Konflikte bekommen und muss dann am neuen Code neu erstellt werden.
@@ -144,9 +156,21 @@ npm install -g bastra-recall@latest
 bastra update
 ```
 
-Der zweite Befehl läuft schon mit 1.2.0 und erledigt Neuregistrierung und Neustart. Ab 1.2.0 kann `bastra update` diese Installation selbst aktualisieren. Homebrew-Installationen (auch über den macOS-Installer) und Installationen mit `npm install -g @bastra-recall/daemon` führen einfach `bastra update` aus.
+Der zweite Befehl läuft mit der gerade installierten Version und erledigt Neuregistrierung und Neustart. Ab 1.2.0 kann `bastra update` diese Installation selbst aktualisieren. Homebrew-Installationen (auch über den macOS-Installer) und Installationen mit `npm install -g @bastra-recall/daemon` führen einfach `bastra update` aus.
 
 Was sich mit 1.2.0 ändert: [Aufgaben](Proactive-Tasks#deutsch) sind standardmäßig an (eine ausdrückliche frühere Abschaltung bleibt), lokaler Zustand zieht einmalig in die [lokale App-Datenbank](Local-App-Database#deutsch) um, und die [Weboberfläche](Web-UI#deutsch) ist die neue UI v2 (unter macOS standardmäßig an, unter Linux aus, bis du sie einschaltest). Siehe [Changelog](https://github.com/n0mad-ai/bastra-recall/blob/main/CHANGELOG.md).
+
+### Update auf 1.3.0
+
+Sobald 1.3.0 veröffentlicht ist, prüfe, dass Node mindestens 24.16 ist. Führe dann `bastra update` aus und starte deine KI-Clients neu. Ein reguläres Update aktualisiert ihre Registrierungen. Ist Recalls Stop-Hook für Claude Code registriert, ergänzt das Update dessen PreCompact-Hook. Eine neue Registrierung startest du mit `bastra install claude-code`. Öffne laufende cmux-Live-Panels neu, damit sie den aktualisierten Code laden. Unter Linux liegt der Hook-Zustand standardmäßig in `~/.bastra/hook-state`. Eine Vorgabe über `BASTRA_HOOK_STATE_DIR` hat weiterhin Vorrang.
+
+Bastra Commons wurde entfernt. Die Befehle, die Einstellung und die Rezeptsuche entfallen. Dein alter Commons-Checkout bleibt auf der Festplatte. Lokale gelernte Bridges funktionieren weiter. Der erste Start des Daemons oder ein lokaler `bastra bridges`-Vorgang kann einen passenden alten Pool aus dem früheren Commons-Ordner kopieren. Beim Aktualisieren des mitgelieferten Skills entfällt die frühere Referenz `commons.md`, erkannt am Dateinamen und ohne Vergleich des Inhalts. Kopiere eigene Änderungen daran vor dem Update heraus. Selbst hinzugefügte Dateien mit anderem Namen bleiben erhalten.
+
+`bastra bridges contribute` wurde entfernt; lokale gelernte Bridges und `bastra bridges verify` bleiben. Der Scope `commons` gilt nicht mehr global: Memories mit `scope: commons` zählen jetzt als gewöhnlicher Projekt-Scope. Recall schreibt sie nicht um; ändere den Scope auf `all-projects`, wenn eine Memory weiter überall gelten soll.
+
+Die Schwärzung von Zugangsdaten erfasst einen unquotierten Wert aus mehreren Wörtern wie `password: correct horse battery staple` jetzt bis zum Zeilenende oder bis zum nächsten Feld oder Flag. Weiterer Text auf dieser Zeile nach dem Wert wird mitgeschwärzt. Siehe [Schwärzung von Geheimnissen](Secret-Redaction#deutsch).
+
+Sichere vor einer Rückkehr zu 1.2.1 den Berichtsspeicher. Der alte Daemon öffnet ihn nicht, wenn ein aktiver Bericht Anmerkungen (auch erledigte), eine Rückfrage-Verknüpfung oder eine Veraltet-Markierung enthält. Lösche noch unter 1.3.0 alle Anmerkungen aus den aktiven Berichten, die du behalten möchtest, entferne alle Veraltet-Markierungen und nimm verknüpfte Folgeberichte aus der aktiven Liste. Eine Rückfrage-Verknüpfung lässt sich im bestehenden Bericht nicht aufheben.
 
 ### Update auf 1.2.1
 
@@ -162,11 +186,11 @@ bastra config set update.mode auto  # freihändige Updates am Session-Start akti
 
 ### Das Status-Panel — `bastra`
 
-`bastra` **ohne Argument** gibt ein einmaliges Status-Panel aus:
+`bastra` **ohne Argument** gibt ein einmaliges Status-Panel aus (hier nach dem Update auf 1.3.0):
 
 ```
 ┌ bastra-recall ──────────────────────┐
-  version  1.2.1  ✓ up to date
+  version  1.3.0  ✓ up to date
   update   mode: notify
   daemon   ✓ running (port 6723)
   vault    191 memories

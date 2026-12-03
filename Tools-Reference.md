@@ -4,7 +4,7 @@
 
 ## English
 
-This is a compact reference for version 1.2.1. Response metadata such as `score_kind`, `score_arms`, `score_version` and `revision` matters when interpreting results; consult [[How Recall Works]] and the linked tool schema.
+This is a compact reference for version 1.3.0. Response metadata such as `score_kind`, `score_arms` and `score_version` matters when interpreting search results; consult [[How Recall Works]] and the linked tool schema.
 
 The daemon exposes these tools over MCP (to AI clients) and REST (`POST /api/v1/<tool>`). The maintained schemas are split into [memory tool definitions](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) and their neighbouring definition modules.
 
@@ -19,10 +19,12 @@ Search the vault. Step 1 of a two-step flow — returns lean candidates, no bodi
 | `scope` | string | — | Exact-match filter, e.g. `my-project`, `user-preference`. |
 | `type` | string | — | Exact-match filter, e.g. `lesson`, `decision`, `project-fact`. |
 | `verbosity` | `"lean"` \| `"full"` | `"lean"` | `full` adds `matched_terms`, `mode`, `hop`, `topic_path`, the `stages` block, and the untruncated summary. |
-| `min_score` | number | 30 | Filter by rank score, not a confidence probability. See [[How Recall Works]]. |
-| `max_tokens` | number | unset | Optional estimated response budget, available in 1.0. |
+| `min_score` | number | REST configured (normally 30), stdio 0 | Filter by rank score, not a confidence probability. See [[How Recall Works]]. |
+| `max_tokens` | number | unset | Estimated response budget, including the returned query. A very long query can be shortened in the answer. |
 
-**Lean hit:** `{ id, title, type, scope, summary, score }` (summary ~160 chars). **Full hit** additionally: `{ matched_terms, mode, hop, topic_path }` + full summary.
+REST and the local stdio MCP forwarder accept the same search options and share the core hit fields. REST can additionally return `conflict: true` for a hit with an unresolved conflict. Stdio leaves out that flag. Set `min_score` explicitly to use the same score floor. REST defaults to the configured floor (normally 30) and stdio defaults to 0. When embeddings are available, even short searches and identifiers use hybrid search. Automatic hook hints have their own routing. The stdio forwarder now rejects invalid arguments. Send one non-empty `query` or two to four non-empty strings in `queries`. Convert one-item batches to `query` and omit `max_tokens` if you previously passed zero for an unlimited budget. The default `k` for a single stdio query is now 5, up from 3. Set `k: 3` explicitly to keep the old limit. The stdio forwarder drops `revision`, `write_origin`, `validator` and `recall_mode` from hits. Load a hit with `load_memory` to get its current metadata and use that revision for `edit_memory.expected_revision`. `score_arms` now lists keyword search and, when active, vector search; full RRF evidence drops `rank_commons`, `commons_weight`, `personal_score` and `rank_personal_list`.
+
+**Lean hit:** `{ id, title, type, scope, summary, score, matched_recall_when }`, with `updated`, `expired_on` and `anchor_strength` where available. **Full hit** additionally: `{ matched_terms, mode, hop, topic_path }` + full summary.
 
 The score is a rank value, not a similarity. On the hybrid path (BM25 + vector) a top hit is high by construction. When the response carries `weak_result: true`, no returned hit matches by `recall_when` or title, so the high scores are likely "best of nothing" and the hits are usually not worth loading. `weak_result` exists only on the hybrid path; without an embedding model (`score_kind: "bm25"`) it never appears, so its absence there says nothing. `recall` itself applies no evidence gate; that gate only filters what the hooks inject.
 
@@ -107,7 +109,7 @@ Returns `{ id, file_path, created, updated }`.
 
 ## Deutsch
 
-Dies ist eine Kurzreferenz zur Version 1.2.1. Antwortmetadaten wie `score_kind`, `score_arms`, `score_version` und `revision` sind für die Auswertung wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
+Dies ist eine Kurzreferenz zur Version 1.3.0. Antwortmetadaten wie `score_kind`, `score_arms` und `score_version` sind für die Auswertung der Suche wichtig; siehe [[How Recall Works]] und das verlinkte Tool-Schema.
 
 Der Daemon stellt diese Tools über MCP (für AI-Clients) und REST (`POST /api/v1/<tool>`) bereit. Die gepflegten Schemas sind in [Memory-Tool-Definitionen](https://github.com/n0mad-ai/bastra-recall/blob/main/packages/daemon/src/tool-defs-memory.ts) und benachbarte Definitionsmodule aufgeteilt.
 
@@ -122,10 +124,12 @@ Vault durchsuchen. Schritt 1 eines Zwei-Schritt-Flows — liefert lean Kandidate
 | `scope` | string | — | Exact-Match-Filter, z.B. `my-project`, `user-preference`. |
 | `type` | string | — | Exact-Match-Filter, z.B. `lesson`, `decision`, `project-fact`. |
 | `verbosity` | `"lean"` \| `"full"` | `"lean"` | `full` ergänzt `matched_terms`, `mode`, `hop`, `topic_path`, den `stages`-Block und die ungekürzte summary. |
-| `min_score` | number | 30 | Nach Rangwert filtern, nicht nach einer Vertrauenswahrscheinlichkeit. Siehe [[How Recall Works]]. |
-| `max_tokens` | number | nicht gesetzt | Optionales geschätztes Antwortbudget, verfügbar in 1.0. |
+| `min_score` | number | REST konfiguriert (normalerweise 30), stdio 0 | Nach Rangwert filtern, nicht nach einer Vertrauenswahrscheinlichkeit. Siehe [[How Recall Works]]. |
+| `max_tokens` | number | nicht gesetzt | Geschätztes Antwortbudget einschließlich der zurückgegebenen Anfrage. Eine sehr lange Anfrage kann in der Antwort gekürzt werden. |
 
-**Lean-Hit:** `{ id, title, type, scope, summary, score }` (summary ~160 Zeichen). **Full-Hit** zusätzlich: `{ matched_terms, mode, hop, topic_path }` + volle summary.
+REST und der lokale stdio-MCP-Forwarder unterstützen dieselben Suchoptionen und grundlegenden Trefferfelder. REST kann bei einem ungelösten Konflikt zusätzlich `conflict: true` liefern. Stdio lässt dieses Feld weg. Mit einem expliziten `min_score` gilt dieselbe Score-Grenze. REST verwendet standardmäßig die konfigurierte Grenze (normalerweise 30), stdio den Wert 0. Wenn Embeddings verfügbar sind, verwenden auch kurze Anfragen und Bezeichner die hybride Suche. Automatische Hook-Hinweise haben eine eigene Suchsteuerung. Der stdio-Forwarder lehnt ungültige Argumente jetzt ab. Sende einen nichtleeren `query` oder zwei bis vier nichtleere Texte in `queries`. Übergib Einträge aus einem Einer-Batch als `query`. Lass `max_tokens` weg, wenn du bisher den Wert 0 für ein unbegrenztes Budget übergeben hast. Der Standardwert `k` für einzelne stdio-Anfragen steigt von 3 auf 5. Mit `k: 3` bleibt die bisherige Obergrenze erhalten. In Treffern des stdio-Forwarders entfallen `revision`, `write_origin`, `validator` und `recall_mode`. Lade die aktuellen Metadaten mit `load_memory` und verwende die so gelieferte Revision für `edit_memory.expected_revision`. `score_arms` nennt die Wortsuche und bei aktiven Embeddings die Vektorsuche. Im vollständigen RRF-Nachweis entfallen `rank_commons`, `commons_weight`, `personal_score` und `rank_personal_list`.
+
+**Lean-Treffer:** `{ id, title, type, scope, summary, score, matched_recall_when }`, falls verfügbar mit `updated`, `expired_on` und `anchor_strength`. **Full-Hit** zusätzlich: `{ matched_terms, mode, hop, topic_path }` + volle summary.
 
 Der Score ist ein Rangwert, keine Ähnlichkeit. Auf dem Hybridweg (BM25 + Vektor) ist ein Spitzentreffer schon durch die Berechnung hoch. Trägt die Antwort `weak_result: true`, passt kein gelieferter Treffer über `recall_when` oder Titel; die hohen Werte sind dann wahrscheinlich „das Beste von nichts“, und die Treffer zu laden lohnt sich meist nicht. `weak_result` gibt es nur auf dem Hybridweg; ohne Embedding-Modell (`score_kind: "bm25"`) erscheint es nie, sein Fehlen sagt dort also nichts. `recall` selbst wendet keine Evidenzschwelle an; diese filtert nur, was die Hooks einspielen.
 
